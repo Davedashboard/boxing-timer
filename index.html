@@ -65,7 +65,7 @@ select,input[type=text]{font:inherit;color:var(--txt);background:var(--card2);bo
 .exlist .nm b{display:block;font-weight:600;font-size:15px}
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);margin-top:3px;text-transform:capitalize}
 .ib{width:32px;height:32px;border-radius:9px;background:var(--card2);font-size:15px;flex:none;display:grid;place-items:center;color:var(--mut)}
-a.yt{color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
+a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
 .pairgap{border-top:2px solid var(--acc)!important}
 .startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
 .startbar .in{max-width:560px;margin:0 auto}
@@ -103,13 +103,18 @@ a.yt{color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
 .durrow .stepper output{min-width:56px}
 .merge{background:var(--card2);border:1px solid var(--acc);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14px}
 .merge .flex{margin-top:8px}
+.kcal{font-family:Oswald,sans-serif;font-size:40px;font-weight:700;color:var(--acc);line-height:1}
+.kcal small{font-family:Inter;font-size:14px;color:var(--mut);font-weight:600;margin-left:6px}
+input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:84px;text-align:center}
+.unit{color:var(--mut);font-size:13px;margin-left:4px}
+.toastmsg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:9;display:none}
 </style>
 </head>
 <body>
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v5</small></span> <button class="btn sm" id="toLib">Exercises</button></h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v6</small></span> <button class="btn sm" id="toLib">Exercises</button></h1>
 
   <div class="card">
     <h2>Preset</h2>
@@ -164,6 +169,25 @@ a.yt{color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
     </div>
   </div>
 
+  <div class="card" id="calCard">
+    <h2>Calories &amp; export</h2>
+    <div id="calOut"></div>
+    <div class="row" id="timerActRow" style="display:block">
+      <label style="display:block;margin-bottom:8px">Rounds are mostly</label>
+      <select id="timerAct"></select>
+    </div>
+    <div class="row" style="display:block">
+      <label style="display:block;margin-bottom:8px">How hard?</label>
+      <div class="seg" id="effortSeg"><button data-v="easy">Easy</button><button data-v="steady">Steady</button><button data-v="hard">Flat out</button></div>
+    </div>
+    <div class="flex" style="margin-top:10px;flex-wrap:wrap">
+      <button class="btn sm" id="toMe">👤 About you</button>
+      <button class="btn sm" id="shareAi">📋 Share for AI</button>
+      <button class="btn sm" id="dlCsv">⬇ CSV</button>
+    </div>
+    <div class="mut" style="margin-top:8px">Rough estimate from standard exercise intensity (MET) values and your resting burn. Real numbers vary by about ±20%. "Share for AI" sends the full workout as text you can paste into Claude for a second opinion.</div>
+  </div>
+
   <div class="card">
     <h2>Sounds</h2>
     <div class="row"><label>Clapper at 10 seconds</label><label class="toggle"><input type="checkbox" data-c="clap"><span></span></label></div>
@@ -198,6 +222,26 @@ a.yt{color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
   </div>
   <div class="card" id="libList"></div>
 </section>
+
+<!-- ABOUT YOU -->
+<section id="me" class="view">
+  <h1>ABOUT YOU <button class="btn sm" id="meBack">Done</button></h1>
+  <div class="card">
+    <h2>Units</h2>
+    <div class="seg" id="unitSeg"><button data-v="uk">st / lb · ft / in</button><button data-v="metric">kg · cm</button></div>
+  </div>
+  <div class="card">
+    <div class="row"><label>Sex<span class="hint">for resting calorie burn</span></label><div class="seg" id="sexSeg" style="width:170px"><button data-v="m">Male</button><button data-v="f">Female</button></div></div>
+    <div class="row"><label>Age</label><div><input type="number" id="meAge" inputmode="numeric" min="10" max="99"><span class="unit">yrs</span></div></div>
+    <div class="row" id="hMetric"><label>Height</label><div><input type="number" id="meHcm" inputmode="decimal"><span class="unit">cm</span></div></div>
+    <div class="row" id="hUk"><label>Height</label><div><input type="number" id="meHft" inputmode="numeric" style="width:64px"><span class="unit">ft</span> <input type="number" id="meHin" inputmode="decimal" style="width:64px"><span class="unit">in</span></div></div>
+    <div class="row" id="wMetric"><label>Weight</label><div><input type="number" id="meWkg" inputmode="decimal"><span class="unit">kg</span></div></div>
+    <div class="row" id="wUk"><label>Weight</label><div><input type="number" id="meWst" inputmode="numeric" style="width:64px"><span class="unit">st</span> <input type="number" id="meWlb" inputmode="decimal" style="width:64px"><span class="unit">lb</span></div></div>
+  </div>
+  <p class="mut" id="meNote">Only stored on this phone. Used to work out your resting burn, which the calorie estimate scales from.</p>
+</section>
+
+<div class="toastmsg" id="toast"></div>
 
 <!-- RUN -->
 <section id="run" class="view">
@@ -254,10 +298,11 @@ const FOCUS={
 };
 
 /* ---------- state ---------- */
-const DEF_CFG={mode:'timer',rounds:3,work:180,rest:60,ready:10,focus:'upper',count:8,sets:3,order:'circuit',setRest:0,clap:true,beeps:true,vib:true,voice:true,voiceVol:200,sfxVol:150,music:'duck'};
-let st={cfg:{...DEF_CFG},list:[],off:{},custom:[],presets:[],preset:'p-boxing'};
+const DEF_CFG={mode:'timer',rounds:3,work:180,rest:60,ready:10,focus:'upper',count:8,sets:3,order:'circuit',setRest:0,clap:true,beeps:true,vib:true,voice:true,voiceVol:200,sfxVol:150,music:'duck',timerAct:'bag'};
+let st={cfg:{...DEF_CFG},list:[],off:{},custom:[],presets:[],preset:'p-boxing',me:{units:'uk',sex:'m',age:0,hcm:0,wkg:0,effort:'steady'}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){st={...st,...s,cfg:{...DEF_CFG,...(s.cfg||{})}};}}catch(e){}
 const cfg=()=>st.cfg;
+st.me={units:'uk',sex:'m',age:0,hcm:0,wkg:0,effort:'steady',...(st.me||{})};
 // list items are {id, dur}; dur 0 = use the normal round time (old saves/presets stored plain ids)
 const norm=x=>typeof x==='string'?{id:x,dur:0}:{id:x.id,dur:+x.dur||0};
 st.list=(st.list||[]).map(norm);
@@ -410,7 +455,9 @@ function render(){
   $('#presetDel').style.display= st.presets.some(p=>p.id===st.preset)?'':'none';
   // summary
   const seq=buildSeq(), tot=seq.reduce((a,p)=>a+p.dur,0), n=seq.filter(p=>p.type==='work').length;
-  $('#summary').textContent= n? `${n} round${n>1?'s':''} · ${fmt(tot)} total` : 'Add some exercises to start';
+  const k=kcalFor(seq);
+  $('#summary').textContent= n? `${n} round${n>1?'s':''} · ${fmt(tot)} total`+(k?` · ~${Math.round(k)} kcal`:'') : 'Add some exercises to start';
+  renderCal(seq,k);
 }
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
@@ -564,6 +611,123 @@ function buildSeq(){
   return s;
 }
 
+/* ---------- calories ---------- */
+// MET values (Compendium of Physical Activities, rounded). 1 MET = your resting burn.
+const CAT_MET={biceps:3.5,triceps:3.5,shoulders:4,chest:4.5,back:4.5,core:4,legs:5,cardio:8,fight:7.5};
+const EX_MET={'plank':3,'side-plank':3,'hollow-hold':3,'dead-hang':3,'wall-sit':3,'dead-bug':3,'glute-bridges':3.5,'calf-raises':3.5,
+  'skipping':10,'burpees':8,'high-knees':8,'jumping-jacks':7,'squat-thrusts':8,'mountain-climbers':8,'jump-squats':8,
+  'shadow-boxing':6,'slips-rolls':5.5,'speed-punches':7.5,'bag-power-round':8.5,'alternate-roundhouse-kicks':8,'knees-clinch':8,'elbows-knees':8};
+const TIMER_ACT={bag:['Bag work',7.5],pads:['Pads / sparring',9.5],shadow:['Shadow boxing',6],skip:['Skipping',10],circuit:['General circuit',6]};
+const REST_MET=2, READY_MET=1.5;
+const EFFORT={easy:.85,steady:1,hard:1.15};
+const metOf=p=>{
+  if(p.type==='rest') return REST_MET; if(p.type==='ready') return READY_MET;
+  if(p.ex){ const e=exById(p.ex); return EX_MET[p.ex]||(e&&CAT_MET[e.cat])||5; }
+  return (TIMER_ACT[cfg().timerAct]||TIMER_ACT.bag)[1];
+};
+function bmr(){ // Mifflin-St Jeor, kcal/day
+  const m=st.me; if(!(m.age>0&&m.hcm>0&&m.wkg>0)) return 0;
+  return 10*m.wkg+6.25*m.hcm-5*m.age+(m.sex==='f'?-161:5);
+}
+const kcalPhase=(p,b)=>metOf(p)*b/1440*(p.dur/60)*(p.type==='work'?(EFFORT[st.me.effort]||1):1);
+function kcalFor(seq){ const b=bmr(); if(!b) return 0; return seq.reduce((a,p)=>a+kcalPhase(p,b),0); }
+function renderCal(seq,k){
+  const c=cfg(), n=seq.some(p=>p.type==='work');
+  $('#timerActRow').style.display=c.mode==='timer'?'block':'none';
+  $('#timerAct').value=c.timerAct||'bag';
+  $$('#effortSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.me.effort));
+  const m=st.me;
+  $('#calOut').innerHTML= !bmr() ? '<div class="mut" style="font-size:14px">Add your age, height and weight in <b>About you</b> to see an estimate.</div>'
+    : !n ? '<div class="mut">Add some exercises to see an estimate.</div>'
+    : `<div class="kcal">~${Math.round(k)}<small>kcal (${Math.round(k*.8)}–${Math.round(k*1.2)})</small></div>
+       <div class="mut" style="margin-top:4px">${m.sex==='f'?'Female':'Male'}, ${m.age}, ${hStr()}, ${wStr()} · ${fmt(seq.reduce((a,p)=>a+p.dur,0))}</div>`;
+}
+$('#timerAct').innerHTML=Object.entries(TIMER_ACT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('#timerAct').onchange=e=>{cfg().timerAct=e.target.value;save();render();};
+$('#effortSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.effort=v;save();render();});
+
+/* ---------- about you ---------- */
+const r1=x=>Math.round(x*10)/10;
+function hStr(){ const m=st.me; if(m.units==='metric') return Math.round(m.hcm)+' cm'; const ti=m.hcm/2.54; let f=Math.floor(ti/12), i=Math.round(ti-f*12); if(i===12){f++;i=0;} return f+"'"+i+'"'; }
+function wStr(){ const m=st.me; if(m.units==='metric') return r1(m.wkg)+' kg'; const tl=m.wkg/0.45359237; let s=Math.floor(tl/14), l=Math.round(tl-s*14); if(l===14){s++;l=0;} return s+'st '+l+'lb'; }
+function renderMe(){
+  const m=st.me, uk=m.units!=='metric';
+  $$('#unitSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(uk?'uk':'metric')));
+  $$('#sexSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===m.sex));
+  $('#hMetric').style.display=uk?'none':''; $('#wMetric').style.display=uk?'none':'';
+  $('#hUk').style.display=uk?'':'none'; $('#wUk').style.display=uk?'':'none';
+  $('#meAge').value=m.age||'';
+  $('#meHcm').value=m.hcm?Math.round(m.hcm):''; $('#meWkg').value=m.wkg?r1(m.wkg):'';
+  if(m.hcm){const ti=m.hcm/2.54; let f=Math.floor(ti/12), i=Math.round(ti-f*12); if(i===12){f++;i=0;} $('#meHft').value=f; $('#meHin').value=i;} else {$('#meHft').value='';$('#meHin').value='';}
+  if(m.wkg){const tl=m.wkg/0.45359237; let s=Math.floor(tl/14), l=Math.round(tl-s*14); if(l===14){s++;l=0;} $('#meWst').value=s; $('#meWlb').value=l;} else {$('#meWst').value='';$('#meWlb').value='';}
+}
+function readMe(){
+  const m=st.me, v=id=>parseFloat($(id).value)||0;
+  m.age=Math.round(v('#meAge'));
+  if(m.units==='metric'){ m.hcm=v('#meHcm'); m.wkg=v('#meWkg'); }
+  else { const hi=v('#meHft')*12+v('#meHin'); m.hcm=hi?hi*2.54:0; const lb=v('#meWst')*14+v('#meWlb'); m.wkg=lb?lb*0.45359237:0; }
+  save();
+}
+['#meAge','#meHcm','#meWkg','#meHft','#meHin','#meWst','#meWlb'].forEach(id=>$(id).addEventListener('input',readMe));
+$('#unitSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.units=v;save();renderMe();});
+$('#sexSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.sex=v;save();renderMe();});
+$('#toMe').onclick=()=>{renderMe();show('me');};
+$('#meBack').onclick=()=>{readMe();render();show('setup');};
+
+/* ---------- export ---------- */
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200);}
+const dateStr=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function exportRows(){
+  const seq=buildSeq(), b=bmr(), c=cfg(); let t=0;
+  return seq.map((p,i)=>{
+    const e=p.ex?exById(p.ex):null;
+    const name= p.type==='work' ? (e?e.name:(TIMER_ACT[c.timerAct]||TIMER_ACT.bag)[0]+' — round '+p.round) : p.type==='ready'?'Get ready':(p.long?'Set rest':'Rest');
+    const row={step:i+1,phase:p.type,exercise:name,category:e?(CATS[e.cat]||e.cat):'',set:p.set||'',pair:p.pair||'',start:fmt(t),secs:p.dur,met:metOf(p),kcal:b?Math.round(kcalPhase(p,b)*10)/10:''};
+    t+=p.dur; return row;
+  });
+}
+function csvText(){
+  const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+  const head=['Step','Phase','Exercise','Category','Set','Superset','Starts at','Duration (s)','MET','Est. kcal'];
+  return [head.join(',')].concat(exportRows().map(r=>[r.step,r.phase,r.exercise,r.category,r.set,r.pair,r.start,r.secs,r.met,r.kcal].map(q).join(','))).join('\n')+'\n';
+}
+function aiText(){
+  const c=cfg(), seq=buildSeq(), m=st.me, b=bmr(), k=kcalFor(seq);
+  const work=seq.filter(p=>p.type==='work').reduce((a,p)=>a+p.dur,0), rest=seq.filter(p=>p.type!=='work').reduce((a,p)=>a+p.dur,0);
+  const L=[`Workout from Muay Thai Round Timer — ${dateStr()}`];
+  if(b) L.push(`Me: ${m.sex==='f'?'female':'male'}, age ${m.age}, ${Math.round(m.hcm)} cm, ${r1(m.wkg)} kg. Effort: ${({easy:'easy',steady:'steady',hard:'flat out'})[m.effort]||'steady'}.`);
+  L.push(`Total time ${fmt(work+rest)} (${fmt(work)} working, ${fmt(rest)} resting / getting ready).`);
+  if(c.mode==='timer'){
+    L.push(`${c.rounds} rounds of ${fmt(c.work)} ${(TIMER_ACT[c.timerAct]||TIMER_ACT.bag)[0].toLowerCase()}, ${fmt(c.rest)} rest between rounds.`);
+  } else {
+    L.push(`${c.order==='superset'?'Supersets (pairs, A/B alternating)':'Circuit (all exercises, then repeat)'} — ${c.sets} set${c.sets>1?'s':''}, ${fmt(c.rest)} rest between exercises`+(c.setRest>0?`, ${fmt(c.setRest)} between sets.`:'.'));
+    L.push('','Exercises (each done once per set):');
+    st.list.filter(it=>exById(it.id)).forEach((it,i)=>{const e=exById(it.id); L.push(`${i+1}. ${e.name} (${CATS[e.cat]||e.cat}) — ${fmt(durOf(it))}`);});
+  }
+  if(k) L.push('',`The app's own estimate: about ${Math.round(k)} kcal (${Math.round(k*.8)}–${Math.round(k*1.2)}), based on MET values and resting burn.`);
+  L.push('','Roughly how many calories would this workout burn for me?');
+  return L.join('\n');
+}
+function shareText(title,text){
+  if(NATIVE && typeof AndroidApp.share==='function'){ try{AndroidApp.share(title,text);return;}catch(e){} }
+  if(navigator.share){ navigator.share({title,text}).catch(()=>{}); return; }
+  copyText(text);
+}
+function copyText(text){
+  const ok=()=>toast('Copied — paste it into Claude');
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok,()=>legacyCopy(text)&&ok()); return; }
+  if(legacyCopy(text)) ok();
+}
+function legacyCopy(text){ try{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();const r=document.execCommand('copy');ta.remove();return r;}catch(e){return false;} }
+$('#shareAi').onclick=()=>{ if(!buildSeq().some(p=>p.type==='work')){toast('Nothing to export yet');return;} shareText('My workout',aiText()); };
+$('#dlCsv').onclick=async()=>{
+  if(!buildSeq().some(p=>p.type==='work')){toast('Nothing to export yet');return;}
+  const name='workout-'+new Date().toISOString().slice(0,10)+'.csv', text=csvText();
+  if(NATIVE){ shareText(name,text); return; }   // the app shares the CSV text (WebView can't save files)
+  try{ const f=new File([text],name,{type:'text/csv'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:name}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+};
+
 /* ---------- runner ---------- */
 let seq=[],idx=0,pEnd=0,paused=null,fired={},iv=null,wake=null,stopArm=0,announced=-1;
 const now=()=>performance.now();
@@ -661,6 +825,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // Android back button
 window.__back=()=>{
   if($('#library').classList.contains('on')){ render(); show('setup'); return true; }
+  if($('#me').classList.contains('on')){ readMe(); render(); show('setup'); return true; }
   if($('#run').classList.contains('on')){
     if(!seq.length){ show('setup'); render(); return true; }
     $('#rTip').textContent='Tap ✕ twice to stop the workout'; return true;
