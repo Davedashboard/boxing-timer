@@ -114,7 +114,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v6</small></span> <button class="btn sm" id="toLib">Exercises</button></h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v7</small></span> <button class="btn sm" id="toLib">Exercises</button></h1>
 
   <div class="card">
     <h2>Preset</h2>
@@ -179,6 +179,10 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="row" style="display:block">
       <label style="display:block;margin-bottom:8px">How hard?</label>
       <div class="seg" id="effortSeg"><button data-v="easy">Easy</button><button data-v="steady">Steady</button><button data-v="hard">Flat out</button></div>
+    </div>
+    <div class="row" style="display:block">
+      <label style="display:block;margin-bottom:8px">Calorie target<span class="hint">Changes the sets (or rounds) to get close to it</span></label>
+      <div class="flex"><select id="kTarget" class="grow"></select><button class="btn sm acc" id="kFit">🎯 Fit workout</button></div>
     </div>
     <div class="flex" style="margin-top:10px;flex-wrap:wrap">
       <button class="btn sm" id="toMe">👤 About you</button>
@@ -328,7 +332,18 @@ const BUILTIN=[
   {id:'p-skip',name:'Skipping warm-up — 1 × 6:00',cfg:{mode:'timer',rounds:2,work:180,rest:0,ready:10}},
   {id:'p-circuit',name:'My home circuit — 60s / 10s × 3',cfg:{mode:'workout',work:60,rest:10,ready:10,sets:3,order:'circuit',setRest:60,count:9,focus:'upper'},
     list:['bent-over-dumbbell-rows','plank','bicep-curls','side-plank','press-ups','weighted-sit-ups','lying-tricep-extensions','hex-dumbbell-press-ups','goblet-squats']},
-  {id:'p-ss-arms',name:'Arm supersets — 45s / 15s',cfg:{mode:'workout',work:45,rest:15,ready:10,sets:3,order:'superset',setRest:60,count:6,focus:'arms'}}
+  {id:'p-ss-arms',name:'Arm supersets — 45s / 15s',cfg:{mode:'workout',work:45,rest:15,ready:10,sets:3,order:'superset',setRest:60,count:6,focus:'arms'}},
+  {id:'p-torch',name:'🔥 Calorie torcher — 40s / 20s × 5',cfg:{mode:'workout',work:40,rest:20,ready:10,sets:5,order:'circuit',setRest:60,count:8,focus:'core'},
+    list:['burpees','skipping','jump-squats','mountain-climbers','bag-power-round','high-knees','squat-thrusts','alternate-roundhouse-kicks']},
+  {id:'p-fightcon',name:'🥊 Fight conditioning — 1:00 / 0:15 × 3',cfg:{mode:'workout',work:60,rest:15,ready:10,sets:3,order:'circuit',setRest:60,count:8,focus:'fight'},
+    list:['skipping','shadow-boxing','alternate-roundhouse-kicks','burpees','knees-clinch','speed-punches','teep-jab-drill','elbows-knees']},
+  {id:'p-legsburn',name:'🦵 Legs & lungs — 45s / 15s × 4',cfg:{mode:'workout',work:45,rest:15,ready:10,sets:4,order:'superset',setRest:45,count:6,focus:'legs'},
+    list:['goblet-squats','jump-squats','reverse-lunges','high-knees','dumbbell-romanian-deadlift','squat-thrusts']},
+  {id:'p-quick',name:'⚡ Quick 15 — full body 40s / 20s',cfg:{mode:'workout',work:40,rest:20,ready:10,sets:3,order:'circuit',setRest:0,count:5,focus:'full'},
+    list:['goblet-squats','press-ups','bent-over-dumbbell-rows','mountain-climbers','dumbbell-shoulder-press']},
+  {id:'p-light',name:'🌿 Light day — core & mobility 45s / 30s × 2',cfg:{mode:'workout',work:45,rest:30,ready:10,sets:2,order:'circuit',setRest:60,count:7,focus:'core'},
+    list:['glute-bridges','dead-bug','plank','calf-raises','side-plank','reverse-flyes','dead-hang']},
+  {id:'p-shadow',name:'🌿 Easy shadow boxing — 6 × 2:00 / 1:00',cfg:{mode:'timer',rounds:6,work:120,rest:60,ready:10,timerAct:'shadow'}}
 ];
 const allPresets=()=>BUILTIN.concat(st.presets);
 
@@ -644,6 +659,25 @@ function renderCal(seq,k){
 }
 $('#timerAct').innerHTML=Object.entries(TIMER_ACT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('#timerAct').onchange=e=>{cfg().timerAct=e.target.value;save();render();};
+$('#kTarget').innerHTML=[150,200,300,400,500,600,800].map(k=>`<option value="${k}" ${k===500?'selected':''}>${k} kcal</option>`).join('');
+// adjust sets (workout) or rounds (timer), then round time if still short, to land nearest the target
+function fitTarget(){
+  if(!bmr()){ toast('Add your details in About you first'); renderMe(); show('me'); return; }
+  const T=+$('#kTarget').value, c=cfg();
+  if(c.mode==='workout' && !st.list.length) generate();
+  const key=c.mode==='timer'?'rounds':'sets', lo=STEP[key].min, hi=c.mode==='timer'?30:STEP[key].max;
+  const kc=()=>kcalFor(buildSeq());
+  let best=c[key], bd=1e9;
+  for(let v=lo;v<=hi;v++){ c[key]=v; const d=Math.abs(kc()-T); if(d<bd){bd=d;best=v;} }
+  c[key]=best;
+  while(kc()<T*0.95 && c.work<300){ c.work+= c.work<60?5:15; }
+  // if longer rounds overshoot now, trim sets back
+  while(c[key]>lo && kc()-T > T*0.05){ c[key]--; if(kc()<T*0.95){ c[key]++; break; } }
+  markCustom(); save(); render();
+  const k=kc(), t=buildSeq().reduce((a,p)=>a+p.dur,0);
+  toast(Math.abs(k-T)<=T*0.1 ? `~${Math.round(k)} kcal in ${fmt(t)}` : `Closest: ~${Math.round(k)} kcal in ${fmt(t)}`);
+}
+$('#kFit').onclick=fitTarget;
 $('#effortSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.effort=v;save();render();});
 
 /* ---------- about you ---------- */
