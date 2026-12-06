@@ -388,7 +388,7 @@ function render(){
     const label= c.order==='superset' ? (Math.floor(i/2)+1)+(i%2?'B':'A') : (i+1);
     const gap= c.order==='superset' && i>0 && i%2===0 ? 'pairgap':'';
     let h=`<li class="${gap}"><span class="num">${label}</span><span class="nm"><b>${esc(e.name)}</b><span class="tag">${CATS[e.cat]||e.cat}</span><button class="dur ${it.dur?'on':''}" data-a="dur" data-i="${i}">⏱ ${fmt(durOf(it))}</button> <a class="yt" href="${ytUrl(e)}" target="_blank" rel="noopener">▶ how to</a></span>
-      <button class="ib" data-a="up" data-i="${i}">↑</button><button class="ib" data-a="swap" data-i="${i}">⟳</button><button class="ib" data-a="del" data-i="${i}">✕</button></li>`;
+      <button class="ib" data-a="up" data-i="${i}">↑</button><button class="ib" data-a="down" data-i="${i}">↓</button><button class="ib" data-a="swap" data-i="${i}">⟳</button><button class="ib" data-a="del" data-i="${i}">✕</button></li>`;
     if(i===editDur) h+=`<li class="durrow"><div class="stepper"><button data-a="dm" data-i="${i}">−</button><output>${fmt(durOf(it))}</output><button data-a="dp" data-i="${i}">+</button></div>
       <button class="btn sm" data-a="dreset" data-i="${i}" title="Back to ${fmt(c.work)}">Reset</button><button class="btn sm acc" data-a="dur" data-i="${i}">Done</button></li>`;
     return h;
@@ -424,6 +424,7 @@ $('#exList').addEventListener('click',e=>{
   if(a==='dm'||a==='dp'){ stepDur(i,a==='dp'?1:-1); return; }
   if(a==='dreset'){ setDur(i,cfg().work); return; }
   if(a==='up'&&i>0){[st.list[i-1],st.list[i]]=[st.list[i],st.list[i-1]]; editDur=-1; offerMerge(i-1);}
+  if(a==='down'&&i<st.list.length-1){[st.list[i],st.list[i+1]]=[st.list[i+1],st.list[i]]; editDur=-1; offerMerge(i+1);}
   if(a==='del'){st.list.splice(i,1); editDur=-1; mergeAt=-1;}
   if(a==='swap'){swapAt(i);return;}
   if(st.list.length>=2) cfg().count=st.list.length;
