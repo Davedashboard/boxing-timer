@@ -250,6 +250,22 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             main.post { if (player == null) grabFocus(mode, ms.toLong().coerceIn(200, 10000)) }
         }
 
+        /** Open the Android share sheet with some text (workout export → Claude, notes, email…). */
+        @JavascriptInterface
+        fun share(title: String, text: String) {
+            main.post {
+                val send = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_SUBJECT, title)
+                    putExtra(Intent.EXTRA_TEXT, text)
+                }
+                try {
+                    startActivity(Intent.createChooser(send, title))
+                } catch (e: ActivityNotFoundException) {
+                }
+            }
+        }
+
         @JavascriptInterface
         fun vibrate(pattern: String) {
             val p = pattern.split(",").mapNotNull { it.trim().toLongOrNull() }
