@@ -65,6 +65,42 @@ select,input[type=text]{font:inherit;color:var(--txt);background:var(--card2);bo
 .exlist .nm{flex:1;min-width:0}
 .exlist .nm b{display:block;font-weight:600;font-size:15px}
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--mut);margin-top:3px;text-transform:capitalize}
+/* history calendar */
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calh b{font-family:Oswald;font-size:20px;letter-spacing:.04em}
+.calh button{width:40px;height:40px;border-radius:12px;background:var(--card2);font-size:20px;color:var(--acc)}
+.calw,.calg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.calw div{font-size:11px;font-weight:700;color:var(--mut);padding:4px 0;letter-spacing:.06em}
+.calw div:nth-child(7),.calg .cd:nth-child(7n){color:#ff6b6b}
+.calg{row-gap:4px}
+.cd{position:relative;display:grid;place-items:center;height:42px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.cd span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}
+.cd.out{opacity:.28}
+.cd.has span{border-color:var(--acc)}
+.cd.today span{color:var(--acc);font-weight:800}
+.cd.sel span{background:var(--acc);color:#111;border-color:var(--acc)}
+.cd.has.sel span{box-shadow:0 0 0 3px rgba(255,176,32,.35)}
+.dayh{font-family:Oswald;font-size:17px;margin:14px 0 6px;letter-spacing:.03em}
+.logitem.tap{cursor:pointer}
+.logitem .note{font-style:italic;color:var(--mut)}
+/* session detail sheet */
+#det{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;display:none;padding:16px 16px 40px}
+#det.on{display:block}
+#det h1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dstats div{background:var(--card2);border-radius:12px;padding:10px}
+.dstats span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.dstats b{font-family:Oswald;font-size:24px}
+.rates{display:flex;gap:6px}
+.rates button{flex:1;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:8px 2px;font-size:24px;line-height:1.1}
+.rates button small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px}
+.rates button.on{border-color:var(--acc);background:rgba(255,176,32,.14)}
+.rates button.on small{color:var(--acc)}
+#detNote{width:100%;min-height:96px;background:var(--card2);border:1px solid var(--line);border-radius:12px;color:var(--txt);font:inherit;font-size:16px;padding:10px;resize:vertical}
+.dex{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.dex:last-child{border-bottom:0}
+.cmp{font-size:14px;line-height:1.5}.cmp .up{color:#4ade80}.cmp .dn{color:#ff6b6b}
+#detMap{height:220px;background:var(--card2);border-radius:12px;overflow:hidden}
 .ib{width:32px;height:32px;border-radius:9px;background:var(--card2);font-size:15px;flex:none;display:grid;place-items:center;color:var(--mut)}
 a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
 .pairgap{border-top:2px solid var(--acc)!important}
@@ -286,7 +322,10 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="stats" id="logStats"></div>
   </div>
   <div class="card">
-    <h2>History</h2>
+    <div class="calh"><button id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button id="calNext" aria-label="Next month">›</button></div>
+    <div class="calw"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
+    <div class="calg" id="calGrid"></div>
+    <div class="dayh" id="dayTitle"></div>
     <div id="logList"></div>
     <div class="flex" style="margin-top:10px"><button class="btn sm" id="logCsv">⬇ CSV of log</button></div>
   </div>
@@ -337,6 +376,24 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   <p class="mut" id="meNote">Only stored on this phone. Used for the calorie estimate.</p>
 </section>
 
+<div id="det">
+  <h1><span id="detTitle">SESSION</span><button class="btn sm" id="detClose">Close</button></h1>
+  <div class="mut" id="detWhen" style="margin:-4px 0 12px"></div>
+  <div class="card" id="detSavedMsg" style="display:none;border-color:var(--acc)"><b>✅ Saved to your history.</b> <span class="mut">Add how it went and any comments below.</span></div>
+  <div class="card"><div class="dstats" id="detStats"></div></div>
+  <div class="card" id="detRouteCard" style="display:none"><h2>Route</h2><div id="detMap"></div>
+    <div class="flex" style="margin-top:8px"><button class="btn sm" id="detOpenMap">🗺 Open on map</button></div></div>
+  <div class="card" id="detSplitCard" style="display:none"><h2>Splits</h2><div class="splits" id="detSplits"></div></div>
+  <div class="card" id="detExCard" style="display:none"><h2>What you did</h2><div id="detEx"></div></div>
+  <div class="card" id="detCmpCard" style="display:none"><h2>Compared to last time</h2><div class="cmp" id="detCmp"></div></div>
+  <div class="card">
+    <h2>How was it?</h2>
+    <div class="rates" id="detRate"></div>
+    <h2 style="margin-top:14px">Comments</h2>
+    <textarea id="detNote" placeholder="How did it feel? Anything to remember next time…"></textarea>
+    <div class="flex" style="margin-top:10px"><button class="btn acc" id="detSave" style="flex:1">Save</button><button class="btn" id="detDel">Delete</button></div>
+  </div>
+</div>
 <div class="toastmsg" id="toast"></div>
 
 <!-- RUN -->
@@ -873,22 +930,112 @@ function renderLog(){
   const P=Object.values(prog);
   $('#logProg').innerHTML=P.length? P.map(p=>`<div class="prog"><span>${esc(p.name)}</span><span>${p.last>p.first?`${r1(p.first)} → <span class="up">${r1(p.last)} kg ▲</span>`:`${r1(p.last)} kg`} <span class="mut" style="font-size:12px">· ${p.n}×</span></span></div>`).join('')
     : '<div class="mut">Tap <b>+ kg</b> on an exercise in your workout to start tracking weights.</div>';
-  let last='';
-  $('#logList').innerHTML= st.log.length ? st.log.slice(0,200).map((s,i)=>{
-    const dk=new Date(s.t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); let h='';
-    if(dk!==last){ last=dk; h+=`<div class="logday">${dk}</div>`; }
-    if(s.kind==='run') return h+`<div class="logitem"><div class="grow"><b>🏃 Run · ${(s.km||0).toFixed(2)} km</b>
-      <small>${fmt(s.secs)} · ${paceStr(s.secs,s.km)} /km${s.kcal?` · ~${s.kcal} kcal`:''}</small></div>
-      ${s.route&&s.route.length?`<button class="ib" data-route="${s.t}" title="Route">🗺</button>`:''}<button class="ib" data-del="${s.t}" title="Delete">✕</button></div>`;
-    const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
-    return h+`<div class="logitem"><div class="grow"><b>${esc(s.name)}</b>${s.manual?' <span class="mut">(logged)</span>':''}
-      <small>${fmt(s.secs)}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}</div>
-      <button class="ib" data-del="${s.t}" title="Delete">✕</button></div>`;
-  }).join('') : '<div class="mut">Finish a workout and it shows up here. You can also log one above.</div>';
+  renderCal();
   $('#actDate').value=dayKey(Date.now()); $('#lwDate').value=dayKey(Date.now()); renderLw();
 }
+/* calendar */
+const RATES=[['😫','Rough'],['😕','Meh'],['🙂','OK'],['💪','Good'],['🔥','Great']];
+const CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null};
+function logItem(s){
+  const r=s.rate?RATES[s.rate-1][0]+' ':'', note=s.note?`<small class="note">“${esc(s.note.length>70?s.note.slice(0,70)+'…':s.note)}”</small>`:'';
+  const tm=new Date(s.t).toTimeString().slice(0,5);
+  if(s.kind==='run') return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}🏃 Run · ${(s.km||0).toFixed(2)} km</b>
+    <small>${tm} · ${fmt(s.secs)} · ${paceStr(s.secs,s.km)} /km${s.kcal?` · ~${s.kcal} kcal`:''}</small>${note}</div><span class="mut">›</span></div>`;
+  const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
+  return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}${esc(s.name)}</b>${s.manual?' <span class="mut">(logged)</span>':''}
+    <small>${tm} · ${fmt(s.secs)}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}${note}</div><span class="mut">›</span></div>`;
+}
+function renderCal(){
+  if(!CAL.sel) CAL.sel=dayKey(Date.now());
+  const done=new Set(st.log.map(s=>dayKey(s.t))), today=dayKey(Date.now());
+  const first=new Date(CAL.y,CAL.m,1), lead=(first.getDay()+6)%7, days=new Date(CAL.y,CAL.m+1,0).getDate();
+  $('#calTitle').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'}).toUpperCase();
+  let h=''; const cells=Math.ceil((lead+days)/7)*7;
+  for(let i=0;i<cells;i++){ const d=new Date(CAL.y,CAL.m,1-lead+i), k=dayKey(d.getTime());
+    h+=`<div class="cd${d.getMonth()!==CAL.m?' out':''}${done.has(k)?' has':''}${k===today?' today':''}${k===CAL.sel?' sel':''}" data-day="${k}"><span>${d.getDate()}</span></div>`; }
+  $('#calGrid').innerHTML=h;
+  const [y,mo,da]=CAL.sel.split('-').map(Number), sd=new Date(y,mo-1,da);
+  $('#dayTitle').textContent=(CAL.sel===today?'Today · ':'')+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const list=st.log.filter(s=>dayKey(s.t)===CAL.sel).sort((a,b)=>a.t-b.t);
+  $('#logList').innerHTML= list.length ? list.map(logItem).join('') : `<div class="mut">${st.log.length?'No training this day.':'Finish a workout or run and it shows up here. You can also log one below.'}</div>`;
+}
+$('#calGrid').addEventListener('click',e=>{ const c=e.target.closest('[data-day]'); if(!c) return; CAL.sel=c.dataset.day;
+  const [y,m]=CAL.sel.split('-').map(Number); CAL.y=y; CAL.m=m-1; renderCal(); });
+$('#calPrev').onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCal(); };
+$('#calNext').onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCal(); };
+// swipe left/right on the calendar to change month
+(()=>{ let x0=null; const g=$('#calGrid'); g.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+  g.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>60) (dx<0?$('#calNext'):$('#calPrev')).onclick(); },{passive:true}); })();
+
+/* session detail */
+const DET={t:0,rate:0,delArm:0};
+function routeSvg(segs,W,H){
+  const all=segs.flat(); if(all.length<2) return '';
+  const la0=all[0][0]*Math.PI/180, xy=p=>[p[1]*Math.cos(la0),-p[0]], P=all.map(xy);
+  const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), mx=Math.min(...xs), my=Math.min(...ys), sw=Math.max(...xs)-mx||1e-5, sh=Math.max(...ys)-my||1e-5;
+  const k=Math.min((W-30)/sw,(H-30)/sh), ox=(W-sw*k)/2, oy=(H-sh*k)/2, f=p=>{const q=xy(p);return [(ox+(q[0]-mx)*k).toFixed(1),(oy+(q[1]-my)*k).toFixed(1)];};
+  const a=f(all[0]), b=f(all[all.length-1]);
+  return `<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}">${segs.map(sg=>`<polyline fill="none" stroke="#ffb020" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="${sg.map(p=>f(p).join(',')).join(' ')}"/>`).join('')}
+    <circle cx="${a[0]}" cy="${a[1]}" r="6" fill="#4ade80" stroke="#fff" stroke-width="2"/><circle cx="${b[0]}" cy="${b[1]}" r="6" fill="#ff6b6b" stroke="#fff" stroke-width="2"/></svg>`;
+}
+function detCompare(e){
+  const older=st.log.filter(s=>s.t<e.t), out=[];
+  const sec=v=>{v=Math.round(Math.abs(v));return v>=60?Math.floor(v/60)+'m '+(v%60)+'s':v+'s';};
+  if(e.kind==='run'){
+    const runs=older.filter(s=>s.kind==='run'&&s.km>0.3); if(!runs.length) return '<div>Your first run in the app — nice one. 🎉</div>';
+    const p=s=>s.secs/s.km, me=p(e), prev=runs[0], d=me-p(prev);
+    out.push(`Pace vs last run: <b class="${d<=0?'up':'dn'}">${sec(d)}/km ${d<=0?'faster':'slower'}</b>`);
+    const best=Math.min(...runs.map(p)); if(e.km>0.3&&me<best) out.push('🏆 <b class="up">Fastest average pace yet</b>');
+    const far=Math.max(...runs.map(s=>s.km)); if(e.km>far) out.push('🏆 <b class="up">Longest run yet</b>');
+    out.push(`Distance vs last run: ${(e.km-prev.km>=0?'+':'')}${(e.km-prev.km).toFixed(2)} km`);
+    out.push(`Run number ${runs.length+1}`);
+  } else {
+    const same=older.filter(s=>s.kind===e.kind&&s.name===e.name); if(!same.length) return `<div>First time logging <b>${esc(e.name)}</b>.</div>`;
+    const prev=same[0], d=e.secs-prev.secs;
+    out.push(`Session ${same.length+1} of ${esc(e.name)}`);
+    if(d) out.push(`Time vs last: ${d>0?'+':'−'}${sec(d)}`);
+    (e.ex||[]).forEach(x=>{ if(!x.kg) return; const px=(prev.ex||[]).find(y=>y.id===x.id); if(px&&px.kg&&px.kg!==x.kg)
+      out.push(`${esc(x.name)}: ${r1(px.kg)} → <b class="${x.kg>px.kg?'up':'dn'}">${r1(x.kg)} kg ${x.kg>px.kg?'▲':'▼'}</b>`); });
+  }
+  return out.map(x=>`<div>${x}</div>`).join('');
+}
+function detRate(){ $('#detRate').innerHTML=RATES.map(([em,l],i)=>`<button class="${DET.rate===i+1?'on':''}" data-r="${i+1}">${em}<small>${l}</small></button>`).join(''); }
+function openDetail(t,fresh){
+  const e=st.log.find(s=>s.t===t); if(!e) return;
+  DET.t=t; DET.rate=e.rate||0; DET.delArm=0; $('#detDel').textContent='Delete';
+  $('#detTitle').textContent= e.kind==='run' ? 'RUN' : e.name.toUpperCase();
+  $('#detWhen').textContent=new Date(e.t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Date(e.t).toTimeString().slice(0,5)+(e.manual||e.kind==='manual'?' · logged by hand':'');
+  $('#detSavedMsg').style.display=fresh?'':'none';
+  const S=[['Total time',fmt(e.secs)]];
+  if(e.kind==='run'){ S.push(['Distance',(e.km||0).toFixed(2)+' km'],['Avg pace',paceStr(e.secs,e.km)+' /km']); }
+  else if(e.workSecs&&e.workSecs!==e.secs) S.push(['Working',fmt(e.workSecs)]);
+  if(e.kind!=='run'&&e.ex&&e.ex.length) S.push(['Exercises',e.ex.length]);
+  S.push(['Calories',e.kcal?'~'+e.kcal:'–']);
+  $('#detStats').innerHTML=S.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  const route=e.route&&e.route.flat().length>1;
+  $('#detRouteCard').style.display=route?'':'none'; if(route) setTimeout(()=>{ const m=$('#detMap'); m.innerHTML=routeSvg(e.route,m.clientWidth||340,220); },30);
+  $('#detSplitCard').style.display=e.splits&&e.splits.length?'':'none';
+  $('#detSplits').innerHTML=(e.splits||[]).map((x,i)=>`<div><span>Km ${i+1}</span><b>${fmt(Math.round(x))}</b></div>`).join('');
+  const ex=(e.ex||[]).filter(x=>x.name);
+  $('#detExCard').style.display=ex.length?'':'none';
+  $('#detEx').innerHTML=ex.map(x=>`<div class="dex"><span>${esc(x.name)}</span><span class="mut">${x.sets>1?x.sets+' × ':''}${fmt(Math.round(x.secs/(x.sets||1)))}${x.kg?` · <b style="color:var(--txt)">${r1(x.kg)} kg</b>`:''}</span></div>`).join('');
+  const cmp=e.kind==='manual'?'':detCompare(e);
+  $('#detCmpCard').style.display=cmp?'':'none'; $('#detCmp').innerHTML=cmp;
+  $('#detNote').value=e.note||''; detRate();
+  $('#det').classList.add('on'); $('#det').scrollTop=0;
+}
+function closeDetail(){ $('#det').classList.remove('on'); if($('#log').classList.contains('on')) renderLog(); }
+$('#detRate').addEventListener('click',e=>{ const b=e.target.closest('[data-r]'); if(!b) return; const r=+b.dataset.r; DET.rate=DET.rate===r?0:r; detRate(); });
+$('#detSave').onclick=()=>{ const e=st.log.find(s=>s.t===DET.t); if(e){ const n=$('#detNote').value.trim();
+  if(DET.rate) e.rate=DET.rate; else delete e.rate; if(n) e.note=n; else delete e.note; save(); toast('Saved'); } closeDetail(); };
+$('#detClose').onclick=closeDetail;
+$('#detDel').onclick=()=>{ if(!DET.delArm){ DET.delArm=1; $('#detDel').textContent='Delete?'; setTimeout(()=>{DET.delArm=0;$('#detDel').textContent='Delete';},2500); return; }
+  st.log=st.log.filter(s=>s.t!==DET.t); save(); toast('Deleted'); closeDetail(); };
+$('#detOpenMap').onclick=()=>{ const en=st.log.find(s=>s.t===DET.t); if(!en) return; $('#det').classList.remove('on'); RUN.view=en; goTab('runv'); setTimeout(()=>runDraw(true),300); };
+
 let logDelArm=0;
 $('#logList').addEventListener('click',e=>{
+  const ob=e.target.closest('[data-open]'); if(ob){ openDetail(+ob.dataset.open); return; }
   const rb=e.target.closest('[data-route]'); if(rb){ const en=st.log.find(s=>s.t===+rb.dataset.route); if(en){ RUN.view=en; goTab('runv'); setTimeout(()=>runDraw(true),300);} return; }
   const b=e.target.closest('[data-del]'); if(!b) return; const t=+b.dataset.del;
   if(logDelArm!==t){ logDelArm=t; b.textContent='Del?'; setTimeout(()=>{ if(logDelArm===t){logDelArm=0; b.textContent='✕';} },2500); return; }
@@ -906,10 +1053,10 @@ $('#actAdd').onclick=()=>{
 };
 $('#logCsv').onclick=()=>{
   const q=v=>{v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
-  const rows=[['Date','Time','Session','Type','Total (s)','Exercise','Sets','Work (s)','Weight (kg)','Session kcal'].join(',')];
+  const rows=[['Date','Time','Session','Type','Total (s)','Exercise','Sets','Work (s)','Weight (kg)','Session kcal','Rating','Comments'].join(',')];
   st.log.slice().reverse().forEach(s=>{ const d=new Date(s.t), ds=dayKey(s.t), ts=d.toTimeString().slice(0,5);
     const ex=s.ex&&s.ex.length?s.ex:[{name:'',sets:'',secs:s.workSecs,kg:''}];
-    ex.forEach((x,j)=>rows.push([ds,ts,s.name,s.kind==='manual'?'activity':'timer',s.secs,x.name,x.sets,x.secs,x.kg||'',j===0?(s.kcal||''):''].map(q).join(','))); });
+    ex.forEach((x,j)=>rows.push([ds,ts,s.name,s.kind==='manual'?'activity':'timer',s.secs,x.name,x.sets,x.secs,x.kg||'',j===0?(s.kcal||''):'',j===0&&s.rate?RATES[s.rate-1][1]:'',j===0?(s.note||''):''].map(q).join(','))); });
   if(!st.log.length){ toast('Nothing logged yet'); return; }
   const text=rows.join('\n')+'\n', name='workout-log.csv';
   if(NATIVE){ shareText(name,text); return; }
@@ -1049,6 +1196,7 @@ function runEnd(keep){
     addEntry(en); say(`Run finished. ${km.toFixed(2)} kilometres.`); toast(`Saved: ${km.toFixed(2)} km in ${fmt(el)}`);
   } else if(keep) toast('Too short to save');
   runReset(); RUN.view=en; runDraw(true);
+  if(en) setTimeout(()=>openDetail(en.t,true),900);
 }
 $('#runCtl').addEventListener('click',e=>{
   const id=e.target.id;
@@ -1194,6 +1342,7 @@ function finish(){
   $('#rDone').innerHTML= en&&en.ex.some(x=>x.id) ? en.ex.map(x=>esc(x.name)+(x.kg?` · ${r1(x.kg)} kg`:'')+` <span style="opacity:.7">×${x.sets}</span>`).join('<br>') : '';
   $('#rTip').textContent='Tap ✕ to go back'; $('#rHow').style.display='none'; $('#rBar').style.width='100%'; $('#rTotal').textContent='0:00';
   releaseWake(); bgOff();
+  if(en) setTimeout(()=>{ if(!seq.length) openDetail(en.t,true); },1800);
 }
 function togglePause(){
   if(!seq.length) return; unlock();
@@ -1229,6 +1378,7 @@ window.__nativeTick=()=>{
 
 // Android back button
 window.__back=()=>{
+  if($('#det').classList.contains('on')){ closeDetail(); return true; }
   if(['library','me','log','runv'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
   if($('#run').classList.contains('on')){
     if(!seq.length){ show('setup'); render(); return true; }
