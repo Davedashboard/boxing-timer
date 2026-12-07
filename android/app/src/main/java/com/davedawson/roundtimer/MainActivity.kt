@@ -23,6 +23,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import android.speech.tts.TextToSpeech
+import android.view.View
 import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
@@ -37,13 +38,59 @@ import java.util.Locale
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var web: WebView
+
+    /** True while a timer or run is going: keep the page running as if on screen. */
+    private fun busy() = TimerService.active || RunService.active
+
+    /**
+     * A WebView that carries on as "visible" while a timer/run is going, so the page's
+     * timers and sounds aren't paused or throttled when the app goes to the background.
+     */
+    private inner class BgWebView(ctx: Context) : WebView(ctx) {
+        override fun onWindowVisibilityChanged(visibility: Int) {
+            if (visibility != View.VISIBLE && busy()) super.onWindowVisibilityChanged(View.VISIBLE)
+            else super.onWindowVisibilityChanged(visibility)
+        }
+    }
+
+    // Heartbeat: while in the background, tick the page's timer from native code
+    // (browser timers get slowed down in the background; this keeps bells & voice on time)
+    private var inBackground = false
+    private val heartbeat = object : Runnable {
+        override fun run() {
+            if (!inBackground || !busy()) return
+            web.evaluateJavascript("window.__nativeTick&&window.__nativeTick()", null)
+            main.postDelayed(this, 250)
+        }
+    }
+    private fun startHeartbeat() { main.removeCallbacks(heartbeat); if (inBackground && busy()) main.post(heartbeat) }
+
+    override fun onStop() {
+        super.onStop()
+        inBackground = true
+        startHeartbeat()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        inBackground = false
+        main.removeCallbacks(heartbeat)
+    }
+
+    private var askedNotes = false
+    private fun askNotificationsOnce() {
+        if (askedNotes || Build.VERSION.SDK_INT < 33) return
+        askedNotes = true
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 8)
+    }
     private val RUN_PERMS = 7
 
     private fun hasLocation() = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     /** Ask for location (and notifications on Android 13+), then start the run if allowed. */
     private fun startRunWithPermission() {
-        if (hasLocation()) { RunService.start(this); return }
+        if (hasLocation()) { RunService.start(this); startHeartbeat(); return }
         val perms = arrayListOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
         if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
         requestPermissions(perms.toTypedArray(), RUN_PERMS)
@@ -53,7 +100,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != RUN_PERMS) return
         val ok = hasLocation()
-        if (ok) RunService.start(this)
+        if (ok) { RunService.start(this); startHeartbeat() }
         web.evaluateJavascript("window.__runPerm && window.__runPerm($ok)", null)
     }
     private var tts: TextToSpeech? = null
@@ -154,7 +201,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
 
-        web = WebView(this)
+        web = BgWebView(this)
         setContentView(web)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
@@ -226,6 +273,8 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
 
     override fun onDestroy() {
+        main.removeCallbacks(heartbeat)
+        if (TimerService.active) TimerService.stop(this)
         stopVoice()
         abandonFocus()
         tts?.shutdown()
@@ -287,11 +336,22 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             }
         }
 
+        // ---- keep running in the background ----
+        /** Timer/workout started: keep the app alive and ticking with the app in the background. */
+        @JavascriptInterface
+        fun bgStart() {
+            main.post { askNotificationsOnce(); TimerService.start(this@MainActivity); startHeartbeat() }
+        }
+        @JavascriptInterface
+        fun bgStop() {
+            main.post { TimerService.stop(this@MainActivity) }
+        }
+
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */
         @JavascriptInterface
         fun runStart(): String {
-            if (hasLocation()) { main.post { RunService.start(this@MainActivity) }; return "started" }
+            if (hasLocation()) { main.post { RunService.start(this@MainActivity); startHeartbeat() }; return "started" }
             main.post { startRunWithPermission() }
             return "asking"
         }

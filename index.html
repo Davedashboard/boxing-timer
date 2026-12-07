@@ -664,6 +664,9 @@ function A(){ if(!ac){const C=window.AudioContext||window.webkitAudioContext; ac
   master.connect(lim).connect(ac.destination); setSfx();} if(ac.state==='suspended') ac.resume(); return ac; }
 function setSfx(){ if(master) master.gain.value=0.9*((cfg().sfxVol||100)/100); }
 // ask the Android app to lower/pause other music (Spotify) for the next ms milliseconds
+// keep the timer going with the app in the background (Android app only)
+function bgOn(){ try{ NATIVE&&AndroidApp.bgStart&&AndroidApp.bgStart(); }catch(e){} }
+function bgOff(){ try{ NATIVE&&AndroidApp.bgStop&&AndroidApp.bgStop(); }catch(e){} }
 function duck(ms){ if(!NATIVE) return; try{ AndroidApp.duck(ms|0, cfg().music||'duck'); }catch(e){} }
 function unlock(){
   try{ if(!NATIVE && 'speechSynthesis' in window && !window.__spk){ window.__spk=1; const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u);} }catch(e){}
@@ -1129,7 +1132,7 @@ function startRun(){
   announced=-1;
   unlock(); seq=buildSeq(); if(!seq.some(p=>p.type==='work')) return;
   $('#run').classList.remove('done'); $('#rDone').innerHTML=''; $('#rTip').textContent=''; show('run'); begin(0,now());
-  clearInterval(iv); iv=setInterval(tick,100); reqWake();
+  clearInterval(iv); iv=setInterval(tick,100); reqWake(); bgOn();
 }
 function begin(i,startAt,silent){
   idx=i; const p=seq[i]; pEnd=startAt+p.dur*1000; fired={}; paused=null;
@@ -1190,7 +1193,7 @@ function finish(){
   $('#rNext').textContent= en ? `${fmt(en.secs)} total · ${fmt(en.workSecs)} working` : '';
   $('#rDone').innerHTML= en&&en.ex.some(x=>x.id) ? en.ex.map(x=>esc(x.name)+(x.kg?` · ${r1(x.kg)} kg`:'')+` <span style="opacity:.7">×${x.sets}</span>`).join('<br>') : '';
   $('#rTip').textContent='Tap ✕ to go back'; $('#rHow').style.display='none'; $('#rBar').style.width='100%'; $('#rTotal').textContent='0:00';
-  releaseWake();
+  releaseWake(); bgOff();
 }
 function togglePause(){
   if(!seq.length) return; unlock();
@@ -1203,7 +1206,7 @@ $('#cBack').onclick=()=>{ if(!seq.length) return; announced=-1; const p=seq[idx]
 $('#cStop').onclick=()=>{
   if(!seq.length){ show('setup'); render(); return; }
   if(!stopArm){ stopArm=1; $('#cStop').textContent='Stop?'; $('#cStop').style.fontSize='16px'; setTimeout(()=>{stopArm=0;$('#cStop').textContent='✕';$('#cStop').style.fontSize='';},2500); return; }
-  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; clearInterval(iv); iv=null; seq=[]; releaseWake(); show('setup'); render();
+  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; clearInterval(iv); iv=null; seq=[]; releaseWake(); bgOff(); show('setup'); render();
 };
 $('#startBtn').onclick=startRun;
 
@@ -1216,6 +1219,13 @@ async function reqWake(){
 }
 function releaseWake(){ try{wake&&wake.release();}catch(e){} wake=null; }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ if(seq.length){ if(!wake) reqWake(); A(); tick(); } } });
+
+// heartbeat from the Android app while it's in the background (browser timers get slowed there)
+let lastNativeRun=0;
+window.__nativeTick=()=>{
+  try{ if(seq.length) tick(); }catch(e){}
+  try{ if(RUN.iv && Date.now()-lastNativeRun>=1000){ lastNativeRun=Date.now(); runPoll(); } }catch(e){}
+};
 
 // Android back button
 window.__back=()=>{

@@ -15,6 +15,7 @@ import android.location.LocationManager
 import android.os.Build
 import android.os.IBinder
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
@@ -86,6 +87,8 @@ class RunService : Service(), LocationListener {
         }
     }
 
+    private var wake: PowerManager.WakeLock? = null
+
     private val lm by lazy { getSystemService(Context.LOCATION_SERVICE) as LocationManager }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -114,6 +117,12 @@ class RunService : Service(), LocationListener {
             startForeground(NOTE_ID, note)
         }
         if (!active) { stopSelf(); return START_NOT_STICKY }   // restarted after the app was killed: nothing to track
+        if (wake == null) {
+            // keep the CPU awake between GPS fixes so split announcements come on time
+            wake = (getSystemService(Context.POWER_SERVICE) as PowerManager)
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RoundTimer:run")
+                .apply { setReferenceCounted(false); acquire(6 * 60 * 60 * 1000L) }
+        }
         try {
             lm.removeUpdates(this)
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this, Looper.getMainLooper())
@@ -141,6 +150,8 @@ class RunService : Service(), LocationListener {
 
     override fun onDestroy() {
         try { lm.removeUpdates(this) } catch (e: Exception) {}
+        try { wake?.release() } catch (e: Exception) {}
+        wake = null
         super.onDestroy()
     }
 }
