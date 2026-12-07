@@ -958,7 +958,7 @@ async function runMapInit(){
   $('#mapNote').textContent= ok?'':'Map needs an internet connection — tracking still works without it.';
   if(!ok||RUN.map) { if(RUN.map) setTimeout(()=>RUN.map.invalidateSize(),50); return; }
   RUN.map=L.map('map',{zoomControl:false,attributionControl:true}).setView([55.93,-4.32],14);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap, © CARTO'}).addTo(RUN.map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(RUN.map);
   RUN.line=L.layerGroup().addTo(RUN.map);
   RUN.dot=L.circleMarker([0,0],{radius:7,color:'#fff',weight:2,fillColor:'#ffb020',fillOpacity:1});
   RUN.map.on('dragstart',()=>{RUN.follow=false;});
