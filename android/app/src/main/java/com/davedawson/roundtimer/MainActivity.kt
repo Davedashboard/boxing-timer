@@ -299,6 +299,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         @JavascriptInterface fun runResume() { RunService.resume() }
         @JavascriptInterface fun runStop() { main.post { RunService.stop(this@MainActivity) } }
         @JavascriptInterface fun runState(from: Int): String = RunService.state(from)
+        @JavascriptInterface fun runConfig(json: String) { RunService.configure(json) }
 
         @JavascriptInterface
         fun vibrate(pattern: String) {
