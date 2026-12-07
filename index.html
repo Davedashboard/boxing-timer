@@ -22,7 +22,8 @@
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.view{display:none;max-width:560px;margin:0 auto;padding:16px 14px calc(180px + env(safe-area-inset-bottom))}
+.view{display:none;max-width:560px;margin:0 auto;padding:16px 14px calc(110px + env(safe-area-inset-bottom))}
+#setup{padding-bottom:calc(250px + env(safe-area-inset-bottom))}
 .view.on{display:block}
 h1{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.04em;font-size:28px;margin:4px 0 14px;display:flex;align-items:center;justify-content:space-between}
 h1 small{font-family:Inter;font-size:13px;font-weight:600;color:var(--acc)}
@@ -67,12 +68,12 @@ select,input[type=text]{font:inherit;color:var(--txt);background:var(--card2);bo
 .ib{width:32px;height:32px;border-radius:9px;background:var(--card2);font-size:15px;flex:none;display:grid;place-items:center;color:var(--mut)}
 a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
 .pairgap{border-top:2px solid var(--acc)!important}
-.startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20px)}
+.startbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));padding:12px 14px 10px;z-index:9;background:linear-gradient(transparent,var(--bg) 20px)}
 .startbar .in{max-width:560px;margin:0 auto}
 .start{width:100%;padding:18px;border-radius:16px;background:var(--work);font-family:Oswald;font-size:24px;letter-spacing:.08em;font-weight:700}
 .summary{text-align:center;color:var(--mut);font-size:13px;margin-bottom:8px}
 /* run */
-#run{position:fixed;inset:0;max-width:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:none;flex-direction:column;background:var(--ready);transition:background .3s}
+#run{position:fixed;inset:0;z-index:30;max-width:none;padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:none;flex-direction:column;background:var(--ready);transition:background .3s}
 #run.on{display:flex}
 #run.work{background:var(--work)}#run.warn{background:var(--warn)}#run.rest{background:var(--rest)}#run.ready{background:var(--ready)}#run.done{background:var(--done)}
 .rtop{display:flex;justify-content:space-between;align-items:flex-start;font-weight:700}
@@ -92,6 +93,11 @@ a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-
 .ctrls .main{background:#fff;color:#111}
 .paused .time{opacity:.45}
 .tip{font-size:12px;opacity:.75;text-align:center;margin-top:8px}
+.donelist{margin-top:14px;font-size:15px;font-weight:600;line-height:1.6;opacity:.95}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
+.tabbar button{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut)}
+.tabbar button i{font-style:normal;font-size:20px;line-height:1;filter:grayscale(1);opacity:.7}
+.tabbar button.on{color:var(--acc)}.tabbar button.on i{filter:none;opacity:1}
 .libcat{margin-bottom:12px}
 .libcat h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:4px 0 4px}
 .libitem{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
@@ -124,7 +130,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v8</small></span> <span class="flex"><button class="btn sm" id="toLog">📈 Log</button><button class="btn sm" id="toLib">Exercises</button></span></h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v9</small></span> </h1>
 
   <div class="card">
     <h2>Preset</h2>
@@ -222,9 +228,16 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   </div></div>
 </section>
 
+<nav class="tabbar" id="tabbar">
+  <button data-v="setup"><i>⏱</i>Timer</button>
+  <button data-v="log"><i>📈</i>History</button>
+  <button data-v="library"><i>🏋</i>Exercises</button>
+  <button data-v="me"><i>👤</i>You</button>
+</nav>
+
 <!-- LIBRARY -->
 <section id="library" class="view">
-  <h1>EXERCISES <button class="btn sm" id="libBack">Done</button></h1>
+  <h1>EXERCISES</h1>
   <div class="card">
     <h2>Add your own</h2>
     <input type="text" id="newName" placeholder="Exercise name">
@@ -239,10 +252,25 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- LOG -->
 <section id="log" class="view">
-  <h1>LOG <button class="btn sm" id="logBack">Done</button></h1>
+  <h1>HISTORY</h1>
   <div class="card">
     <h2>Last 7 days</h2>
     <div class="stats" id="logStats"></div>
+  </div>
+  <div class="card">
+    <h2>History</h2>
+    <div id="logList"></div>
+    <div class="flex" style="margin-top:10px"><button class="btn sm" id="logCsv">⬇ CSV of log</button></div>
+  </div>
+  <div class="card">
+    <h2>Log a workout</h2>
+    <p class="mut" style="margin:0 0 8px">Did a workout without the timer running all the way? Log it here.</p>
+    <select id="lwSel"></select>
+    <div class="mut" id="lwInfo" style="margin-top:6px;font-size:13px"></div>
+    <div class="flex" style="margin-top:8px">
+      <input type="date" id="lwDate" class="kgin" style="flex:1;min-width:0;width:0;font-size:16px">
+      <button class="btn acc" id="lwAdd">Log it</button>
+    </div>
   </div>
   <div class="card">
     <h2>Add an activity</h2>
@@ -261,16 +289,11 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <h2>Weights</h2>
     <div id="logProg"></div>
   </div>
-  <div class="card">
-    <h2>History</h2>
-    <div id="logList"></div>
-    <div class="flex" style="margin-top:10px"><button class="btn sm" id="logCsv">⬇ CSV of log</button></div>
-  </div>
 </section>
 
 <!-- ABOUT YOU -->
 <section id="me" class="view">
-  <h1>ABOUT YOU <button class="btn sm" id="meBack">Done</button></h1>
+  <h1>ABOUT YOU</h1>
   <div class="card">
     <h2>Units</h2>
     <div class="seg" id="unitSeg"><button data-v="uk">st / lb · ft / in</button><button data-v="metric">kg · cm</button></div>
@@ -299,6 +322,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="ex" id="rEx"></div>
     <div class="exnext" id="rNext"></div>
     <a class="howto" id="rHow" target="_blank" rel="noopener" style="display:none">▶ How to do it</a>
+    <div class="donelist" id="rDone"></div>
   </div>
   <div class="bar"><i id="rBar"></i></div>
   <div class="ctrls">
@@ -573,9 +597,18 @@ $('#presetDel').onclick=()=>{
 };
 
 /* ---------- library view ---------- */
-function show(id){$$('.view').forEach(v=>v.classList.toggle('on',v.id===id));window.scrollTo(0,0);}
-$('#toLib').onclick=()=>{renderLib();show('library');};
-$('#libBack').onclick=()=>{render();show('setup');};
+function show(id){
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
+  $('#tabbar').style.display= id==='run'?'none':'';
+  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+  window.scrollTo(0,0);
+}
+function goTab(id){
+  if($('#me').classList.contains('on')&&id!=='me') readMe();
+  if(id==='setup') render(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe();
+  show(id);
+}
+$('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) goTab(b.dataset.v);});
 $('#newCat').innerHTML=Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 $('#newAdd').onclick=()=>{
   const n=$('#newName').value.trim(); if(!n) return;
@@ -714,7 +747,7 @@ $('#timerAct').onchange=e=>{cfg().timerAct=e.target.value;save();render();};
 $('#kTarget').innerHTML=[150,200,300,400,500,600,800].map(k=>`<option value="${k}" ${k===500?'selected':''}>${k} kcal</option>`).join('');
 // adjust sets (workout) or rounds (timer), then round time if still short, to land nearest the target
 function fitTarget(){
-  if(!bmr()){ toast('Add your details in About you first'); renderMe(); show('me'); return; }
+  if(!bmr()){ toast('Add your details in About you first'); goTab('me'); return; }
   const T=+$('#kTarget').value, c=cfg();
   if(c.mode==='workout' && !st.list.length) generate();
   const key=c.mode==='timer'?'rounds':'sets', lo=STEP[key].min, hi=c.mode==='timer'?30:STEP[key].max;
@@ -757,8 +790,7 @@ function readMe(){
 ['#meAge','#meHcm','#meWkg','#meHft','#meHin','#meWst','#meWlb'].forEach(id=>$(id).addEventListener('input',readMe));
 $('#unitSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.units=v;save();renderMe();});
 $('#sexSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.sex=v;save();renderMe();});
-$('#toMe').onclick=()=>{renderMe();show('me');};
-$('#meBack').onclick=()=>{readMe();render();show('setup');};
+$('#toMe').onclick=()=>goTab('me');
 
 /* ---------- weights & log ---------- */
 const kgAble=e=>!['cardio','fight'].includes(e.cat);
@@ -766,19 +798,39 @@ function setKg(id,v){ v=Math.round(v*2)/2; if(v>0) st.wt[id]=v; else delete st.w
 function readKg(){ const el=$('#kgIn'), it=st.list[editKg]; if(!el||!it) return; const v=parseFloat(el.value); setKg(it.id, v>0?v:0); }
 document.addEventListener('input',e=>{ if(e.target.id==='kgIn') readKg(); });
 function bestKg(id){ let b=0; st.log.forEach(s=>(s.ex||[]).forEach(x=>{ if(x.id===id&&x.kg>b) b=x.kg; })); return b; }
-// called with the sequence and how far through it we got (index of the last phase reached)
-function logSession(sq,uptoIdx,partial){
-  const done=sq.slice(0,uptoIdx+1), work=done.filter(p=>p.type==='work');
-  const workSecs=work.reduce((a,p)=>a+p.dur,0); if(workSecs<60) return;
+// Build a history entry from a completed sequence (uses the current cfg / list / weights)
+function makeEntry(sq,name,t){
+  const done=sq, work=done.filter(p=>p.type==='work');
+  const workSecs=work.reduce((a,p)=>a+p.dur,0); if(!workSecs) return null;
   const c=cfg(), b=bmr(), by={};
   work.forEach(p=>{ const key=p.ex||'_'; (by[key]=by[key]||{id:p.ex||'',secs:0,sets:0}); by[key].secs+=p.dur; by[key].sets++; });
   const ex=Object.values(by).map(x=>{ const e=x.id?exById(x.id):null; return {id:x.id,name:e?e.name:(TIMER_ACT[c.timerAct]||TIMER_ACT.bag)[0],sets:x.sets,secs:x.secs,kg:x.id&&st.wt[x.id]?st.wt[x.id]:0}; });
-  const pre=allPresets().find(p=>p.id===st.preset);
-  st.log.unshift({t:Date.now(),kind:'timer',name:pre?pre.name.replace(/\s+—.*$/,''):(c.mode==='timer'?'Rounds':(FOCUS[c.focus]||{}).name||'Workout'),
-    secs:done.reduce((a,p)=>a+p.dur,0),workSecs,kcal:b?Math.round(done.reduce((a,p)=>a+kcalPhase(p,b),0)):0,partial:!!partial,ex});
-  if(st.log.length>1000) st.log.length=1000;
-  save();
+  return {t:t||Date.now(),kind:'timer',name:name||workoutName(),
+    secs:done.reduce((a,p)=>a+p.dur,0),workSecs,kcal:b?Math.round(done.reduce((a,p)=>a+kcalPhase(p,b),0)):0,ex};
 }
+function workoutName(){ const c=cfg(), pre=allPresets().find(p=>p.id===st.preset);
+  return pre?pre.name.replace(/\s+—.*$/,''):(c.mode==='timer'?'Rounds':(FOCUS[c.focus]||{}).name||'Workout'); }
+function addEntry(en){ if(!en) return; while(st.log.some(s=>s.t===en.t)) en.t++; st.log.push(en); st.log.sort((a,b)=>b.t-a.t); if(st.log.length>1000) st.log.length=1000; save(); }
+// run fn as if preset p were loaded, then put everything back
+function withPreset(p,fn){ const oc=st.cfg, ol=st.list, op=st.preset;
+  try{ if(p){ st.cfg={...oc,...p.cfg}; st.list=(p.list||[]).map(norm); st.preset=p.id; } return fn(); }
+  finally{ st.cfg=oc; st.list=ol; st.preset=op; } }
+const loggable=p=>p.cfg.mode==='timer'||(p.list&&p.list.length);
+function renderLw(){
+  const sel=$('#lwSel'), cur=sel.value||'_cur';
+  sel.innerHTML=`<option value="_cur">Current workout (Timer tab)</option>`+allPresets().filter(loggable).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  sel.value=[...sel.options].some(o=>o.value===cur)?cur:'_cur'; lwInfo();
+}
+function lwEntry(t){ const id=$('#lwSel').value, p=id==='_cur'?null:allPresets().find(x=>x.id===id);
+  return withPreset(p,()=>makeEntry(buildSeq(),p?p.name.replace(/\s+—.*$/,''):workoutName(),t)); }
+function lwInfo(){ const en=lwEntry(); $('#lwInfo').textContent= en? `${fmt(en.secs)}`+(en.kcal?` · ~${en.kcal} kcal`:'')+(en.ex.length>1?` · ${en.ex.length} exercises`:''):'Nothing in this workout yet'; }
+$('#lwSel').onchange=lwInfo;
+$('#lwAdd').onclick=()=>{
+  const d=$('#lwDate').value; let t=Date.now();
+  if(d&&d!==dayKey(t)){ const [y,mo,da]=d.split('-').map(Number); t=new Date(y,mo-1,da,12).getTime(); }
+  const en=lwEntry(t); if(!en){ toast('Nothing in this workout yet'); return; }
+  en.manual=true; addEntry(en); toast('Logged'); renderLog();
+};
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function renderLog(){
   const wk=Date.now()-7*864e5, recent=st.log.filter(s=>s.t>=wk);
@@ -795,11 +847,11 @@ function renderLog(){
     const dk=new Date(s.t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); let h='';
     if(dk!==last){ last=dk; h+=`<div class="logday">${dk}</div>`; }
     const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
-    return h+`<div class="logitem"><div class="grow"><b>${esc(s.name)}</b>${s.partial?' <span class="mut">(stopped early)</span>':''}
+    return h+`<div class="logitem"><div class="grow"><b>${esc(s.name)}</b>${s.manual?' <span class="mut">(logged)</span>':''}
       <small>${fmt(s.secs)}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}</div>
       <button class="ib" data-del="${s.t}" title="Delete">✕</button></div>`;
-  }).join('') : '<div class="mut">Finish a workout (or add an activity above) and it shows up here.</div>';
-  $('#actDate').value=dayKey(Date.now());
+  }).join('') : '<div class="mut">Finish a workout and it shows up here. You can also log one above.</div>';
+  $('#actDate').value=dayKey(Date.now()); $('#lwDate').value=dayKey(Date.now()); renderLw();
 }
 let logDelArm=0;
 $('#logList').addEventListener('click',e=>{
@@ -828,8 +880,6 @@ $('#logCsv').onclick=()=>{
   if(NATIVE){ shareText(name,text); return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
 };
-$('#toLog').onclick=()=>{renderLog();show('log');};
-$('#logBack').onclick=()=>{show('setup');render();};
 
 /* ---------- export ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200);}
@@ -894,7 +944,7 @@ function nextWork(i){for(let j=i+1;j<seq.length;j++)if(seq[j].type==='work')retu
 function startRun(){
   announced=-1;
   unlock(); seq=buildSeq(); if(!seq.some(p=>p.type==='work')) return;
-  $('#run').classList.remove('done'); show('run'); begin(0,now());
+  $('#run').classList.remove('done'); $('#rDone').innerHTML=''; $('#rTip').textContent=''; show('run'); begin(0,now());
   clearInterval(iv); iv=setInterval(tick,100); reqWake();
 }
 function begin(i,startAt,silent){
@@ -948,11 +998,14 @@ function draw(left){
   $('#cPause').textContent=paused!==null?'▶':'❚❚';
 }
 function finish(){
-  if(seq.length) logSession(seq,seq.length-1,false);
+  const en=seq.length?makeEntry(seq):null; if(en) addEntry(en);
   clearInterval(iv); iv=null; seq=[];
   const run=$('#run'); run.classList.remove('work','warn','rest','ready','paused'); run.classList.add('done');
-  $('#rPhase').textContent='DONE'; $('#rSub').textContent='Good work'; $('#rTime').textContent='💪';
-  $('#rEx').textContent='Workout complete'; $('#rNext').textContent='Tap ✕ to go back'; $('#rHow').style.display='none'; $('#rBar').style.width='100%'; $('#rTotal').textContent='0:00';
+  $('#rPhase').textContent='DONE'; $('#rSub').textContent=en?'Saved to History':'Good work'; $('#rTime').textContent='💪';
+  $('#rEx').textContent= en&&en.kcal ? `~${en.kcal} kcal burned` : 'Workout complete';
+  $('#rNext').textContent= en ? `${fmt(en.secs)} total · ${fmt(en.workSecs)} working` : '';
+  $('#rDone').innerHTML= en&&en.ex.some(x=>x.id) ? en.ex.map(x=>esc(x.name)+(x.kg?` · ${r1(x.kg)} kg`:'')+` <span style="opacity:.7">×${x.sets}</span>`).join('<br>') : '';
+  $('#rTip').textContent='Tap ✕ to go back'; $('#rHow').style.display='none'; $('#rBar').style.width='100%'; $('#rTotal').textContent='0:00';
   releaseWake();
 }
 function togglePause(){
@@ -966,7 +1019,7 @@ $('#cBack').onclick=()=>{ if(!seq.length) return; announced=-1; const p=seq[idx]
 $('#cStop').onclick=()=>{
   if(!seq.length){ show('setup'); render(); return; }
   if(!stopArm){ stopArm=1; $('#cStop').textContent='Stop?'; $('#cStop').style.fontSize='16px'; setTimeout(()=>{stopArm=0;$('#cStop').textContent='✕';$('#cStop').style.fontSize='';},2500); return; }
-  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; logSession(seq,idx-1,true); clearInterval(iv); iv=null; seq=[]; releaseWake(); show('setup'); render();
+  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; clearInterval(iv); iv=null; seq=[]; releaseWake(); show('setup'); render();
 };
 $('#startBtn').onclick=startRun;
 
@@ -982,8 +1035,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 
 // Android back button
 window.__back=()=>{
-  if($('#library').classList.contains('on')){ render(); show('setup'); return true; }
-  if($('#me').classList.contains('on')){ readMe(); render(); show('setup'); return true; }
+  if(['library','me','log'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
   if($('#run').classList.contains('on')){
     if(!seq.length){ show('setup'); render(); return true; }
     $('#rTip').textContent='Tap ✕ twice to stop the workout'; return true;
@@ -991,7 +1043,7 @@ window.__back=()=>{
   return false;
 };
 
-render();
+render(); show('setup');
 })();
 </script>
 <script>
