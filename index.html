@@ -97,6 +97,15 @@ a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 0 env(safe-area-inset-bottom)}
 .tabbar button{flex:1;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--mut)}
 .tabbar button i{font-style:normal;font-size:20px;line-height:1;filter:grayscale(1);opacity:.7}
+.rstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rstats div{background:var(--card2);border-radius:12px;padding:10px 12px}
+.rstats b{display:block;font-family:Oswald,sans-serif;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
+.rstats span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+#map{height:42vh;min-height:240px;background:#1a1c21;border-radius:16px;overflow:hidden}
+.runbtns{display:flex;gap:10px;margin-top:10px}.runbtns button{flex:1}
+.start.pause{background:var(--warn)}.start.fin{background:#b91c1c}
+.splits div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
+.leaflet-container{background:#1a1c21!important}
 .tabbar button.on{color:var(--acc)}.tabbar button.on i{filter:none;opacity:1}
 .libcat{margin-bottom:12px}
 .libcat h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:4px 0 4px}
@@ -130,7 +139,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v9</small></span> </h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v10</small></span> </h1>
 
   <div class="card">
     <h2>Preset</h2>
@@ -230,6 +239,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <nav class="tabbar" id="tabbar">
   <button data-v="setup"><i>⏱</i>Timer</button>
+  <button data-v="runv"><i>🏃</i>Run</button>
   <button data-v="log"><i>📈</i>History</button>
   <button data-v="library"><i>🏋</i>Exercises</button>
   <button data-v="me"><i>👤</i>You</button>
@@ -248,6 +258,24 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <p class="mut" style="margin:10px 0 0">Untick anything you don't want the workout builder to pick. ▶ opens YouTube form guides.</p>
   </div>
   <div class="card" id="libList"></div>
+</section>
+
+<!-- RUN TRACKER -->
+<section id="runv" class="view">
+  <h1><span id="runTitle">RUN</span> <button class="btn sm" id="runBackLive" style="display:none">Back</button></h1>
+  <div id="map"></div>
+  <div class="mut" id="mapNote" style="font-size:12px;margin:6px 2px 10px"></div>
+  <div class="card">
+    <div class="rstats">
+      <div><span>Time</span><b id="rsTime">0:00</b></div>
+      <div><span>Distance</span><b id="rsDist">0.00<small style="font-size:16px"> km</small></b></div>
+      <div><span>Avg pace</span><b id="rsPace">–</b></div>
+      <div><span>Calories</span><b id="rsKcal">–</b></div>
+    </div>
+    <div class="mut" id="gpsInfo" style="margin-top:8px;font-size:13px">Tracks your route with GPS while switched on, even with the screen off (app version).</div>
+    <div id="runCtl"></div>
+  </div>
+  <div class="card" id="splitCard" style="display:none"><h2>Splits</h2><div class="splits" id="splitList"></div></div>
 </section>
 
 <!-- LOG -->
@@ -605,7 +633,7 @@ function show(id){
 }
 function goTab(id){
   if($('#me').classList.contains('on')&&id!=='me') readMe();
-  if(id==='setup') render(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe();
+  if(id==='setup') render(); else if(id==='runv') renderRun(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe();
   show(id);
 }
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) goTab(b.dataset.v);});
@@ -846,6 +874,9 @@ function renderLog(){
   $('#logList').innerHTML= st.log.length ? st.log.slice(0,200).map((s,i)=>{
     const dk=new Date(s.t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}); let h='';
     if(dk!==last){ last=dk; h+=`<div class="logday">${dk}</div>`; }
+    if(s.kind==='run') return h+`<div class="logitem"><div class="grow"><b>🏃 Run · ${(s.km||0).toFixed(2)} km</b>
+      <small>${fmt(s.secs)} · ${paceStr(s.secs,s.km)} /km${s.kcal?` · ~${s.kcal} kcal`:''}</small></div>
+      ${s.route&&s.route.length?`<button class="ib" data-route="${s.t}" title="Route">🗺</button>`:''}<button class="ib" data-del="${s.t}" title="Delete">✕</button></div>`;
     const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
     return h+`<div class="logitem"><div class="grow"><b>${esc(s.name)}</b>${s.manual?' <span class="mut">(logged)</span>':''}
       <small>${fmt(s.secs)}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}</div>
@@ -855,6 +886,7 @@ function renderLog(){
 }
 let logDelArm=0;
 $('#logList').addEventListener('click',e=>{
+  const rb=e.target.closest('[data-route]'); if(rb){ const en=st.log.find(s=>s.t===+rb.dataset.route); if(en){ RUN.view=en; goTab('runv'); setTimeout(()=>runDraw(true),300);} return; }
   const b=e.target.closest('[data-del]'); if(!b) return; const t=+b.dataset.del;
   if(logDelArm!==t){ logDelArm=t; b.textContent='Del?'; setTimeout(()=>{ if(logDelArm===t){logDelArm=0; b.textContent='✕';} },2500); return; }
   logDelArm=0; st.log=st.log.filter(s=>s.t!==t); save(); renderLog();
@@ -880,6 +912,158 @@ $('#logCsv').onclick=()=>{
   if(NATIVE){ shareText(name,text); return; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
 };
+
+/* ---------- run tracker ---------- */
+const RUN={st:null,pts:[],from:0,iv:null,watch:null,map:null,line:null,dot:null,view:null,dist:0,last:{},splits:[],finArm:0,follow:true};
+const hav=(a,b)=>{const R=6371000,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t,x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+const paceStr=(secs,km)=>{ if(!(km>0.02)) return '–'; const s=Math.round(secs/km); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
+const runKcal=(km,secs)=>{ const w=st.me.wkg; if(!(w>0)||!(km>0)) return 0; const kmh=km/(secs/3600); return Math.round(w*km*(kmh>=7?1.0:0.6)); };
+const runElapsed=s=>!s?0:Math.max(0,((s.paused?s.pausedAt:Date.now())-s.startedAt-s.pausedTotal)/1000);
+// add points: accurate ones only, distance within a segment, ignore GPS jitter and impossible jumps
+function runAdd(list){
+  list.forEach(p=>{
+    RUN.pts.push(p); const [la,lo,t,acc,seg]=p;
+    if(acc>35) return;
+    const L=RUN.last[seg];
+    if(!L){ RUN.last[seg]=p; return; }
+    const d=hav(L,p), dt=Math.max(1,(t-L[2])/1000);
+    if(d<3) return; if(d/dt>12){ return; }
+    RUN.dist+=d; RUN.last[seg]=p;
+    const km=Math.floor(RUN.dist/1000);
+    if(km>RUN.splits.length && RUN.st){ const el=runElapsed(RUN.st), prev=RUN.splits.reduce((a,x)=>a+x,0); RUN.splits.push(el-prev);
+      say(`${km} kilometre${km>1?'s':''}. Pace ${Math.floor((el-prev)/60)} minutes ${Math.round((el-prev)%60)}.`); vib([200,100,200]); }
+  });
+}
+function runSave(){ try{ localStorage.setItem(KEY+'.run',JSON.stringify({st:RUN.st,pts:RUN.pts})); }catch(e){} }
+function runPoll(){
+  if(NATIVE){
+    let o; try{ o=JSON.parse(AndroidApp.runState(RUN.from)); }catch(e){ return; }
+    RUN.st={active:o.active,paused:o.paused,startedAt:o.startedAt,pausedTotal:o.pausedTotal,pausedAt:o.pausedAt,acc:o.acc,lastFix:o.lastFix};
+    runAdd(o.pts); RUN.from=o.count;
+    if(!o.active){ clearInterval(RUN.iv); RUN.iv=null; }
+  } else runSave();
+  runDraw();
+}
+async function runMapReady(){
+  if(window.L) return true;
+  if(!runMapReady.p) runMapReady.p=new Promise(res=>{
+    const c=document.createElement('link'); c.rel='stylesheet'; c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(c);
+    const j=document.createElement('script'); j.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; j.onload=()=>res(true); j.onerror=()=>{runMapReady.p=null;res(false);}; document.head.appendChild(j);
+    setTimeout(()=>res(!!window.L),8000);
+  });
+  return runMapReady.p;
+}
+async function runMapInit(){
+  const ok=await runMapReady();
+  $('#mapNote').textContent= ok?'':'Map needs an internet connection — tracking still works without it.';
+  if(!ok||RUN.map) { if(RUN.map) setTimeout(()=>RUN.map.invalidateSize(),50); return; }
+  RUN.map=L.map('map',{zoomControl:false,attributionControl:true}).setView([55.93,-4.32],14);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap, © CARTO'}).addTo(RUN.map);
+  RUN.line=L.layerGroup().addTo(RUN.map);
+  RUN.dot=L.circleMarker([0,0],{radius:7,color:'#fff',weight:2,fillColor:'#ffb020',fillOpacity:1});
+  RUN.map.on('dragstart',()=>{RUN.follow=false;});
+  runDraw(true);
+}
+function runRoute(pts){ // group into segments of accurate points
+  const segs={}; pts.forEach(p=>{ if(p[3]>35) return; (segs[p[4]]=segs[p[4]]||[]).push([p[0],p[1]]); }); return Object.values(segs);
+}
+function runDrawSvg(segs,cur){ // no map tiles (offline): just draw the route shape
+  const el=$('#map'), all=segs.flat(); if(!all.length){ el.innerHTML=''; return; }
+  const W=el.clientWidth||360, H=el.clientHeight||300, la0=all[0][0]*Math.PI/180;
+  const xy=p=>[p[1]*Math.cos(la0),-p[0]]; const P=all.map(xy);
+  const xs=P.map(p=>p[0]), ys=P.map(p=>p[1]), mx=Math.min(...xs), my=Math.min(...ys), sw=Math.max(...xs)-mx||1e-5, sh=Math.max(...ys)-my||1e-5;
+  const k=Math.min((W-40)/sw,(H-40)/sh), ox=(W-sw*k)/2, oy=(H-sh*k)/2, f=p=>{const q=xy(p);return [(ox+(q[0]-mx)*k).toFixed(1),(oy+(q[1]-my)*k).toFixed(1)];};
+  el.innerHTML=`<svg width="${W}" height="${H}">${segs.map(sg=>`<polyline fill="none" stroke="#ffb020" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="${sg.map(p=>f(p).join(',')).join(' ')}"/>`).join('')}${cur?`<circle cx="${f(cur)[0]}" cy="${f(cur)[1]}" r="7" fill="#ffb020" stroke="#fff" stroke-width="2"/>`:''}</svg>`;
+}
+function runDrawMap(segs,cur,fit){
+  if(!RUN.map){ if(!window.L) runDrawSvg(segs,cur); return; } RUN.line.clearLayers();
+  segs.forEach(sg=>{ if(sg.length>1) L.polyline(sg,{color:'#ffb020',weight:5,opacity:.95}).addTo(RUN.line); });
+  if(cur){ RUN.dot.setLatLng(cur).addTo(RUN.line); if(RUN.follow) RUN.map.setView(cur,Math.max(RUN.map.getZoom(),16),{animate:false}); }
+  if(fit){ const all=segs.flat(); if(all.length>1) RUN.map.fitBounds(all,{padding:[24,24]}); else if(all.length) RUN.map.setView(all[0],16); }
+}
+function runDraw(fit){
+  if(RUN.view){ // looking at a saved run
+    const e=RUN.view; $('#runTitle').textContent='RUN · '+new Date(e.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); $('#runBackLive').style.display='';
+    $('#rsTime').textContent=fmt(e.secs); $('#rsDist').innerHTML=(e.km||0).toFixed(2)+'<small style="font-size:16px"> km</small>';
+    $('#rsPace').textContent=paceStr(e.secs,e.km); $('#rsKcal').textContent=e.kcal||'–'; $('#gpsInfo').textContent=''; $('#runCtl').innerHTML='';
+    runSplits(e.splits||[]); runDrawMap(e.route||[],null,true); return;
+  }
+  $('#runTitle').textContent='RUN'; $('#runBackLive').style.display='none';
+  const s=RUN.st, on=s&&s.active, el=runElapsed(on?s:null), km=RUN.dist/1000;
+  $('#rsTime').textContent=fmt(Math.floor(el)); $('#rsDist').innerHTML=km.toFixed(2)+'<small style="font-size:16px"> km</small>';
+  $('#rsPace').textContent=paceStr(el,km); const k=runKcal(km,el); $('#rsKcal').textContent=k||'–';
+  if(on){ const age=s.lastFix?(Date.now()-s.lastFix)/1000:999;
+    $('#gpsInfo').textContent= s.paused?'Paused':(age>15?'Waiting for GPS… stand still outside for a moment':`GPS good · ±${Math.round(s.acc)} m`);
+  } else $('#gpsInfo').textContent=st.me.wkg>0?'Tracks your route with GPS while switched on'+(NATIVE?', even with the screen off.':'. Keep this page open.'):'Add your weight in the You tab to see calories.';
+  const ctl=$('#runCtl');
+  const want= !on?'idle':(s.paused?'paused':'going');
+  if(ctl.dataset.m!==want){ ctl.dataset.m=want;
+    ctl.innerHTML= want==='idle' ? '<div class="runbtns"><button class="start" id="rcGo">START RUN</button></div>'
+      : `<div class="runbtns"><button class="start ${want==='going'?'pause':''}" id="rcPause">${want==='going'?'PAUSE':'RESUME'}</button><button class="start fin" id="rcFin">FINISH</button></div>
+         <div class="flex" style="margin-top:8px;justify-content:center"><button class="btn sm" id="rcDiscard">Discard run</button></div>`;
+  }
+  runSplits(RUN.splits);
+  const last=RUN.pts.length?RUN.pts[RUN.pts.length-1]:null;
+  runDrawMap(runRoute(RUN.pts), last&&on?[last[0],last[1]]:null, fit&&!on);
+}
+function runSplits(sp){
+  $('#splitCard').style.display=sp.length?'':'none';
+  $('#splitList').innerHTML=sp.map((x,i)=>`<div><span>Km ${i+1}</span><b>${fmt(Math.round(x))}</b></div>`).join('');
+}
+function runReset(){ RUN.pts=[]; RUN.from=0; RUN.dist=0; RUN.last={}; RUN.splits=[]; RUN.st=null; RUN.follow=true; }
+function runStartLocal(){
+  if(!navigator.geolocation){ toast('No GPS available here'); return false; }
+  RUN.st={active:true,paused:false,startedAt:Date.now(),pausedTotal:0,pausedAt:0,acc:-1,lastFix:0,seg:0};
+  RUN.watch=navigator.geolocation.watchPosition(pos=>{ const s=RUN.st; if(!s) return; s.lastFix=Date.now(); s.acc=pos.coords.accuracy;
+      if(!s.paused) runAdd([[pos.coords.latitude,pos.coords.longitude,pos.timestamp,pos.coords.accuracy,s.seg]]); },
+    err=>{ toast(err.code===1?'Location permission denied':'GPS error'); }, {enableHighAccuracy:true,maximumAge:0,timeout:20000});
+  reqWake(); return true;
+}
+function runGo(){
+  RUN.view=null; runReset(); unlock();
+  if(NATIVE){ let r='started'; try{ r=AndroidApp.runStart(); }catch(e){ toast('Update the app to use run tracking'); return; }
+    if(r==='asking'){ toast('Allow location so the run can be tracked'); return; } }
+  else if(!runStartLocal()) return;
+  say('Run started'); clearInterval(RUN.iv); RUN.iv=setInterval(runPoll,1000); setTimeout(runPoll,300); runDraw();
+}
+window.__runPerm=ok=>{ if(ok){ say('Run started'); clearInterval(RUN.iv); RUN.iv=setInterval(runPoll,1000); setTimeout(runPoll,300); } else toast('Location is needed to track a run'); };
+function runPauseToggle(){
+  const s=RUN.st; if(!s) return;
+  if(NATIVE){ s.paused?AndroidApp.runResume():AndroidApp.runPause(); runPoll(); return; }
+  if(s.paused){ s.pausedTotal+=Date.now()-s.pausedAt; s.pausedAt=0; s.paused=false; s.seg++; } else { s.paused=true; s.pausedAt=Date.now(); }
+  runSave(); runDraw();
+}
+function runEnd(keep){
+  if(!RUN.st) return; const s=RUN.st, el=Math.round(runElapsed(s)), km=Math.round(RUN.dist)/1000;
+  if(NATIVE){ try{AndroidApp.runStop();}catch(e){} } else { if(RUN.watch!=null) navigator.geolocation.clearWatch(RUN.watch); RUN.watch=null; releaseWake(); }
+  clearInterval(RUN.iv); RUN.iv=null;
+  try{ localStorage.removeItem(KEY+'.run'); }catch(e){}
+  let en=null;
+  if(keep && el>=60){
+    // keep the route small: round to ~1 m and keep at most ~800 points
+    const segs=runRoute(RUN.pts).map(sg=>{ const step=Math.max(1,Math.ceil(RUN.pts.length/800)); return sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); });
+    en={t:s.startedAt,kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,ex:[]};
+    addEntry(en); say(`Run finished. ${km.toFixed(2)} kilometres.`); toast(`Saved: ${km.toFixed(2)} km in ${fmt(el)}`);
+  } else if(keep) toast('Too short to save');
+  runReset(); RUN.view=en; runDraw(true);
+}
+$('#runCtl').addEventListener('click',e=>{
+  const id=e.target.id;
+  if(id==='rcGo') runGo();
+  else if(id==='rcPause') runPauseToggle();
+  else if(id==='rcFin'){ if(RUN.finArm!==1){ RUN.finArm=1; e.target.textContent='TAP TO SAVE'; setTimeout(()=>{RUN.finArm=0; const b=$('#rcFin'); if(b) b.textContent='FINISH';},3000); return; } RUN.finArm=0; runEnd(true); }
+  else if(id==='rcDiscard'){ if(RUN.finArm!==2){ RUN.finArm=2; e.target.textContent='Tap again to discard'; setTimeout(()=>{RUN.finArm=0; const b=$('#rcDiscard'); if(b) b.textContent='Discard run';},3000); return; } RUN.finArm=0; runEnd(false); }
+});
+$('#runBackLive').onclick=()=>{ RUN.view=null; runDraw(true); };
+$('#map').addEventListener('dblclick',()=>{RUN.follow=true;});
+function renderRun(){ runDraw(); runMapInit(); }
+// pick up a run that was going when the app was closed / reloaded
+(function runRestore(){
+  if(NATIVE){ try{ const o=JSON.parse(AndroidApp.runState(0)); if(o.active){ runAdd(o.pts); RUN.from=o.count; RUN.st=o; RUN.iv=setInterval(runPoll,1000); setTimeout(()=>goTab('runv'),50); } }catch(e){} return; }
+  try{ const o=JSON.parse(localStorage.getItem(KEY+'.run')||'null'); if(o&&o.st&&o.st.active){ const pts=o.pts||[]; RUN.st=null; runAdd(pts); RUN.st=o.st;
+    RUN.watch=navigator.geolocation&&navigator.geolocation.watchPosition(pos=>{ const s=RUN.st; if(!s) return; s.lastFix=Date.now(); s.acc=pos.coords.accuracy; if(!s.paused) runAdd([[pos.coords.latitude,pos.coords.longitude,pos.timestamp,pos.coords.accuracy,s.seg||0]]); },()=>{}, {enableHighAccuracy:true,maximumAge:0});
+    RUN.iv=setInterval(runPoll,1000); setTimeout(()=>goTab('runv'),50); } }catch(e){}
+})();
 
 /* ---------- export ---------- */
 function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200);}
@@ -1035,7 +1219,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 
 // Android back button
 window.__back=()=>{
-  if(['library','me','log'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
+  if(['library','me','log','runv'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
   if($('#run').classList.contains('on')){
     if(!seq.length){ show('setup'); render(); return true; }
     $('#rTip').textContent='Tap ✕ twice to stop the workout'; return true;

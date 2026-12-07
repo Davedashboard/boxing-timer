@@ -2,7 +2,9 @@ package com.davedawson.roundtimer
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -35,6 +37,25 @@ import java.util.Locale
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var web: WebView
+    private val RUN_PERMS = 7
+
+    private fun hasLocation() = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    /** Ask for location (and notifications on Android 13+), then start the run if allowed. */
+    private fun startRunWithPermission() {
+        if (hasLocation()) { RunService.start(this); return }
+        val perms = arrayListOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
+        requestPermissions(perms.toTypedArray(), RUN_PERMS)
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != RUN_PERMS) return
+        val ok = hasLocation()
+        if (ok) RunService.start(this)
+        web.evaluateJavascript("window.__runPerm && window.__runPerm($ok)", null)
+    }
     private var tts: TextToSpeech? = null
     private var ttsReady = false
 
@@ -265,6 +286,19 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                 }
             }
         }
+
+        // ---- run tracking ----
+        /** Returns "started", or "asking" while the location permission prompt is up. */
+        @JavascriptInterface
+        fun runStart(): String {
+            if (hasLocation()) { main.post { RunService.start(this@MainActivity) }; return "started" }
+            main.post { startRunWithPermission() }
+            return "asking"
+        }
+        @JavascriptInterface fun runPause() { RunService.pause() }
+        @JavascriptInterface fun runResume() { RunService.resume() }
+        @JavascriptInterface fun runStop() { main.post { RunService.stop(this@MainActivity) } }
+        @JavascriptInterface fun runState(from: Int): String = RunService.state(from)
 
         @JavascriptInterface
         fun vibrate(pattern: String) {
