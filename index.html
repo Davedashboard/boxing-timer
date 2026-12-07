@@ -22,7 +22,7 @@
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.view{display:none;max-width:560px;margin:0 auto;padding:16px 14px 120px}
+.view{display:none;max-width:560px;margin:0 auto;padding:16px 14px calc(180px + env(safe-area-inset-bottom))}
 .view.on{display:block}
 h1{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:.04em;font-size:28px;margin:4px 0 14px;display:flex;align-items:center;justify-content:space-between}
 h1 small{font-family:Inter;font-size:13px;font-weight:600;color:var(--acc)}
@@ -67,7 +67,7 @@ select,input[type=text]{font:inherit;color:var(--txt);background:var(--card2);bo
 .ib{width:32px;height:32px;border-radius:9px;background:var(--card2);font-size:15px;flex:none;display:grid;place-items:center;color:var(--mut)}
 a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-size:13px}
 .pairgap{border-top:2px solid var(--acc)!important}
-.startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.startbar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 20px)}
 .startbar .in{max-width:560px;margin:0 auto}
 .start{width:100%;padding:18px;border-radius:16px;background:var(--work);font-family:Oswald;font-size:24px;letter-spacing:.08em;font-weight:700}
 .summary{text-align:center;color:var(--mut);font-size:13px;margin-bottom:8px}
@@ -189,7 +189,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
       <button class="btn sm" id="shareAi">📋 Share for AI</button>
       <button class="btn sm" id="dlCsv">⬇ CSV</button>
     </div>
-    <div class="mut" style="margin-top:8px">Rough estimate from standard exercise intensity (MET) values and your resting burn. Real numbers vary by about ±20%. "Share for AI" sends the full workout as text you can paste into Claude for a second opinion.</div>
+    <div class="mut" style="margin-top:8px">Rough estimate from standard exercise intensity (MET) values and your body weight. Real numbers vary by about ±20%. "Share for AI" sends the full workout as text you can paste into Claude for a second opinion.</div>
   </div>
 
   <div class="card">
@@ -235,14 +235,14 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="seg" id="unitSeg"><button data-v="uk">st / lb · ft / in</button><button data-v="metric">kg · cm</button></div>
   </div>
   <div class="card">
-    <div class="row"><label>Sex<span class="hint">for resting calorie burn</span></label><div class="seg" id="sexSeg" style="width:170px"><button data-v="m">Male</button><button data-v="f">Female</button></div></div>
+    <div class="row"><label>Sex</label><div class="seg" id="sexSeg" style="width:170px"><button data-v="m">Male</button><button data-v="f">Female</button></div></div>
     <div class="row"><label>Age</label><div><input type="number" id="meAge" inputmode="numeric" min="10" max="99"><span class="unit">yrs</span></div></div>
     <div class="row" id="hMetric"><label>Height</label><div><input type="number" id="meHcm" inputmode="decimal"><span class="unit">cm</span></div></div>
     <div class="row" id="hUk"><label>Height</label><div><input type="number" id="meHft" inputmode="numeric" style="width:64px"><span class="unit">ft</span> <input type="number" id="meHin" inputmode="decimal" style="width:64px"><span class="unit">in</span></div></div>
     <div class="row" id="wMetric"><label>Weight</label><div><input type="number" id="meWkg" inputmode="decimal"><span class="unit">kg</span></div></div>
     <div class="row" id="wUk"><label>Weight</label><div><input type="number" id="meWst" inputmode="numeric" style="width:64px"><span class="unit">st</span> <input type="number" id="meWlb" inputmode="decimal" style="width:64px"><span class="unit">lb</span></div></div>
   </div>
-  <p class="mut" id="meNote">Only stored on this phone. Used to work out your resting burn, which the calorie estimate scales from.</p>
+  <p class="mut" id="meNote">Only stored on this phone. Used for the calorie estimate.</p>
 </section>
 
 <div class="toastmsg" id="toast"></div>
@@ -627,24 +627,27 @@ function buildSeq(){
 }
 
 /* ---------- calories ---------- */
-// MET values (Compendium of Physical Activities, rounded). 1 MET = your resting burn.
-const CAT_MET={biceps:3.5,triceps:3.5,shoulders:4,chest:4.5,back:4.5,core:4,legs:5,cardio:8,fight:7.5};
+// MET values (Compendium of Physical Activities 2024, rounded). Standard definition: 1 MET = 1 kcal per kg per hour.
+// Strength values reflect weighted circuit work (Compendium: resistance training, vigorous ~6; circuit, minimal rest ~8).
+const CAT_MET={biceps:5,triceps:5,shoulders:5.5,chest:6,back:6,core:4.5,legs:6.5,cardio:8,fight:7.5};
 const EX_MET={'plank':3,'side-plank':3,'hollow-hold':3,'dead-hang':3,'wall-sit':3,'dead-bug':3,'glute-bridges':3.5,'calf-raises':3.5,
   'skipping':10,'burpees':8,'high-knees':8,'jumping-jacks':7,'squat-thrusts':8,'mountain-climbers':8,'jump-squats':8,
   'shadow-boxing':6,'slips-rolls':5.5,'speed-punches':7.5,'bag-power-round':8.5,'alternate-roundhouse-kicks':8,'knees-clinch':8,'elbows-knees':8};
 const TIMER_ACT={bag:['Bag work',7.5],pads:['Pads / sparring',9.5],shadow:['Shadow boxing',6],skip:['Skipping',10],circuit:['General circuit',6]};
-const REST_MET=2, READY_MET=1.5;
+const REST_MET=2.5, READY_MET=1.5;
 const EFFORT={easy:.85,steady:1,hard:1.15};
 const metOf=p=>{
   if(p.type==='rest') return REST_MET; if(p.type==='ready') return READY_MET;
   if(p.ex){ const e=exById(p.ex); return EX_MET[p.ex]||(e&&CAT_MET[e.cat])||5; }
   return (TIMER_ACT[cfg().timerAct]||TIMER_ACT.bag)[1];
 };
-function bmr(){ // Mifflin-St Jeor, kcal/day
-  const m=st.me; if(!(m.age>0&&m.hcm>0&&m.wkg>0)) return 0;
-  return 10*m.wkg+6.25*m.hcm-5*m.age+(m.sex==='f'?-161:5);
-}
-const kcalPhase=(p,b)=>metOf(p)*b/1440*(p.dur/60)*(p.type==='work'?(EFFORT[st.me.effort]||1):1);
+// Burn per MET-minute in kcal. Compendium METs assume 1 MET = 1 kcal/kg/h, so this is weight-based.
+// (The old version used Mifflin-St Jeor resting burn as 1 MET, which undercounts by ~15-25% because
+// real resting burn is below the 1 kcal/kg/h the MET tables are calibrated to.) Name kept for callers.
+function bmr(){ const m=st.me; if(!(m.age>0&&m.hcm>0&&m.wkg>0)) return 0; return m.wkg*24; }
+// Short rests keep the heart rate up (circuit density) — small bonus on work phases when rest is 20s or less.
+const density=()=>{ const c=cfg(); return c.mode==='workout'&&c.rest<=20 ? 1.1 : 1; };
+const kcalPhase=(p,b)=>metOf(p)*b/1440*(p.dur/60)*(p.type==='work'?(EFFORT[st.me.effort]||1)*(p.ex?density():1):1);
 function kcalFor(seq){ const b=bmr(); if(!b) return 0; return seq.reduce((a,p)=>a+kcalPhase(p,b),0); }
 function renderCal(seq,k){
   const c=cfg(), n=seq.some(p=>p.type==='work');
@@ -738,7 +741,7 @@ function aiText(){
     L.push('','Exercises (each done once per set):');
     st.list.filter(it=>exById(it.id)).forEach((it,i)=>{const e=exById(it.id); L.push(`${i+1}. ${e.name} (${CATS[e.cat]||e.cat}) — ${fmt(durOf(it))}`);});
   }
-  if(k) L.push('',`The app's own estimate: about ${Math.round(k)} kcal (${Math.round(k*.8)}–${Math.round(k*1.2)}), based on MET values and resting burn.`);
+  if(k) L.push('',`The app's own estimate: about ${Math.round(k)} kcal (${Math.round(k*.8)}–${Math.round(k*1.2)}), based on MET values and body weight.`);
   L.push('','Roughly how many calories would this workout burn for me?');
   return L.join('\n');
 }
