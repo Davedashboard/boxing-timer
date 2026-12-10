@@ -1,0 +1,20 @@
+{
+  "plans": [
+    {
+      "id": "2026-12-11-legs-core-back",
+      "name": "📲 Fri 11 Dec — legs, core & back (skip 4 min first)",
+      "cfg": {"work": 45, "rest": 15, "ready": 10, "sets": 3, "order": "circuit", "setRest": 60, "count": 9, "focus": "legs"},
+      "list": [
+        {"name": "Goblet squats", "kg": 15},
+        {"name": "Plank"},
+        {"name": "Dumbbell Romanian deadlift", "kg": 12.5},
+        {"name": "Dumbbell shrugs", "cat": "shoulders", "kg": 15},
+        {"name": "Russian twists"},
+        {"name": "Reverse lunges", "kg": 10},
+        {"name": "Side plank"},
+        {"name": "Reverse flyes", "kg": 10},
+        {"name": "Calf raises", "kg": 12.5}
+      ]
+    }
+  ]
+}

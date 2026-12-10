@@ -1388,6 +1388,29 @@ window.__back=()=>{
 };
 
 render(); show('setup');
+
+/* ---------- plans pushed from Claude chat (plans.json in the GitHub repo) ---------- */
+const PLANS_URL='https://davedashboard.github.io/boxing-timer/plans.json';
+function importPlans(data){
+  const plans=(data&&data.plans)||[]; st.imported=st.imported||[]; let added=[];
+  plans.forEach(pl=>{
+    if(!pl||!pl.id||!pl.name||st.imported.includes(pl.id)) return;
+    const ids=(pl.list||[]).map(x=>{
+      const name=typeof x==='string'?x:x.name, id=slug(name);
+      if(!exById(id)) st.custom.push({id,name,cat:(x&&x.cat)||'core',custom:true});
+      if(x&&x.kg>0) st.wt[id]=x.kg;
+      return {id,dur:(x&&+x.dur)||0};
+    });
+    st.presets.push({id:'pl-'+pl.id,name:pl.name,cfg:{...pl.cfg,mode:'workout'},list:ids});
+    st.imported.push(pl.id); added.push(pl.name);
+  });
+  if(added.length){ save(); render(); toast('New workout added: '+added.join(', ')); }
+}
+function checkPlans(){
+  fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).catch(()=>{});
+}
+checkPlans();
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !seq.length) checkPlans(); });
 })();
 </script>
 <script>
