@@ -376,9 +376,9 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   <p class="mut" id="meNote">Only stored on this phone. Used for the calorie estimate.</p>
   <div class="card">
     <h2>Sync to Claude</h2>
-    <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes.</p>
-    <div class="row"><label>Repo</label><div><input type="text" id="syRepo" placeholder="Davedashboard/workout-log" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
-    <div class="row"><label>Token</label><div><input type="password" id="syTok" placeholder="github_pat_…" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
+    <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes. <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Workout%20sync&amp;default_expires_at=none" target="_blank" rel="noopener" style="color:var(--acc)">Make a token</a></p>
+    <div class="row"><label>Repo</label><div><input type="text" id="syRepo" placeholder="Davedashboard/boxing-timer" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
+    <div class="row"><label>Token</label><div><input type="password" id="syTok" placeholder="ghp_…" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="sySave">Save &amp; sync now</button></div>
     <p class="mut" id="syStat" style="margin-bottom:0"></p>
   </div>
@@ -1422,7 +1422,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 
 /* ---------- sync history to GitHub so Claude can read it (log.json) ---------- */
 const SY_KEY=KEY+'.sync';
-let SY={repo:'Davedashboard/workout-log',path:'log.json',tok:'',hash:'',at:0,err:''};
+let SY={repo:'Davedashboard/boxing-timer',branch:'workout-log',path:'log.json',tok:'',hash:'',at:0,err:''};
 try{ SY={...SY,...(JSON.parse(localStorage.getItem(SY_KEY)||'null')||{})}; }catch(e){}
 const sySave=()=>{ try{ localStorage.setItem(SY_KEY,JSON.stringify(SY)); }catch(e){} };
 function syPayload(){
@@ -1445,9 +1445,9 @@ async function syncNow(force){
   syBusy=true;
   const url=`https://api.github.com/repos/${SY.repo}/contents/${SY.path}`, H={Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'};
   try{
-    let sha; const g=await fetch(url+'?t='+Date.now(),{headers:H,cache:'no-store'});
+    let sha; const br=SY.branch?'&ref='+encodeURIComponent(SY.branch):''; const g=await fetch(url+'?t='+Date.now()+br,{headers:H,cache:'no-store'});
     if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error(g.status===401?'Token not accepted':'GitHub said '+g.status);
-    const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'Workout history sync',content:btoa(unescape(encodeURIComponent(body))),...(sha?{sha}:{})})});
+    const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'Workout history sync',content:btoa(unescape(encodeURIComponent(body))),...(SY.branch?{branch:SY.branch}:{}),...(sha?{sha}:{})})});
     if(!p.ok) throw new Error(p.status===404?'Repo not found or token lacks access':p.status===401?'Token not accepted':'GitHub said '+p.status);
     SY.hash=h; SY.at=Date.now(); SY.err='';
   }catch(e){ SY.err=e.message||'Sync failed'; }
