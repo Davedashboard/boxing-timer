@@ -1,1 +1,163 @@
-{"updated":null,"count":0,"entries":[]}
+{
+ "updated": "2026-12-11T19:11:02.537Z",
+ "count": 4,
+ "currentWeightsKg": {
+  "Goblet squats": 15,
+  "Dumbbell Romanian deadlift": 15,
+  "Dumbbell shrugs": 15,
+  "Reverse lunges": 10,
+  "Reverse flyes": 10,
+  "Calf raises": 12.5,
+  "Russian twists": 10
+ },
+ "entries": [
+  {
+   "when": "2026-12-11T17:41:35.246Z",
+   "t": 1797010895246,
+   "kind": "timer",
+   "name": "Legs & core",
+   "mins": 25.2,
+   "workMins": 21,
+   "kcal": 163,
+   "note": "Yeah good. Need more weight on reverse flys and did calf raises kn stairs with no weights",
+   "ex": [
+    {
+     "name": "Goblet squats",
+     "sets": 3,
+     "secs": 135,
+     "kg": 15
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Dumbbell Romanian deadlift",
+     "sets": 3,
+     "secs": 135,
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shrugs",
+     "sets": 3,
+     "secs": 135,
+     "kg": 15
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Reverse lunges",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Side plank",
+     "sets": 3,
+     "secs": 180
+    },
+    {
+     "name": "Reverse flyes",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Calf raises",
+     "sets": 3,
+     "secs": 135,
+     "kg": 12.5
+    }
+   ]
+  },
+  {
+   "when": "2026-12-07T17:36:58.413Z",
+   "t": 1796665018413,
+   "kind": "run",
+   "name": "Run",
+   "mins": 14.7,
+   "workMins": 14.7,
+   "kcal": 236,
+   "km": 2.98,
+   "splits": [
+    402,
+    474
+   ]
+  },
+  {
+   "when": "2026-12-07T14:45:29.898Z",
+   "t": 1796654729898,
+   "kind": "run",
+   "name": "Run",
+   "mins": 167.4,
+   "workMins": 167.4,
+   "kcal": 376,
+   "km": 7.93,
+   "splits": [
+    10040,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "when": "2026-12-07T13:42:41.160Z",
+   "t": 1796650961160,
+   "kind": "timer",
+   "name": "Core & cardio",
+   "mins": 19.6,
+   "workMins": 17,
+   "kcal": 136,
+   "ex": [
+    {
+     "name": "Dumbbell shoulder press",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Bent-over dumbbell rows",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Hex dumbbell press-ups",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Hammer curls",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Leg raises",
+     "sets": 3,
+     "secs": 150
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Delt raises",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 150
+    }
+   ]
+  }
+ ]
+}
