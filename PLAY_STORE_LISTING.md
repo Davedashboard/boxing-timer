@@ -1,51 +1,55 @@
-# Google Play listing — Muay Thai Round Timer
+# Google Play listing — Fight Fit
 
 Copy-paste text for Play Console → Grow → Store presence → Main store listing.
+Graphics: `store/play-icon-512.png` (app icon, 512×512) and `store/feature-graphic.png` (1024×500).
 
 ## App name (max 30)
 
 ```
-Muay Thai Round Timer
+Fight Fit
 ```
 
 ## Short description (max 80)
 
 ```
-Round timer + workout builder with supersets and voice callouts. No ads.
+Muay Thai round timer, workouts, runs and a food diary in one. No ads.
 ```
 
 ## Full description (max 4000)
 
 ```
-A round timer built by someone who trains Muay Thai, for pad rounds, bag work, sparring and home conditioning.
-
-Most timers do rounds OR workouts. This one does both.
+A training app built by someone who trains Muay Thai, for pad rounds, bag work, sparring, home strength sessions, runs, and keeping an eye on what you eat.
 
 ROUND TIMER
 • Set rounds, round length and rest (up to 5 minutes each, or zero rest)
 • Clapper warning 10 seconds before the end of each round
 • 3-2-1 countdown beeps and a proper bell
-• Get-ready countdown before you start
 • Ready-made presets: Muay Thai 5 × 3:00, Boxing 3 × 3:00, Pro fight 12 rounds, bag sprints, skipping warm-up
-• Save your own presets
 
 WORKOUT BUILDER
 • Build circuits from a library of exercises: boxing / Muay Thai, upper body, arms, legs, core and cardio
 • Circuit or superset order, with sets and rest between sets
+• Track the weight you use on each exercise and see it go up
 • Voice announces the next exercise so you don't have to look at your phone
-• Quick YouTube how-to link for any exercise you're not sure of
 
-MADE FOR TRAINING
-• Big, clear display you can read from across the gym
-• Keeps the screen on while the timer runs
-• Vibration on round changes
-• Boosted voice and loud bells, and it can lower or pause your music (Spotify etc.) while it talks
-• Works offline
+RUNS
+• GPS run tracking with a map, splits and pace
+• Voice updates for distance, time and pace
+
+HISTORY
+• Every finished workout and run logged on a calendar
+• Rate how it went and add notes
+
+FOOD
+• Log breakfast, lunch, dinner and snacks
+• Search a food database for calories and protein, or add your own
+• See what you've eaten against what you've burned, including your workouts
+• Shows whether you're on track to lose, hold or gain weight
 
 NO NONSENSE
 • No ads
 • No account or sign-up
-• No tracking: your presets and exercises stay on your phone
+• Your data stays on your phone
 
 Free, built for fun. Feedback welcome.
 ```
@@ -53,7 +57,7 @@ Free, built for fun. Feedback welcome.
 ## Category and tags
 
 - **App category:** Health & Fitness
-- **Tags (pick up to 5):** Workout timer, Boxing, Martial arts, HIIT, Interval training
+- **Tags (pick up to 5):** Workout timer, Boxing, Martial arts, Running, Calorie counter
 
 ## Contact details
 
@@ -68,8 +72,8 @@ https://davedashboard.github.io/boxing-timer/privacy.html
 
 ## Data safety form
 
-- Does your app collect or share any of the required user data types? **No**
-- Reason: presets and settings are saved only on the device (local storage). There are no accounts, analytics, ads or servers. The app loads Google Fonts and opens YouTube search links only when the user taps them.
+- Does your app collect or share any of the required user data types? **No** (worth re-checking against Google's current definitions before you submit)
+- Reason: workouts, runs (including GPS routes), food diary and body details are saved only on the device. There are no accounts, analytics, ads or developer servers. Food searches send only the typed search words to Open Food Facts. The optional "Sync to Claude" copies history to a GitHub repository the user sets up with their own token, only when they turn it on.
 
 ## Content rating questionnaire
 

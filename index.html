@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Muay Thai Round Timer</title>
+<title>Fight Fit</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -203,7 +203,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1">MUAY THAI ROUND TIMER <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v10</small></span> </h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1"><span style="font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none">fight<span style="color:var(--acc)">fit</span></span> <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v10</small></span> </h1>
 
   <div class="card">
     <h2>Preset</h2>
@@ -1325,7 +1325,7 @@ function csvText(){
 function aiText(){
   const c=cfg(), seq=buildSeq(), m=st.me, b=bmr(), k=kcalFor(seq);
   const work=seq.filter(p=>p.type==='work').reduce((a,p)=>a+p.dur,0), rest=seq.filter(p=>p.type!=='work').reduce((a,p)=>a+p.dur,0);
-  const L=[`Workout from Muay Thai Round Timer — ${dateStr()}`];
+  const L=[`Workout from Fight Fit — ${dateStr()}`];
   if(b) L.push(`Me: ${m.sex==='f'?'female':'male'}, age ${m.age}, ${Math.round(m.hcm)} cm, ${r1(m.wkg)} kg. Effort: ${({easy:'easy',steady:'steady',hard:'flat out'})[m.effort]||'steady'}.`);
   L.push(`Total time ${fmt(work+rest)} (${fmt(work)} working, ${fmt(rest)} resting / getting ready).`);
   if(c.mode==='timer'){
