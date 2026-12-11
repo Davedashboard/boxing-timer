@@ -52,7 +52,7 @@ h1 small{font-family:Inter;font-size:13px;font-weight:600;color:var(--acc)}
 .toggle span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
 .toggle input:checked+span{background:var(--work)}
 .toggle input:checked+span:before{transform:translateX(20px)}
-select,input[type=text]{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+select,input[type=text],input[type=password]{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
 .btn{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
 .btn.acc{background:var(--acc);color:#111;border-color:var(--acc)}
 .btn.sm{padding:7px 10px;font-size:13px}
@@ -169,6 +169,34 @@ a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-
 input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;width:84px;text-align:center}
 .unit{color:var(--mut);font-size:13px;margin-left:4px}
 .toastmsg{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:9;display:none}
+/* food */
+.fday{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fday b{flex:1;text-align:center;font-family:Oswald,sans-serif;font-size:18px;letter-spacing:.04em}
+.fday button{width:40px;height:40px;border-radius:12px;background:var(--card2);font-size:20px;color:var(--acc)}
+.fweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px;text-align:center}
+.fweek button{background:var(--card2);border-radius:10px;padding:6px 0;font-size:11px;color:var(--mut);font-weight:700;border:2px solid transparent}
+.fweek button span{display:block;font-size:16px;color:var(--txt);font-family:Oswald,sans-serif}
+.fweek button i{display:block;font-style:normal;font-size:10px;height:12px}
+.fweek button.has i{color:var(--acc)}
+.fweek button.today span{color:var(--acc)}
+.fweek button.sel{border-color:var(--acc)}
+.bal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.bal div{background:var(--card2);border-radius:12px;padding:10px 4px}
+.bal b{display:block;font-family:Oswald,sans-serif;font-size:22px}
+.bal span{font-size:11px;color:var(--mut)}
+.bal .neg{color:#4ade80}.bal .pos{color:#f87171}
+.bar{height:8px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.meal h3{display:flex;justify-content:space-between;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin:2px 0 4px}
+.meal h3 small{color:var(--mut);font-size:12px;letter-spacing:0;text-transform:none}
+.fitem{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.fitem .grow{min-width:0}.fitem small{display:block;color:var(--mut);font-size:12px}
+.fitem b{font-weight:600;font-size:14px}
+.fres{max-height:46vh;overflow:auto;margin-top:8px}
+#fadd{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none;padding:16px 14px calc(30px + env(safe-area-inset-bottom))}
+#fadd.on{display:block}
+#fadd .inner{max-width:560px;margin:0 auto}
+.trend{font-size:15px;line-height:1.45}
+.trend b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -228,6 +256,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="flex" style="margin-top:10px">
       <select id="addSel" class="grow"></select>
     </div>
+    <button class="btn sm" id="openLib" style="margin-top:8px;width:100%">🏋 Exercise list — add your own, turn some off</button>
   </div>
 
   <div class="card" id="calCard">
@@ -277,13 +306,13 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   <button data-v="setup"><i>⏱</i>Timer</button>
   <button data-v="runv"><i>🏃</i>Run</button>
   <button data-v="log"><i>📈</i>History</button>
-  <button data-v="library"><i>🏋</i>Exercises</button>
+  <button data-v="food"><i>🍽</i>Food</button>
   <button data-v="me"><i>👤</i>You</button>
 </nav>
 
 <!-- LIBRARY -->
 <section id="library" class="view">
-  <h1>EXERCISES</h1>
+  <h1>EXERCISES <button class="btn sm" id="libBack">‹ Back to timer</button></h1>
   <div class="card">
     <h2>Add your own</h2>
     <input type="text" id="newName" placeholder="Exercise name">
@@ -295,6 +324,45 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   </div>
   <div class="card" id="libList"></div>
 </section>
+
+<!-- FOOD -->
+<section id="food" class="view">
+  <h1>FOOD</h1>
+  <div class="fday"><button id="fPrev">‹</button><b id="fTitle"></b><button id="fNext">›</button></div>
+  <div class="fweek" id="fWeek"></div>
+  <div class="card">
+    <h2>Balance</h2>
+    <div class="bal" id="fBal"></div>
+    <div class="mut" id="fBalNote" style="margin-top:8px"></div>
+    <div id="fProt" style="margin-top:10px"></div>
+  </div>
+  <div class="card" id="fMeals"></div>
+  <div class="card">
+    <h2>Where you're heading</h2>
+    <div class="trend" id="fTrend"></div>
+  </div>
+</section>
+
+<div id="fadd"><div class="inner">
+  <h1><span id="faTitle">ADD FOOD</span><button class="btn sm" id="faClose">Close</button></h1>
+  <div class="card">
+    <h2>Search</h2>
+    <div class="flex"><input type="text" id="faQ" placeholder="e.g. porridge oats, Warburtons bread" autocomplete="off"><button class="btn acc" id="faGo">Search</button></div>
+    <div class="mut" id="faMsg" style="margin-top:8px">Searches the Open Food Facts database. Values are per 100 g — set your amount before adding.</div>
+    <div class="fres" id="faRes"></div>
+  </div>
+  <div class="card" id="faRecentCard">
+    <h2>Recent</h2>
+    <div id="faRecent"></div>
+  </div>
+  <div class="card">
+    <h2>Quick add</h2>
+    <input type="text" id="faName" placeholder="What was it?">
+    <div class="row"><label>Calories</label><div><input type="number" id="faKcal" inputmode="numeric"><span class="unit">kcal</span></div></div>
+    <div class="row"><label>Protein</label><div><input type="number" id="faProt" inputmode="decimal"><span class="unit">g</span></div></div>
+    <button class="btn acc" id="faAdd" style="width:100%;margin-top:8px">Add</button>
+  </div>
+</div></div>
 
 <!-- RUN TRACKER -->
 <section id="runv" class="view">
@@ -375,9 +443,16 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   </div>
   <p class="mut" id="meNote">Only stored on this phone. Used for the calorie estimate.</p>
   <div class="card">
+    <h2>Food &amp; weight goal</h2>
+    <div class="row"><label>Everyday activity<span class="hint">Not counting workouts and runs — those are added from your history</span></label></div>
+    <div class="seg" id="actSeg"><button data-v="desk">Desk job</button><button data-v="light">On my feet a bit</button><button data-v="active">Active job</button></div>
+    <div class="row" style="margin-top:6px"><label>Goal weight</label><div><input type="number" id="meGoal" inputmode="decimal"><span class="unit">kg</span></div></div>
+    <div class="row"><label>Protein target</label><div><input type="number" id="meProt" inputmode="numeric" placeholder="130"><span class="unit">g/day</span></div></div>
+  </div>
+  <div class="card">
     <h2>Sync to Claude</h2>
     <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes.</p>
-    <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Workout%20sync&amp;default_expires_at=none" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-bottom:8px">1. Make a GitHub token ↗</a>
+    <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Workout%20sync&amp;default_expires_at=none" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-bottom:8px;color:var(--txt)">1. Make a GitHub token ↗</a>
     <div class="row"><label>Repo</label><div><input type="text" id="syRepo" placeholder="Davedashboard/boxing-timer" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
     <div class="row"><label>Token</label><div><input type="password" id="syTok" placeholder="ghp_…" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="sySave">2. Save &amp; sync now</button></div>
@@ -694,15 +769,16 @@ $('#presetDel').onclick=()=>{
 function show(id){
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
   $('#tabbar').style.display= id==='run'?'none':'';
-  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===id));
+  $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===(id==='library'?'setup':id)));
   window.scrollTo(0,0);
 }
 function goTab(id){
   if($('#me').classList.contains('on')&&id!=='me') readMe();
-  if(id==='setup') render(); else if(id==='runv') renderRun(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe();
+  if(id==='setup') render(); else if(id==='runv') renderRun(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe(); else if(id==='food') renderFood();
   show(id);
 }
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) goTab(b.dataset.v);});
+$('#openLib').onclick=()=>goTab('library'); $('#libBack').onclick=()=>goTab('setup');
 $('#newCat').innerHTML=Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 $('#newAdd').onclick=()=>{
   const n=$('#newName').value.trim(); if(!n) return;
@@ -876,15 +952,19 @@ function renderMe(){
   $('#meHcm').value=m.hcm?Math.round(m.hcm):''; $('#meWkg').value=m.wkg?r1(m.wkg):'';
   if(m.hcm){const ti=m.hcm/2.54; let f=Math.floor(ti/12), i=Math.round(ti-f*12); if(i===12){f++;i=0;} $('#meHft').value=f; $('#meHin').value=i;} else {$('#meHft').value='';$('#meHin').value='';}
   if(m.wkg){const tl=m.wkg/0.45359237; let s=Math.floor(tl/14), l=Math.round(tl-s*14); if(l===14){s++;l=0;} $('#meWst').value=s; $('#meWlb').value=l;} else {$('#meWst').value='';$('#meWlb').value='';}
+  $$('#actSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===(m.act||'desk')));
+  $('#meGoal').value=m.goal||''; $('#meProt').value=m.prot||'';
 }
 function readMe(){
   const m=st.me, v=id=>parseFloat($(id).value)||0;
   m.age=Math.round(v('#meAge'));
   if(m.units==='metric'){ m.hcm=v('#meHcm'); m.wkg=v('#meWkg'); }
   else { const hi=v('#meHft')*12+v('#meHin'); m.hcm=hi?hi*2.54:0; const lb=v('#meWst')*14+v('#meWlb'); m.wkg=lb?lb*0.45359237:0; }
+  m.goal=v('#meGoal'); m.prot=Math.round(v('#meProt'));
   save();
 }
-['#meAge','#meHcm','#meWkg','#meHft','#meHin','#meWst','#meWlb'].forEach(id=>$(id).addEventListener('input',readMe));
+['#meAge','#meHcm','#meWkg','#meHft','#meHin','#meWst','#meWlb','#meGoal','#meProt'].forEach(id=>$(id).addEventListener('input',readMe));
+$('#actSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.act=v;save();renderMe();});
 $('#unitSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.units=v;save();renderMe();});
 $('#sexSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.sex=v;save();renderMe();});
 $('#toMe').onclick=()=>goTab('me');
@@ -1398,6 +1478,98 @@ window.__back=()=>{
 
 render(); show('setup');
 
+
+/* ---------- food diary ---------- */
+st.food=st.food||{}; st.recent=st.recent||[];
+const MEALS=[['b','Breakfast'],['l','Lunch'],['d','Dinner'],['s','Snacks']];
+const ACT={desk:1.2,light:1.35,active:1.55};
+const FD={day:dayKey(Date.now()),meal:'b',res:[]};
+const dParse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12);};
+const dShift=(k,n)=>{const d=dParse(k); d.setDate(d.getDate()+n); return dayKey(d.getTime());};
+// resting burn (Mifflin-St Jeor) x everyday activity; workouts are added separately from the log
+function restBurn(){ const m=st.me; if(!(m.age>0&&m.hcm>0&&m.wkg>0)) return 0;
+  return Math.round((10*m.wkg+6.25*m.hcm-5*m.age+(m.sex==='f'?-161:5))*(ACT[m.act||'desk']||1.2)); }
+const exBurn=k=>st.log.filter(s=>dayKey(s.t)===k).reduce((a,s)=>a+(s.kcal||0),0);
+const dayItems=k=>st.food[k]||[];
+const dayKcal=k=>Math.round(dayItems(k).reduce((a,x)=>a+(x.kcal||0),0));
+const dayProt=k=>Math.round(dayItems(k).reduce((a,x)=>a+(x.p||0),0));
+const n0=x=>Math.round(x).toLocaleString('en-GB');
+function foodAdd(k,it){ it.id=it.id||('f'+Date.now()+Math.random().toString(36).slice(2,6)); (st.food[k]=st.food[k]||[]).push(it);
+  const r={name:it.name,kcal:it.kcal,p:it.p||0,g:it.g||0,per:it.per||null};
+  st.recent=[r,...st.recent.filter(x=>x.name.toLowerCase()!==r.name.toLowerCase())].slice(0,40); save(); }
+function renderFood(){
+  const k=FD.day, today=dayKey(Date.now()), d=dParse(k);
+  $('#fTitle').textContent=(k===today?'TODAY · ':'')+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
+  const mon=dShift(k,-((d.getDay()+6)%7)); let w='';
+  for(let i=0;i<7;i++){ const dk=dShift(mon,i), dd=dParse(dk), kc=dayKcal(dk);
+    w+=`<button data-fd="${dk}" class="${dk===k?'sel':''} ${dk===today?'today':''} ${kc?'has':''}">${'MTWTFSS'[i]}<span>${dd.getDate()}</span><i>${kc?n0(kc):(exBurn(dk)?'💪':'')}</i></button>`; }
+  $('#fWeek').innerHTML=w;
+  const eat=dayKcal(k), rb=restBurn(), ex=Math.round(exBurn(k)), burn=rb+ex, net=eat-burn;
+  if(!rb){ $('#fBal').innerHTML=`<div><b>${n0(eat)}</b><span>eaten</span></div><div><b>${ex?n0(ex):'–'}</b><span>workouts</span></div><div><b>–</b><span>balance</span></div>`;
+    $('#fBalNote').innerHTML='Add your age, height and weight in <b>You</b> to see your daily burn.'; }
+  else { $('#fBal').innerHTML=`<div><b>${n0(eat)}</b><span>eaten</span></div><div><b>${n0(burn)}</b><span>burned</span></div><div><b class="${net<=0?'neg':'pos'}">${net>0?'+':''}${n0(net)}</b><span>${net<=0?'deficit':'surplus'}</span></div>`;
+    $('#fBalNote').textContent=`Burn = everyday ~${n0(rb)}`+(ex?` + workouts ${n0(ex)}`:' (no workouts logged)')+(eat?'':` · nothing eaten logged yet`)+'. To lose ~0.5 kg a week, eat about '+n0(Math.max(1200,burn-550))+' kcal on a day like this.'; }
+  const pt=st.me.prot||130, pr=dayProt(k);
+  $('#fProt').innerHTML=`<div class="flex"><span class="grow" style="font-weight:600">Protein</span><span class="mut">${pr} / ${pt} g</span></div><div class="bar"><i style="width:${Math.min(100,pr/pt*100)}%"></i></div>`;
+  $('#fMeals').innerHTML=MEALS.map(([m,n])=>{ const xs=dayItems(k).filter(x=>x.meal===m), kc=Math.round(xs.reduce((a,x)=>a+x.kcal,0));
+    return `<div class="meal" style="margin-bottom:12px"><h3>${n} <small>${kc?n0(kc)+' kcal':''}</small></h3>${xs.map(x=>`<div class="fitem"><div class="grow"><b>${esc(x.name)}</b><small>${x.g?Math.round(x.g)+' g · ':''}${x.p?r1(x.p)+' g protein':''}${x.chat?' · 📲 from Claude':''}</small></div><span style="font-weight:600">${n0(x.kcal)}</span><button class="ib" data-fdel="${x.id}">✕</button></div>`).join('')}
+      <button class="btn sm" data-fadd="${m}" style="width:100%;margin-top:6px">+ Add to ${n.toLowerCase()}</button></div>`; }).join('');
+  renderTrend();
+}
+function renderTrend(){
+  const rb=restBurn(), today=dayKey(Date.now());
+  if(!rb){ $('#fTrend').innerHTML='<span class="mut">Fill in <b>You</b> to see this.</span>'; return; }
+  // complete days only (not today), last 7 with food logged
+  const days=[]; for(let i=1;i<=14&&days.length<7;i++){ const k=dShift(today,-i); if(dayKcal(k)) days.push(k); }
+  if(!days.length){ $('#fTrend').innerHTML='<span class="mut">Log a full day of food and this shows whether you\'re on track to lose, hold or gain weight. Today counts once it\'s over.</span>'; return; }
+  const avg=days.reduce((a,k)=>a+dayKcal(k)-rb-exBurn(k),0)/days.length, kgw=avg*7/7700;
+  const dir=Math.abs(kgw)<0.1?'about <b>holding steady</b>':kgw<0?`<b>losing about ${r1(-kgw)} kg a week</b>`:`<b>gaining about ${r1(kgw)} kg a week</b>`;
+  let t=`Over your last ${days.length} logged day${days.length>1?'s':''} you averaged a ${avg<=0?'deficit':'surplus'} of ${n0(Math.abs(avg))} kcal a day — that's ${dir}.`;
+  const g=st.me.goal, w=st.me.wkg;
+  if(g&&w&&kgw<-0.05&&w>g){ const wk=(w-g)/-kgw; t+=` At that rate you'd hit ${r1(g)} kg in about ${wk<1.5?Math.max(1,Math.round(wk*7))+' days':Math.round(wk)+' weeks'}.`; }
+  else if(g&&w&&w>g&&kgw>=-0.05) t+=` To reach ${r1(g)} kg you need a deficit — about 550 kcal a day loses ~0.5 kg a week.`;
+  if(days.length<4) t+=' <span class="mut">(Gets more reliable after a few more days.)</span>';
+  $('#fTrend').innerHTML=t;
+}
+$('#fPrev').onclick=()=>{FD.day=dShift(FD.day,-1);renderFood();};
+$('#fNext').onclick=()=>{FD.day=dShift(FD.day,1);renderFood();};
+$('#fWeek').onclick=e=>{const b=e.target.closest('[data-fd]'); if(b){FD.day=b.dataset.fd;renderFood();}};
+$('#fMeals').onclick=e=>{
+  const a=e.target.closest('[data-fadd]'); if(a){ openAdd(a.dataset.fadd); return; }
+  const dl=e.target.closest('[data-fdel]'); if(dl){ st.food[FD.day]=dayItems(FD.day).filter(x=>x.id!==dl.dataset.fdel); if(!st.food[FD.day].length) delete st.food[FD.day]; save(); renderFood(); toast('Removed'); }
+};
+function openAdd(m){ FD.meal=m; $('#faTitle').textContent='ADD TO '+MEALS.find(x=>x[0]===m)[1].toUpperCase();
+  $('#faQ').value=''; $('#faRes').innerHTML=''; $('#faName').value=''; $('#faKcal').value=''; $('#faProt').value='';
+  $('#faRecentCard').style.display=st.recent.length?'':'none';
+  $('#faRecent').innerHTML=st.recent.slice(0,15).map((r,i)=>`<div class="fitem tap" data-rec="${i}"><div class="grow"><b>${esc(r.name)}</b><small>${r.g?Math.round(r.g)+' g · ':''}${r.p?r1(r.p)+' g protein':''}</small></div><span style="font-weight:600">${n0(r.kcal)}</span><span class="btn sm acc">+</span></div>`).join('');
+  $('#fadd').classList.add('on'); }
+const closeAdd=()=>{ $('#fadd').classList.remove('on'); renderFood(); };
+$('#faClose').onclick=closeAdd;
+$('#faRecent').onclick=e=>{ const r=e.target.closest('[data-rec]'); if(!r) return; const x=st.recent[+r.dataset.rec];
+  foodAdd(FD.day,{meal:FD.meal,name:x.name,kcal:x.kcal,p:x.p,g:x.g,per:x.per}); toast('Added '+x.name); closeAdd(); };
+$('#faAdd').onclick=()=>{ const n=$('#faName').value.trim(), k=parseFloat($('#faKcal').value)||0, pr=parseFloat($('#faProt').value)||0;
+  if(!n||!k){ toast('Add a name and calories'); return; } foodAdd(FD.day,{meal:FD.meal,name:n,kcal:Math.round(k),p:pr}); toast('Added'); closeAdd(); };
+async function foodSearch(){
+  const q=$('#faQ').value.trim(); if(!q) return; $('#faMsg').textContent='Searching…'; $('#faRes').innerHTML='';
+  try{
+    const u='https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=25&sort_by=unique_scans_n&fields=product_name,brands,nutriments,serving_quantity&search_terms='+encodeURIComponent(q);
+    const j=await (await fetch(u)).json();
+    FD.res=(j.products||[]).filter(x=>x.product_name&&x.nutriments&&x.nutriments['energy-kcal_100g']>=0).map(x=>({name:x.product_name+(x.brands?' ('+x.brands.split(',')[0].trim()+')':''),k:+x.nutriments['energy-kcal_100g'],p:+(x.nutriments.proteins_100g||0),sq:+x.serving_quantity||0}));
+    $('#faMsg').textContent=FD.res.length?'Tap one, set how much you had, then Add.':'Nothing found — try fewer words, or use Quick add.';
+    $('#faRes').innerHTML=FD.res.map((x,i)=>`<div class="fitem tap" data-res="${i}"><div class="grow"><b>${esc(x.name)}</b><small>${n0(x.k)} kcal · ${r1(x.p)} g protein per 100 g${x.sq?` · serving ${Math.round(x.sq)} g`:''}</small><div class="flex" id="fr${i}" style="display:none;margin-top:6px"><input type="number" inputmode="decimal" value="${Math.round(x.sq||100)}" data-g="${i}"><span class="unit">g</span><span class="grow mut" data-gk="${i}">${n0(x.k*(x.sq||100)/100)} kcal</span><button class="btn sm acc" data-radd="${i}">Add</button></div></div></div>`).join('');
+  }catch(e){ $('#faMsg').textContent='Couldn\'t reach the food database — check your signal, or use Quick add.'; }
+}
+$('#faGo').onclick=foodSearch;
+$('#faQ').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); foodSearch(); } });
+$('#faRes').addEventListener('input',e=>{ const i=e.target.dataset.g; if(i==null) return; const x=FD.res[i]; $(`[data-gk="${i}"]`).textContent=n0(x.k*(parseFloat(e.target.value)||0)/100)+' kcal'; });
+$('#faRes').addEventListener('click',e=>{
+  const ad=e.target.closest('[data-radd]');
+  if(ad){ const i=+ad.dataset.radd, x=FD.res[i], g=parseFloat($(`[data-g="${i}"]`).value)||0; if(!g) return;
+    foodAdd(FD.day,{meal:FD.meal,name:x.name,g,kcal:Math.round(x.k*g/100),p:r1(x.p*g/100),per:{k:x.k,p:x.p}}); toast('Added'); closeAdd(); return; }
+  if(e.target.closest('input')) return;
+  const r=e.target.closest('[data-res]'); if(r){ $$('#faRes [id^=fr]').forEach(el=>el.style.display='none'); const f=$('#fr'+r.dataset.res); f.style.display='flex'; f.querySelector('input').focus(); }
+});
+
 /* ---------- plans pushed from Claude chat (plans.json in the GitHub repo) ---------- */
 const PLANS_URL='https://davedashboard.github.io/boxing-timer/plans.json';
 function importPlans(data){
@@ -1413,7 +1585,13 @@ function importPlans(data){
     st.presets.push({id:'pl-'+pl.id,name:pl.name,cfg:{...pl.cfg,mode:'workout'},list:ids});
     st.imported.push(pl.id); added.push(pl.name);
   });
+  let meals=0;
+  ((data&&data.food)||[]).forEach(f=>{ if(!f||!f.id||!f.date||!f.name||st.imported.includes('food-'+f.id)) return;
+    (st.food[f.date]=st.food[f.date]||[]).push({id:'c'+f.id,meal:['b','l','d','s'].includes(f.meal)?f.meal:({breakfast:'b',lunch:'l',dinner:'d',snack:'s',snacks:'s'}[String(f.meal).toLowerCase()]||'s'),name:f.name,kcal:Math.round(+f.kcal||0),p:+f.p||0,g:+f.g||0,chat:true});
+    st.imported.push('food-'+f.id); meals++; });
+  if(meals){ save(); if($('#food').classList.contains('on')) renderFood(); }
   if(added.length){ save(); render(); toast('New workout added: '+added.join(', ')); }
+  else if(meals) toast(meals+' food item'+(meals>1?'s':'')+' added from Claude');
 }
 function checkPlans(){
   fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).catch(()=>{});
@@ -1433,7 +1611,10 @@ function syPayload(){
     if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true;
     if(s.ex&&s.ex.length) o.ex=s.ex.map(x=>{ const e={name:x.name,sets:x.sets,secs:x.secs}; if(x.kg) e.kg=x.kg; return e; });
     return o; });
-  return JSON.stringify({updated:new Date().toISOString(),count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+  const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
+    food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
+  const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
+  return JSON.stringify({updated:new Date().toISOString(),me,food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
