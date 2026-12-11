@@ -374,6 +374,14 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="row" id="wUk"><label>Weight</label><div><input type="number" id="meWst" inputmode="numeric" style="width:64px"><span class="unit">st</span> <input type="number" id="meWlb" inputmode="decimal" style="width:64px"><span class="unit">lb</span></div></div>
   </div>
   <p class="mut" id="meNote">Only stored on this phone. Used for the calorie estimate.</p>
+  <div class="card">
+    <h2>Sync to Claude</h2>
+    <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes.</p>
+    <div class="row"><label>Repo</label><div><input type="text" id="syRepo" placeholder="Davedashboard/workout-log" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
+    <div class="row"><label>Token</label><div><input type="password" id="syTok" placeholder="github_pat_…" style="width:190px" autocapitalize="off" autocomplete="off"></div></div>
+    <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="sySave">Save &amp; sync now</button></div>
+    <p class="mut" id="syStat" style="margin-bottom:0"></p>
+  </div>
 </section>
 
 <div id="det">
@@ -1410,7 +1418,47 @@ function checkPlans(){
   fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).catch(()=>{});
 }
 checkPlans();
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !seq.length) checkPlans(); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !seq.length){ checkPlans(); syncSoon(500); } });
+
+/* ---------- sync history to GitHub so Claude can read it (log.json) ---------- */
+const SY_KEY=KEY+'.sync';
+let SY={repo:'Davedashboard/workout-log',path:'log.json',tok:'',hash:'',at:0,err:''};
+try{ SY={...SY,...(JSON.parse(localStorage.getItem(SY_KEY)||'null')||{})}; }catch(e){}
+const sySave=()=>{ try{ localStorage.setItem(SY_KEY,JSON.stringify(SY)); }catch(e){} };
+function syPayload(){
+  const fmtD=t=>new Date(t).toISOString();
+  const entries=st.log.map(s=>{ const o={when:fmtD(s.t),t:s.t,kind:s.kind||'timer',name:s.name,mins:Math.round((s.secs||0)/6)/10,workMins:Math.round((s.workSecs||0)/6)/10};
+    if(s.kcal) o.kcal=s.kcal; if(s.km) o.km=Math.round(s.km*100)/100; if(s.splits&&s.splits.length) o.splits=s.splits;
+    if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true;
+    if(s.ex&&s.ex.length) o.ex=s.ex.map(x=>{ const e={name:x.name,sets:x.sets,secs:x.secs}; if(x.kg) e.kg=x.kg; return e; });
+    return o; });
+  return JSON.stringify({updated:new Date().toISOString(),count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+}
+const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
+function syRender(){ const el=$('#syStat'); if(!el) return;
+  el.textContent= !SY.tok ? 'Not set up yet.' : SY.err ? '⚠️ '+SY.err : SY.at ? '✅ Last synced '+new Date(SY.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}) : 'Waiting to sync…'; }
+let syBusy=false;
+async function syncNow(force){
+  if(!SY.tok||!SY.repo||syBusy||!navigator.onLine) return;
+  const body=syPayload(), h=syHash(body.replace(/"updated":"[^"]*",/,''));
+  if(!force&&h===SY.hash) return;
+  syBusy=true;
+  const url=`https://api.github.com/repos/${SY.repo}/contents/${SY.path}`, H={Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'};
+  try{
+    let sha; const g=await fetch(url+'?t='+Date.now(),{headers:H,cache:'no-store'});
+    if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error(g.status===401?'Token not accepted':'GitHub said '+g.status);
+    const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'Workout history sync',content:btoa(unescape(encodeURIComponent(body))),...(sha?{sha}:{})})});
+    if(!p.ok) throw new Error(p.status===404?'Repo not found or token lacks access':p.status===401?'Token not accepted':'GitHub said '+p.status);
+    SY.hash=h; SY.at=Date.now(); SY.err='';
+  }catch(e){ SY.err=e.message||'Sync failed'; }
+  syBusy=false; sySave(); syRender();
+}
+function syncSoon(ms){ clearTimeout(syncSoon.t); syncSoon.t=setTimeout(()=>syncNow(false),ms||3000); }
+const _save=save; save=function(){ _save(); syncSoon(); };
+$('#syRepo').value=SY.repo; $('#syTok').value=SY.tok; syRender();
+$('#sySave').onclick=()=>{ SY.repo=$('#syRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''); SY.tok=$('#syTok').value.trim(); SY.err=''; sySave(); syRender(); toast('Syncing…'); syncNow(true); };
+addEventListener('online',()=>syncSoon(1000));
+syncSoon(2000);
 })();
 </script>
 <script>
