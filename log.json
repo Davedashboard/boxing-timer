@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:48:18.340Z",
+ "updated": "2026-12-12T10:48:25.791Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -9,8 +9,8 @@
  },
  "food": {
   "2026-12-12": {
-   "kcal": 215,
-   "protein": 19,
+   "kcal": 338,
+   "protein": 23,
    "burnEveryday": 2087,
    "burnWorkouts": 0,
    "items": [
@@ -20,6 +20,13 @@
      "kcal": 215,
      "p": 18.9,
      "g": 150
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Sourdough bread",
+     "kcal": 123,
+     "p": 4.5,
+     "g": 50
     }
    ]
   }
