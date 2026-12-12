@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:48:24.134Z",
+ "updated": "2026-12-12T12:51:16.113Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -52,7 +52,10 @@
   "Hammer curls": 12.5,
   "Dumbbell chest press": 15,
   "Lying tricep extensions": 10,
-  "Delt raises": 10
+  "Delt raises": 10,
+  "Bent-over dumbbell rows": 15,
+  "Single-arm reverse flyes": 12.5,
+  "Single-arm dumbbell rows": 15
  },
  "entries": [
   {
