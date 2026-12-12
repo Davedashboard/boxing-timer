@@ -3,18 +3,107 @@
     {
       "id": "2026-12-12-chest-arms-shoulders",
       "name": "📲 Sat 12 Dec — chest, arms & shoulders (skip 4 min first)",
-      "cfg": {"work": 45, "rest": 15, "ready": 10, "sets": 3, "order": "circuit", "setRest": 60, "count": 10, "focus": "chestarms"},
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 10,
+        "focus": "chestarms"
+      },
       "list": [
-        {"name": "Hex dumbbell press-ups"},
-        {"name": "Plank"},
-        {"name": "Dumbbell shoulder press", "kg": 10},
-        {"name": "Weighted sit-ups", "kg": 10},
-        {"name": "Hammer curls", "kg": 12.5},
-        {"name": "Leg raises"},
-        {"name": "Dumbbell chest press", "kg": 15},
-        {"name": "Russian twists", "kg": 10},
-        {"name": "Lying tricep extensions", "kg": 10},
-        {"name": "Delt raises", "kg": 7.5}
+        {
+          "name": "Hex dumbbell press-ups"
+        },
+        {
+          "name": "Plank"
+        },
+        {
+          "name": "Dumbbell shoulder press",
+          "kg": 10
+        },
+        {
+          "name": "Weighted sit-ups",
+          "kg": 10
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Leg raises"
+        },
+        {
+          "name": "Dumbbell chest press",
+          "kg": 15
+        },
+        {
+          "name": "Russian twists",
+          "kg": 10
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Delt raises",
+          "kg": 7.5
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-back-core",
+      "name": "📲 Sun 13 Dec — back & core (5 min mobility first, no cardio)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 75,
+        "count": 10,
+        "focus": "core"
+      },
+      "list": [
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 15
+        },
+        {
+          "name": "Plank"
+        },
+        {
+          "name": "Single-arm reverse flyes",
+          "kg": 12.5
+        },
+        {
+          "name": "Weighted sit-ups",
+          "kg": 10
+        },
+        {
+          "name": "Dumbbell shrugs",
+          "kg": 15
+        },
+        {
+          "name": "Russian twists",
+          "kg": 10
+        },
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 15
+        },
+        {
+          "name": "Side plank"
+        },
+        {
+          "name": "Goblet squats",
+          "kg": 15
+        },
+        {
+          "name": "Leg raises"
+        }
       ]
     }
   ]
