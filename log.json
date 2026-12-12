@@ -1,5 +1,13 @@
 {
- "updated": "2026-12-11T19:17:11.283Z",
+ "updated": "2026-12-12T10:17:04.122Z",
+ "me": {
+  "weightKg": 79,
+  "goalKg": null,
+  "proteinTarget": 130,
+  "everydayActivity": "desk",
+  "everydayBurn": 2087
+ },
+ "food": {},
  "count": 4,
  "currentWeightsKg": {
   "Goblet squats": 15,
