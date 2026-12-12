@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T10:47:47.722Z",
+ "updated": "2026-12-12T10:48:18.340Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -7,7 +7,23 @@
   "everydayActivity": "desk",
   "everydayBurn": 2087
  },
- "food": {},
+ "food": {
+  "2026-12-12": {
+   "kcal": 215,
+   "protein": 19,
+   "burnEveryday": 2087,
+   "burnWorkouts": 0,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Egg (large)",
+     "kcal": 215,
+     "p": 18.9,
+     "g": 150
+    }
+   ]
+  }
+ },
  "count": 4,
  "currentWeightsKg": {
   "Goblet squats": 15,
