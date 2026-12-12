@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T12:18:05.688Z",
+ "updated": "2026-12-12T12:48:24.134Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -12,7 +12,7 @@
    "kcal": 378,
    "protein": 26,
    "burnEveryday": 2087,
-   "burnWorkouts": 0,
+   "burnWorkouts": 183,
    "items": [
     {
      "meal": "Breakfast",
@@ -38,7 +38,7 @@
    ]
   }
  },
- "count": 4,
+ "count": 5,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -55,6 +55,74 @@
   "Delt raises": 10
  },
  "entries": [
+  {
+   "when": "2026-12-12T12:48:21.116Z",
+   "t": 1797079701116,
+   "kind": "timer",
+   "name": "Chest & arms",
+   "mins": 29.2,
+   "workMins": 22.5,
+   "kcal": 183,
+   "ex": [
+    {
+     "name": "Hex dumbbell press-ups",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Weighted sit-ups",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Hammer curls",
+     "sets": 3,
+     "secs": 135,
+     "kg": 12.5
+    },
+    {
+     "name": "Leg raises",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Dumbbell chest press",
+     "sets": 3,
+     "secs": 135,
+     "kg": 15
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    }
+   ]
+  },
   {
    "when": "2026-12-11T17:41:35.246Z",
    "t": 1797010895246,
