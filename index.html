@@ -77,6 +77,7 @@ select,input[type=text],input[type=password]{font:inherit;color:var(--txt);backg
 .cd span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}
 .cd.out{opacity:.28}
 .cd.has span{border-color:var(--acc)}
+.cd.rest span{border:1px dashed var(--mut)}
 .cd.today span{color:var(--acc);font-weight:800}
 .cd.sel span{background:var(--acc);color:#111;border-color:var(--acc)}
 .cd.has.sel span{box-shadow:0 0 0 3px rgba(255,176,32,.35)}
@@ -1005,7 +1006,7 @@ $('#lwAdd').onclick=()=>{
 };
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function renderLog(){
-  const wk=Date.now()-7*864e5, recent=st.log.filter(s=>s.t>=wk);
+  const wk=Date.now()-7*864e5, recent=st.log.filter(s=>s.t>=wk&&s.kind!=='rest');
   const mins=Math.round(recent.reduce((a,s)=>a+s.secs,0)/60), kc=recent.reduce((a,s)=>a+(s.kcal||0),0);
   const days=new Set(recent.map(s=>dayKey(s.t))).size;
   $('#logStats').innerHTML=`<div><b>${days}</b><span>active days</span></div><div><b>${mins}</b><span>minutes</span></div><div><b>${kc?'~'+kc:'–'}</b><span>kcal</span></div>`;
@@ -1023,6 +1024,7 @@ const CAL={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null};
 function logItem(s){
   const r=s.rate?RATES[s.rate-1][0]+' ':'', note=s.note?`<small class="note">“${esc(s.note.length>70?s.note.slice(0,70)+'…':s.note)}”</small>`:'';
   const tm=new Date(s.t).toTimeString().slice(0,5);
+  if(s.kind==='rest') return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>😴 ${esc(s.name||'Rest day')}</b>${s.chat?' <span class="mut">(from Claude)</span>':''}${note}</div><span class="mut">›</span></div>`;
   if(s.kind==='run') return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}🏃 Run · ${(s.km||0).toFixed(2)} km</b>
     <small>${tm} · ${fmt(s.secs)} · ${paceStr(s.secs,s.km)} /km${s.kcal?` · ~${s.kcal} kcal`:''}</small>${note}</div><span class="mut">›</span></div>`;
   const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
@@ -1031,12 +1033,12 @@ function logItem(s){
 }
 function renderCal(){
   if(!CAL.sel) CAL.sel=dayKey(Date.now());
-  const done=new Set(st.log.map(s=>dayKey(s.t))), today=dayKey(Date.now());
+  const done=new Set(st.log.filter(s=>s.kind!=='rest').map(s=>dayKey(s.t))), rested=new Set(st.log.filter(s=>s.kind==='rest').map(s=>dayKey(s.t))), today=dayKey(Date.now());
   const first=new Date(CAL.y,CAL.m,1), lead=(first.getDay()+6)%7, days=new Date(CAL.y,CAL.m+1,0).getDate();
   $('#calTitle').textContent=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'}).toUpperCase();
   let h=''; const cells=Math.ceil((lead+days)/7)*7;
   for(let i=0;i<cells;i++){ const d=new Date(CAL.y,CAL.m,1-lead+i), k=dayKey(d.getTime());
-    h+=`<div class="cd${d.getMonth()!==CAL.m?' out':''}${done.has(k)?' has':''}${k===today?' today':''}${k===CAL.sel?' sel':''}" data-day="${k}"><span>${d.getDate()}</span></div>`; }
+    h+=`<div class="cd${d.getMonth()!==CAL.m?' out':''}${done.has(k)?' has':rested.has(k)?' rest':''}${k===today?' today':''}${k===CAL.sel?' sel':''}" data-day="${k}"><span>${d.getDate()}</span></div>`; }
   $('#calGrid').innerHTML=h;
   const [y,mo,da]=CAL.sel.split('-').map(Number), sd=new Date(y,mo-1,da);
   $('#dayTitle').textContent=(CAL.sel===today?'Today · ':'')+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
@@ -1103,7 +1105,7 @@ function openDetail(t,fresh){
   const ex=(e.ex||[]).filter(x=>x.name);
   $('#detExCard').style.display=ex.length?'':'none';
   $('#detEx').innerHTML=ex.map(x=>`<div class="dex"><span>${esc(x.name)}</span><span class="mut">${x.sets>1?x.sets+' × ':''}${fmt(Math.round(x.secs/(x.sets||1)))}${x.kg?` · <b style="color:var(--txt)">${r1(x.kg)} kg</b>`:''}</span></div>`).join('');
-  const cmp=e.kind==='manual'?'':detCompare(e);
+  const cmp=(e.kind==='manual'||e.kind==='rest')?'':detCompare(e);
   $('#detCmpCard').style.display=cmp?'':'none'; $('#detCmp').innerHTML=cmp;
   $('#detNote').value=e.note||''; detRate();
   $('#det').classList.add('on'); $('#det').scrollTop=0;
@@ -1657,6 +1659,12 @@ function importPlans(data){
     st.presets.push({id:'pl-'+pl.id,name:pl.name,cfg:{...pl.cfg,mode:'workout'},list:ids});
     st.imported.push(pl.id); added.push(pl.name);
   });
+  let logs=0;
+  ((data&&data.log)||[]).forEach(l=>{ if(!l||!l.id||!l.date||st.imported.includes('log-'+l.id)) return;
+    const [y,mo,da]=l.date.split('-').map(Number); let t=new Date(y,mo-1,da,12).getTime(); while(st.log.some(s=>s.t===t)) t++;
+    const m=+l.mins||0, en={t,kind:l.kind||'rest',name:l.name||'Rest day',secs:Math.round(m*60),workSecs:Math.round(m*60),kcal:Math.round(+l.kcal||0),ex:[],chat:true};
+    if(l.note) en.note=l.note; st.log.push(en); st.imported.push('log-'+l.id); logs++; });
+  if(logs){ st.log.sort((a,b)=>b.t-a.t); save(); if($('#log')&&$('#log').classList.contains('on')) renderLog(); toast(logs+' day note'+(logs>1?'s':'')+' added from Claude'); }
   let meals=0;
   ((data&&data.food)||[]).forEach(f=>{ if(!f||!f.id||!f.date||!f.name||st.imported.includes('food-'+f.id)) return;
     (st.food[f.date]=st.food[f.date]||[]).push({id:'c'+f.id,meal:['b','l','d','s'].includes(f.meal)?f.meal:({breakfast:'b',lunch:'l',dinner:'d',snack:'s',snacks:'s'}[String(f.meal).toLowerCase()]||'s'),name:f.name,kcal:Math.round(+f.kcal||0),p:+f.p||0,g:+f.g||0,chat:true});

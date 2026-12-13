@@ -105,6 +105,68 @@
           "name": "Leg raises"
         }
       ]
+    },
+    {
+      "id": "2026-12-14-back-shoulders-core-elbow-easy",
+      "name": "📲 Mon 14 Dec — back, shoulders & core, elbow-easy (after the swimming run)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 75,
+        "count": 10,
+        "focus": "core"
+      },
+      "list": [
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 12.5
+        },
+        {
+          "name": "Plank"
+        },
+        {
+          "name": "Single-arm reverse flyes",
+          "kg": 10
+        },
+        {
+          "name": "Weighted sit-ups",
+          "kg": 10
+        },
+        {
+          "name": "Delt raises",
+          "kg": 7.5
+        },
+        {
+          "name": "Russian twists",
+          "kg": 10
+        },
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 12.5
+        },
+        {
+          "name": "Side plank"
+        },
+        {
+          "name": "Dumbbell shoulder press",
+          "kg": 10
+        },
+        {
+          "name": "Leg raises"
+        }
+      ]
+    }
+  ],
+  "log": [
+    {
+      "id": "2026-12-13-rest",
+      "date": "2026-12-13",
+      "kind": "rest",
+      "name": "Rest day",
+      "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
     }
   ]
 }
