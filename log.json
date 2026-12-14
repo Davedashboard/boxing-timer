@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:12:32.595Z",
+ "updated": "2026-12-14T18:12:47.560Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -53,7 +53,7 @@
    ]
   }
  },
- "count": 9,
+ "count": 8,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -131,21 +131,6 @@
      "secs": 135
     }
    ]
-  },
-  {
-   "when": "2026-12-14T17:30:20.759Z",
-   "t": 1797269420759,
-   "kind": "run",
-   "name": "Run",
-   "mins": 9.4,
-   "workMins": 9.4,
-   "kcal": 143,
-   "km": 1.81,
-   "splits": [
-    318
-   ],
-   "rating": "Good",
-   "note": "actually did 4km. But deployed aome changes mid route"
   },
   {
    "when": "2026-12-14T16:55:00.000Z",
