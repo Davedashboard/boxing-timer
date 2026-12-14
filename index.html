@@ -381,6 +381,10 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="seg" id="annEvery"><button data-v="0">Off</button><button data-v="0.25">¼ km</button><button data-v="0.5">½ km</button><button data-v="1">1 km</button><button data-v="2">2 km</button></div>
     <div class="mut" style="font-size:13px;margin:12px 0 8px">What it says</div>
     <div class="chips" id="annSay"><button class="chip" data-k="dist">Distance</button><button class="chip" data-k="time">Total time</button><button class="chip" data-k="split">Split pace</button><button class="chip" data-k="pace">Avg pace /km</button></div>
+    <div class="vol" style="margin-top:10px"><div class="vt"><span>Voice volume</span><output id="o_rVoiceVol"></output></div><input type="range" min="50" max="300" step="10" id="rVoiceVol"><span class="hint">Over 100% boosts the voice above normal phone level</span></div>
+    <div class="vol"><div class="vt"><span>Spotify / music during updates</span></div>
+      <div class="seg" id="rMusicSeg" style="margin-top:8px"><button data-v="duck">Lower it</button><button data-v="pause">Pause it</button><button data-v="off">Leave it</button></div>
+      <span class="hint">Same settings as the timer — change one and the other follows.</span></div>
     <div class="flex" style="margin-top:10px"><button class="btn sm" id="annTest">Hear a sample</button></div>
   </div>
   <div class="card" id="splitCard" style="display:none"><h2>Splits</h2><div class="splits" id="splitList"></div></div>
@@ -851,8 +855,8 @@ const ding=n=>{duck(2600+n*360);for(let i=0;i<n;i++)bellAt(i*0.36);};
 let voiceSel=null;
 function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); voiceSel=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null; }catch(e){} }
 try{ if('speechSynthesis' in window){ pickVoice(); speechSynthesis.addEventListener('voiceschanged',pickVoice); } }catch(e){}
-function say(text){
-  if(!cfg().voice) return;
+function say(text,force){
+  if(!force && !cfg().voice) return;
   if(NATIVE){ try{AndroidApp.speak(text, cfg().voiceVol||100, cfg().music||'duck');}catch(e){} return; }
   try{ const u=new SpeechSynthesisUtterance(text); if(voiceSel){u.voice=voiceSel;u.lang=voiceSel.lang;} else u.lang='en-GB'; u.rate=1; u.volume=Math.min(1,(cfg().voiceVol||100)/100); speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
 }
@@ -1200,18 +1204,22 @@ function runAnnCheck(){
   const mark=Math.floor(RUN.dist/step)*step; // say the round mark (250 m, 1 km…), work paces from the real distance
   const txt=runAnnText(RUN.dist,el,RUN.dist-RUN.ann.d,el-RUN.ann.t).replace(spDist(RUN.dist),spDist(mark));
   RUN.ann.d=RUN.dist; RUN.ann.t=el; RUN.ann.next=(Math.floor(RUN.dist/step)+1)*step;
-  if(txt.length>1){ say(txt); vib([200,100,200]); }
+  if(txt.length>1){ say(txt,true); vib([200,100,200]); }
 }
 function renderAnn(){
   const a=st.runAnn;
   $$('#annEvery button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+a.every));
   $$('#annSay .chip').forEach(b=>b.classList.toggle('on',!!a.say[b.dataset.k]));
   $('#annSay').style.opacity=a.every?1:.45;
+  $('#rVoiceVol').value=cfg().voiceVol; $('#o_rVoiceVol').textContent=cfg().voiceVol+'%';
+  $$('#rMusicSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===cfg().music));
 }
 $('#annEvery').addEventListener('click',e=>{ const v=e.target.dataset.v; if(v==null) return; st.runAnn.every=+v; save(); renderAnn(); });
 $('#annSay').addEventListener('click',e=>{ const k=e.target.dataset.k; if(!k) return; st.runAnn.say[k]=!st.runAnn.say[k]; save(); renderAnn(); });
 $('#annTest').onclick=()=>{ unlock(); const step=(+st.runAnn.every||1)*1000, d=step*2;
-  const t=runAnnText(d,d/1000*318,step,step/1000*305); say(t.length>1?t:'Nothing selected to say'); };
+  const t=runAnnText(d,d/1000*318,step,step/1000*305); say(t.length>1?t:'Nothing selected to say',true); };
+$('#rVoiceVol').oninput=e=>{ cfg().voiceVol=+e.target.value; renderAnn(); }; $('#rVoiceVol').onchange=()=>save();
+$('#rMusicSeg').addEventListener('click',e=>{ const v=e.target.dataset.v; if(!v) return; cfg().music=v; save(); renderAnn(); });
 function runSave(){ try{ localStorage.setItem(KEY+'.run',JSON.stringify({st:RUN.st,pts:RUN.pts})); }catch(e){} }
 function runPoll(){
   if(NATIVE){
