@@ -217,5 +217,15 @@
       "name": "Rest day",
       "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
     }
+  ],
+  "runs": [
+    {
+      "id": "2026-12-14-run",
+      "date": "2026-12-14",
+      "time": "16:55",
+      "km": 4,
+      "mins": 20,
+      "note": "Logged from chat — tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
+    }
   ]
 }

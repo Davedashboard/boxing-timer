@@ -1715,6 +1715,13 @@ function importPlans(data){
     const m=+l.mins||0, en={t,kind:l.kind||'rest',name:l.name||'Rest day',secs:Math.round(m*60),workSecs:Math.round(m*60),kcal:Math.round(+l.kcal||0),ex:[],chat:true};
     if(l.note) en.note=l.note; st.log.push(en); st.imported.push('log-'+l.id); logs++; });
   if(logs){ st.log.sort((a,b)=>b.t-a.t); save(); if($('#log')&&$('#log').classList.contains('on')) renderLog(); toast(logs+' day note'+(logs>1?'s':'')+' added from Claude'); }
+  // runs logged from Claude chat (no GPS route): {id,date,time?,km,mins,note?}
+  ((data&&data.runs)||[]).forEach(r=>{ if(!r||!r.id||!r.date||!(+r.km>0)||!(+r.mins>0)||st.imported.includes('run-'+r.id)) return;
+    const [y,mo,da]=r.date.split('-').map(Number), [hh,mm]=String(r.time||'12:00').split(':').map(Number);
+    let t=new Date(y,mo-1,da,hh||12,mm||0).getTime(); while(st.log.some(s=>s.t===t)) t++;
+    const secs=Math.round(+r.mins*60), km=+r.km, en={t,kind:'run',name:r.name||'Run',secs,workSecs:secs,km,kcal:runKcal(km,secs),splits:[],route:[],ex:[],chat:true};
+    if(r.note) en.note=r.note; st.log.push(en); st.imported.push('run-'+r.id); logs++; });
+  if(logs){ st.log.sort((a,b)=>b.t-a.t); save(); if($('#log')&&$('#log').classList.contains('on')) renderLog(); toast(logs+' entr'+(logs>1?'ies':'y')+' added from Claude'); }
   let meals=0;
   ((data&&data.food)||[]).forEach(f=>{ if(!f||!f.id||!f.date||!f.name||st.imported.includes('food-'+f.id)) return;
     (st.food[f.date]=st.food[f.date]||[]).push({id:'c'+f.id,meal:['b','l','d','s'].includes(f.meal)?f.meal:({breakfast:'b',lunch:'l',dinner:'d',snack:'s',snacks:'s'}[String(f.meal).toLowerCase()]||'s'),name:f.name,kcal:Math.round(+f.kcal||0),p:+f.p||0,g:+f.g||0,chat:true});
