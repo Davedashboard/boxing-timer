@@ -1698,6 +1698,8 @@ $('#faGo').onclick=foodSearch;
 const PLANS_URL='https://davedashboard.github.io/boxing-timer/plans.json';
 function importPlans(data){
   const plans=(data&&data.plans)||[]; st.imported=st.imported||[]; let added=[];
+  // plans Claude has replaced: drop them from the presets list
+  ((data&&data.remove)||[]).forEach(id=>{ const k='pl-'+id; if(st.presets.some(p=>p.id===k)){ st.presets=st.presets.filter(p=>p.id!==k); if(st.preset===k) st.preset='p-boxing'; save(); } if(!st.imported.includes(id)) st.imported.push(id); });
   plans.forEach(pl=>{
     if(!pl||!pl.id||!pl.name||st.imported.includes(pl.id)) return;
     const ids=(pl.list||[]).map(x=>{

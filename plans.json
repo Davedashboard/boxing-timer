@@ -54,59 +54,6 @@
       ]
     },
     {
-      "id": "2026-12-13-back-core",
-      "name": "📲 Sun 13 Dec — back & core (5 min mobility first, no cardio)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 75,
-        "count": 10,
-        "focus": "core"
-      },
-      "list": [
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Plank"
-        },
-        {
-          "name": "Single-arm reverse flyes",
-          "kg": 12.5
-        },
-        {
-          "name": "Weighted sit-ups",
-          "kg": 10
-        },
-        {
-          "name": "Dumbbell shrugs",
-          "kg": 15
-        },
-        {
-          "name": "Russian twists",
-          "kg": 10
-        },
-        {
-          "name": "Single-arm dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Side plank"
-        },
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Leg raises"
-        }
-      ]
-    },
-    {
       "id": "2026-12-14-back-shoulders-core-elbow-easy",
       "name": "📲 Mon 14 Dec — back, shoulders & core, elbow-easy (after the swimming run)",
       "cfg": {
@@ -160,8 +107,8 @@
       ]
     },
     {
-      "id": "2026-12-16-gym-legs-back",
-      "name": "📲 Wed 16 Dec — gym legs & back, elbow-easy (5 min bike warm-up first)",
+      "id": "2026-12-16-gym-legs-chest-arms",
+      "name": "📲 Wed 16 Dec — gym legs, chest & arms (5 min bike warm-up first)",
       "cfg": {
         "work": 45,
         "rest": 15,
@@ -169,29 +116,128 @@
         "sets": 3,
         "order": "circuit",
         "setRest": 75,
-        "count": 8,
+        "count": 9,
         "focus": "legs"
       },
       "list": [
         {
           "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
+          "kg": 80
         },
         {
-          "name": "Bent-over dumbbell rows",
-          "kg": 12.5
+          "name": "Dumbbell chest press",
+          "kg": 17.5
         },
         {
           "name": "Goblet squats",
           "kg": 15
         },
         {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 15
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Reverse lunges",
+          "kg": 10
+        },
+        {
+          "name": "Delt raises",
+          "kg": 7.5
+        },
+        {
+          "name": "Calf raises",
+          "kg": 12.5
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18-chest-arms-core",
+      "name": "📲 Fri 18 Dec — chest, arms & core (6 min skipping first)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 10,
+        "focus": "arms"
+      },
+      "list": [
+        {
+          "name": "Hex dumbbell press-ups"
+        },
+        {
+          "name": "Plank"
+        },
+        {
+          "name": "Dumbbell chest press",
+          "kg": 15
+        },
+        {
+          "name": "Weighted sit-ups",
+          "kg": 10
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Russian twists",
+          "kg": 10
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Leg raises"
+        },
+        {
+          "name": "Delt raises",
+          "kg": 7.5
+        },
+        {
+          "name": "Side plank"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-back-shoulders",
+      "name": "📲 Sat 19 Dec — back & shoulders, 20 min, elbow-easy",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 6,
+        "focus": "upper"
+      },
+      "list": [
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell shoulder press",
+          "kg": 12.5
+        },
+        {
           "name": "Single-arm reverse flyes",
           "kg": 10
         },
         {
-          "name": "Dumbbell Romanian deadlift",
+          "name": "Dumbbell shrugs",
           "kg": 15
         },
         {
@@ -199,12 +245,8 @@
           "kg": 12.5
         },
         {
-          "name": "Reverse lunges",
-          "kg": 10
-        },
-        {
-          "name": "Calf raises",
-          "kg": 12.5
+          "name": "Delt raises",
+          "kg": 7.5
         }
       ]
     }
@@ -227,5 +269,9 @@
       "mins": 20,
       "note": "Logged from chat — tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
     }
+  ],
+  "remove": [
+    "2026-12-13-back-core",
+    "2026-12-16-gym-legs-back"
   ]
 }
