@@ -375,6 +375,14 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="mut" id="gpsInfo" style="margin-top:8px;font-size:13px">Tracks your route with GPS while switched on, even with the screen off (app version).</div>
     <div id="runCtl"></div>
   </div>
+  <div class="card" id="annCard">
+    <h2>Voice updates</h2>
+    <div class="mut" style="font-size:13px;margin:-2px 0 8px">How often</div>
+    <div class="seg" id="annEvery"><button data-v="0">Off</button><button data-v="0.25">¼ km</button><button data-v="0.5">½ km</button><button data-v="1">1 km</button><button data-v="2">2 km</button></div>
+    <div class="mut" style="font-size:13px;margin:12px 0 8px">What it says</div>
+    <div class="chips" id="annSay"><button class="chip" data-k="dist">Distance</button><button class="chip" data-k="time">Total time</button><button class="chip" data-k="split">Split pace</button><button class="chip" data-k="pace">Avg pace /km</button></div>
+    <div class="flex" style="margin-top:10px"><button class="btn sm" id="annTest">Hear a sample</button></div>
+  </div>
   <div class="card" id="splitCard" style="display:none"><h2>Splits</h2><div class="splits" id="splitList"></div></div>
 </section>
 
@@ -541,6 +549,8 @@ st.me={units:'uk',sex:'m',age:0,hcm:0,wkg:0,effort:'steady',...(st.me||{})};
 const norm=x=>typeof x==='string'?{id:x,dur:0}:{id:x.id,dur:+x.dur||0};
 st.list=(st.list||[]).map(norm);
 st.wt=st.wt||{}; st.log=st.log||[];
+// run voice updates: every N km (0 = off) and which stats to say
+st.runAnn={every:1,...(st.runAnn||{})}; st.runAnn.say={dist:true,time:true,split:true,pace:true,...(st.runAnn.say||{})};
 let editKg=-1;
 const durOf=it=>it.dur||cfg().work;
 const DUR_MAX=600;
@@ -1166,10 +1176,42 @@ function runAdd(list){
     if(d<3) return; if(d/dt>12){ return; }
     RUN.dist+=d; RUN.last[seg]=p;
     const km=Math.floor(RUN.dist/1000);
-    if(km>RUN.splits.length && RUN.st){ const el=runElapsed(RUN.st), prev=RUN.splits.reduce((a,x)=>a+x,0); RUN.splits.push(el-prev);
-      say(`${km} kilometre${km>1?'s':''}. Pace ${Math.floor((el-prev)/60)} minutes ${Math.round((el-prev)%60)}.`); vib([200,100,200]); }
+    if(km>RUN.splits.length && RUN.st){ const el=runElapsed(RUN.st), prev=RUN.splits.reduce((a,x)=>a+x,0); RUN.splits.push(el-prev); }
+    if(RUN.st) runAnnCheck();
   });
 }
+/* voice updates every ¼, ½, 1 or 2 km */
+const spDur=s=>{ s=Math.round(s); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60;
+  return (h?`${h} hour${h>1?'s':''} `:'')+(h||m?`${m} minute${m!==1?'s':''} `:'')+`${x} second${x!==1?'s':''}`; };
+const spDist=m=>m<1000?`${Math.round(m)} metres`:(m===1000?'1 kilometre':`${+(m/1000).toFixed(2)} kilometres`);
+function runAnnText(dist,el,sDist,sSecs){
+  const w=st.runAnn.say, out=[];
+  if(w.dist) out.push(spDist(dist));
+  if(w.time) out.push('Time '+spDur(el));
+  if(w.split && sDist>50) out.push('Split pace '+spDur(sSecs/(sDist/1000))+' per kilometre');
+  if(w.pace && dist>50) out.push('Average pace '+spDur(el/(dist/1000))+' per kilometre');
+  return out.join('. ')+'.';
+}
+function runAnnCheck(){
+  const step=(+st.runAnn.every||0)*1000, el=runElapsed(RUN.st);
+  if(!RUN.ann || RUN.ann.step!==step){ // first time, or interval changed mid-run: line up the next mark
+    RUN.ann={step, next:step?(Math.floor(RUN.dist/step)+1)*step:Infinity, d:RUN.ann?RUN.ann.d:RUN.dist, t:RUN.ann?RUN.ann.t:el}; }
+  if(!step || RUN.dist<RUN.ann.next) return;
+  const mark=Math.floor(RUN.dist/step)*step; // say the round mark (250 m, 1 km…), work paces from the real distance
+  const txt=runAnnText(RUN.dist,el,RUN.dist-RUN.ann.d,el-RUN.ann.t).replace(spDist(RUN.dist),spDist(mark));
+  RUN.ann.d=RUN.dist; RUN.ann.t=el; RUN.ann.next=(Math.floor(RUN.dist/step)+1)*step;
+  if(txt.length>1){ say(txt); vib([200,100,200]); }
+}
+function renderAnn(){
+  const a=st.runAnn;
+  $$('#annEvery button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+a.every));
+  $$('#annSay .chip').forEach(b=>b.classList.toggle('on',!!a.say[b.dataset.k]));
+  $('#annSay').style.opacity=a.every?1:.45;
+}
+$('#annEvery').addEventListener('click',e=>{ const v=e.target.dataset.v; if(v==null) return; st.runAnn.every=+v; save(); renderAnn(); });
+$('#annSay').addEventListener('click',e=>{ const k=e.target.dataset.k; if(!k) return; st.runAnn.say[k]=!st.runAnn.say[k]; save(); renderAnn(); });
+$('#annTest').onclick=()=>{ unlock(); const step=(+st.runAnn.every||1)*1000, d=step*2;
+  const t=runAnnText(d,d/1000*318,step,step/1000*305); say(t.length>1?t:'Nothing selected to say'); };
 function runSave(){ try{ localStorage.setItem(KEY+'.run',JSON.stringify({st:RUN.st,pts:RUN.pts})); }catch(e){} }
 function runPoll(){
   if(NATIVE){
@@ -1222,9 +1264,9 @@ function runDraw(fit){
     const e=RUN.view; $('#runTitle').textContent='RUN · '+new Date(e.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); $('#runBackLive').style.display='';
     $('#rsTime').textContent=fmt(e.secs); $('#rsDist').innerHTML=(e.km||0).toFixed(2)+'<small style="font-size:16px"> km</small>';
     $('#rsPace').textContent=paceStr(e.secs,e.km); $('#rsKcal').textContent=e.kcal||'–'; $('#gpsInfo').textContent=''; $('#runCtl').innerHTML='';
-    runSplits(e.splits||[]); runDrawMap(e.route||[],null,true); return;
+    $('#annCard').style.display='none'; runSplits(e.splits||[]); runDrawMap(e.route||[],null,true); return;
   }
-  $('#runTitle').textContent='RUN'; $('#runBackLive').style.display='none';
+  $('#runTitle').textContent='RUN'; $('#runBackLive').style.display='none'; $('#annCard').style.display=''; renderAnn();
   const s=RUN.st, on=s&&s.active, el=runElapsed(on?s:null), km=RUN.dist/1000;
   $('#rsTime').textContent=fmt(Math.floor(el)); $('#rsDist').innerHTML=km.toFixed(2)+'<small style="font-size:16px"> km</small>';
   $('#rsPace').textContent=paceStr(el,km); const k=runKcal(km,el); $('#rsKcal').textContent=k||'–';
@@ -1246,7 +1288,7 @@ function runSplits(sp){
   $('#splitCard').style.display=sp.length?'':'none';
   $('#splitList').innerHTML=sp.map((x,i)=>`<div><span>Km ${i+1}</span><b>${fmt(Math.round(x))}</b></div>`).join('');
 }
-function runReset(){ RUN.pts=[]; RUN.from=0; RUN.dist=0; RUN.last={}; RUN.splits=[]; RUN.st=null; RUN.follow=true; }
+function runReset(){ RUN.pts=[]; RUN.from=0; RUN.dist=0; RUN.last={}; RUN.splits=[]; RUN.st=null; RUN.follow=true; RUN.ann=null; }
 function runStartLocal(){
   if(!navigator.geolocation){ toast('No GPS available here'); return false; }
   RUN.st={active:true,paused:false,startedAt:Date.now(),pausedTotal:0,pausedAt:0,acc:-1,lastFix:0,seg:0};
