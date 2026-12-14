@@ -158,6 +158,55 @@
           "name": "Leg raises"
         }
       ]
+    },
+    {
+      "id": "2026-12-16-gym-legs-back",
+      "name": "📲 Wed 16 Dec — gym legs & back, elbow-easy (5 min bike warm-up first)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 75,
+        "count": 8,
+        "focus": "legs"
+      },
+      "list": [
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 12.5
+        },
+        {
+          "name": "Goblet squats",
+          "kg": 15
+        },
+        {
+          "name": "Single-arm reverse flyes",
+          "kg": 10
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 15
+        },
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 12.5
+        },
+        {
+          "name": "Reverse lunges",
+          "kg": 10
+        },
+        {
+          "name": "Calf raises",
+          "kg": 12.5
+        }
+      ]
     }
   ],
   "log": [
