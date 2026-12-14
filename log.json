@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:12:17.170Z",
+ "updated": "2026-12-14T17:17:28.893Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -53,7 +53,7 @@
    ]
   }
  },
- "count": 5,
+ "count": 6,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -74,6 +74,15 @@
   "Leg press": 80
  },
  "entries": [
+  {
+   "when": "2026-12-13T12:00:00.000Z",
+   "t": 1797163200000,
+   "kind": "rest",
+   "name": "Rest day",
+   "mins": 0,
+   "workMins": 0,
+   "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
+  },
   {
    "when": "2026-12-12T12:48:21.116Z",
    "t": 1797079701116,
