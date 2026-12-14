@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:11:57.162Z",
+ "updated": "2026-12-14T18:12:32.595Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -82,6 +82,8 @@
    "mins": 19.7,
    "workMins": 15,
    "kcal": 111,
+   "rating": "Good",
+   "note": "Yeah decent",
    "ex": [
     {
      "name": "Bent-over dumbbell rows",
