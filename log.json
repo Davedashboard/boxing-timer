@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T17:53:03.350Z",
+ "updated": "2026-12-14T18:11:57.162Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -53,7 +53,7 @@
    ]
   }
  },
- "count": 8,
+ "count": 9,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -74,6 +74,62 @@
   "Delt raises": 10
  },
  "entries": [
+  {
+   "when": "2026-12-14T18:11:54.125Z",
+   "t": 1797271914125,
+   "kind": "timer",
+   "name": "Core & cardio",
+   "mins": 19.7,
+   "workMins": 15,
+   "kcal": 111,
+   "ex": [
+    {
+     "name": "Bent-over dumbbell rows",
+     "sets": 3,
+     "secs": 90,
+     "kg": 12.5
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Single-arm reverse flyes",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 135,
+     "kg": 10
+    },
+    {
+     "name": "Side plank",
+     "sets": 3,
+     "secs": 135
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Leg raises",
+     "sets": 3,
+     "secs": 135
+    }
+   ]
+  },
   {
    "when": "2026-12-14T17:30:20.759Z",
    "t": 1797269420759,
