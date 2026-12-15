@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:27:27.475Z",
+ "updated": "2026-12-15T17:06:50.399Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -56,6 +56,61 @@
      "kcal": 40,
      "p": 2.5,
      "g": 500
+    }
+   ]
+  },
+  "2026-12-15": {
+   "kcal": 854,
+   "protein": 103,
+   "burnEveryday": 2087,
+   "burnWorkouts": 140,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Tea with milk (3 cups)",
+     "kcal": 60,
+     "p": 3.8,
+     "g": 750
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Porridge made with whole milk",
+     "kcal": 340,
+     "p": 14.4,
+     "g": 300
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Honey",
+     "kcal": 30,
+     "g": 10
+    },
+    {
+     "meal": "Lunch",
+     "name": "Tuna, 1 tin (drained)",
+     "kcal": 122,
+     "p": 28,
+     "g": 112
+    },
+    {
+     "meal": "Lunch",
+     "name": "White fish fillets x2 (cooked, estimate)",
+     "kcal": 252,
+     "p": 55.2,
+     "g": 240
+    },
+    {
+     "meal": "Lunch",
+     "name": "Lettuce, red onion & tomato",
+     "kcal": 25,
+     "p": 1.2,
+     "g": 120
+    },
+    {
+     "meal": "Lunch",
+     "name": "Light salad dressing",
+     "kcal": 25,
+     "g": 20
     }
    ]
   }
