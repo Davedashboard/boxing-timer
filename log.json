@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:31:38.531Z",
+ "updated": "2026-12-15T17:32:02.806Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -153,7 +153,9 @@
     284,
     294,
     287
-   ]
+   ],
+   "rating": "Great",
+   "note": "The runner is back baby"
   },
   {
    "when": "2026-12-15T13:02:16.350Z",
