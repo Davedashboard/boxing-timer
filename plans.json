@@ -367,6 +367,42 @@
       "kcal": 25,
       "p": 0,
       "g": 20
+    },
+    {
+      "id": "2026-12-15-dinner-chips",
+      "date": "2026-12-15",
+      "meal": "d",
+      "name": "Homemade chips, 1 large potato (estimate, incl. ~1 tbsp oil)",
+      "kcal": 350,
+      "p": 6,
+      "g": 220
+    },
+    {
+      "id": "2026-12-15-dinner-corn",
+      "date": "2026-12-15",
+      "meal": "d",
+      "name": "Corn on the cob, 1 whole",
+      "kcal": 110,
+      "p": 4,
+      "g": 125
+    },
+    {
+      "id": "2026-12-15-dinner-chicken",
+      "date": "2026-12-15",
+      "meal": "d",
+      "name": "Chicken breast, extra large, Cajun seasoning (cooked, estimate)",
+      "kcal": 370,
+      "p": 68,
+      "g": 220
+    },
+    {
+      "id": "2026-12-15-dinner-sauces",
+      "date": "2026-12-15",
+      "meal": "d",
+      "name": "Low-cal sauces",
+      "kcal": 25,
+      "p": 0,
+      "g": 30
     }
   ]
 }
