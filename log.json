@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:24:49.278Z",
+ "updated": "2026-12-15T13:26:55.145Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -9,9 +9,9 @@
  },
  "weighIns": [],
  "weighReminder": {
-  "mode": "week",
+  "mode": "days",
   "day": 5,
-  "n": 3,
+  "n": 2,
   "time": "07:00"
  },
  "food": {
