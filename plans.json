@@ -421,6 +421,15 @@
       "kcal": 59,
       "p": 0.6,
       "g": 12
+    },
+    {
+      "id": "2026-12-15-shortbread-1-topup",
+      "date": "2026-12-15",
+      "meal": "s",
+      "name": "Shortbread top-up (piece was 1/20 of batch, not 1/30)",
+      "kcal": 30,
+      "p": 0.3,
+      "g": 6
     }
   ]
 }
