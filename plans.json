@@ -412,6 +412,15 @@
       "kcal": 120,
       "p": 0,
       "g": 14
+    },
+    {
+      "id": "2026-12-15-shortbread-1",
+      "date": "2026-12-15",
+      "meal": "s",
+      "name": "Homemade shortbread, 1 small piece (1/30 of batch)",
+      "kcal": 59,
+      "p": 0.6,
+      "g": 12
     }
   ]
 }
