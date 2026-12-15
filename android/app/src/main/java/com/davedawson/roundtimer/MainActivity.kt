@@ -239,8 +239,16 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState)
         } else {
-            web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+            val hash = if (intent.getStringExtra("open") == "weight") "#weight" else ""
+            web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html$hash")
         }
+    }
+
+    /** Weigh-in reminder tapped while the app is already open. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getStringExtra("open") == "weight")
+            web.evaluateJavascript("window.__open && window.__open('weight')", null)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -346,6 +354,14 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         fun bgStop() {
             main.post { TimerService.stop(this@MainActivity) }
         }
+
+        // ---- weigh-in reminder ----
+        @JavascriptInterface
+        fun weighReminder(mode: String, day: Int, n: Int, time: String, last: String) {
+            main.post { WeighReminder.set(applicationContext, mode, day, n, time, last) }
+        }
+        @JavascriptInterface
+        fun askNotifications() { main.post { askNotificationsOnce() } }
 
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */
