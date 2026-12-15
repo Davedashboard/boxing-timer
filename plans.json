@@ -107,8 +107,48 @@
       ]
     },
     {
-      "id": "2026-12-16-gym-legs-chest-arms",
-      "name": "📲 Wed 16 Dec — gym legs, chest & arms (5 min bike warm-up first)",
+      "id": "2026-12-15-lunch-arms",
+      "name": "📲 Tue 15 Dec — lunch arms, 20 min (2 min warm-up first)",
+      "cfg": {
+        "work": 30,
+        "rest": 10,
+        "ready": 10,
+        "sets": 4,
+        "order": "circuit",
+        "setRest": 45,
+        "count": 6,
+        "focus": "arms"
+      },
+      "list": [
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Hex dumbbell press-ups"
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Cross-body hammer curls",
+          "kg": 10,
+          "cat": "biceps"
+        },
+        {
+          "name": "Dumbbell chest press",
+          "kg": 15
+        },
+        {
+          "name": "Overhead tricep extension",
+          "kg": 10
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-gym-legs-back-cardio",
+      "name": "📲 Wed 16 Dec — gym legs, back & cardio (5 min bike first, 10 min bike 30s hard / 30s easy after)",
       "cfg": {
         "work": 45,
         "rest": 15,
@@ -116,41 +156,30 @@
         "sets": 3,
         "order": "circuit",
         "setRest": 75,
-        "count": 9,
+        "count": 6,
         "focus": "legs"
       },
       "list": [
         {
           "name": "Leg press",
-          "kg": 80
+          "kg": 80,
+          "cat": "legs"
         },
         {
-          "name": "Dumbbell chest press",
-          "kg": 17.5
+          "name": "Seated cable row",
+          "cat": "back"
         },
         {
           "name": "Goblet squats",
           "kg": 15
         },
         {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
           "name": "Dumbbell Romanian deadlift",
           "kg": 15
         },
         {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
           "name": "Reverse lunges",
           "kg": 10
-        },
-        {
-          "name": "Delt raises",
-          "kg": 7.5
         },
         {
           "name": "Calf raises",
@@ -272,6 +301,7 @@
   ],
   "remove": [
     "2026-12-13-back-core",
-    "2026-12-16-gym-legs-back"
+    "2026-12-16-gym-legs-back",
+    "2026-12-16-gym-legs-chest-arms"
   ]
 }
