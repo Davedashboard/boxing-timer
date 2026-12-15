@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:13:10.971Z",
+ "updated": "2026-12-15T19:20:45.311Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -60,8 +60,8 @@
    ]
   },
   "2026-12-15": {
-   "kcal": 854,
-   "protein": 103,
+   "kcal": 1829,
+   "protein": 181,
    "burnEveryday": 2087,
    "burnWorkouts": 537,
    "items": [
@@ -111,6 +111,39 @@
      "name": "Light salad dressing",
      "kcal": 25,
      "g": 20
+    },
+    {
+     "meal": "Dinner",
+     "name": "Homemade chips, 1 large potato (estimate, incl. ~1 tbsp oil)",
+     "kcal": 350,
+     "p": 6,
+     "g": 220
+    },
+    {
+     "meal": "Dinner",
+     "name": "Corn on the cob, 1 whole",
+     "kcal": 110,
+     "p": 4,
+     "g": 125
+    },
+    {
+     "meal": "Dinner",
+     "name": "Chicken breast, extra large, Cajun seasoning (cooked, estimate)",
+     "kcal": 370,
+     "p": 68,
+     "g": 220
+    },
+    {
+     "meal": "Dinner",
+     "name": "Low-cal sauces",
+     "kcal": 25,
+     "g": 30
+    },
+    {
+     "meal": "Dinner",
+     "name": "Extra olive oil on the chips (~1 tbsp, estimate)",
+     "kcal": 120,
+     "g": 14
     }
    ]
   }
