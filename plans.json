@@ -403,6 +403,15 @@
       "kcal": 25,
       "p": 0,
       "g": 30
+    },
+    {
+      "id": "2026-12-15-dinner-extra-oil",
+      "date": "2026-12-15",
+      "meal": "d",
+      "name": "Extra olive oil on the chips (~1 tbsp, estimate)",
+      "kcal": 120,
+      "p": 0,
+      "g": 14
     }
   ]
 }
