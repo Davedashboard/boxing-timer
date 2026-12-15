@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:32:46.269Z",
+ "updated": "2026-12-15T12:35:27.629Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -71,7 +71,9 @@
   "Single-arm reverse flyes": 10,
   "Single-arm dumbbell rows": 12.5,
   "Leg press": 80,
-  "Delt raises": 7.5
+  "Delt raises": 7.5,
+  "Cross-body hammer curls": 10,
+  "Overhead tricep extension": 10
  },
  "entries": [
   {
