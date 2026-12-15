@@ -1,11 +1,18 @@
 {
- "updated": "2026-12-15T13:03:13.871Z",
+ "updated": "2026-12-15T13:24:49.278Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
   "proteinTarget": 130,
   "everydayActivity": "desk",
   "everydayBurn": 2087
+ },
+ "weighIns": [],
+ "weighReminder": {
+  "mode": "week",
+  "day": 5,
+  "n": 3,
+  "time": "07:00"
  },
  "food": {
   "2026-12-12": {
