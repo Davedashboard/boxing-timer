@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:02:19.369Z",
+ "updated": "2026-12-15T13:03:13.871Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -84,6 +84,8 @@
    "mins": 22.3,
    "workMins": 15,
    "kcal": 140,
+   "rating": "Good",
+   "note": "Good that. I dont like overhead tricep e!teiosn though",
    "ex": [
     {
      "name": "Hammer curls",
