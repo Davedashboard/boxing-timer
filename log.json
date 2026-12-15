@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T12:39:25.195Z",
+ "updated": "2026-12-15T13:02:19.369Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -53,7 +53,7 @@
    ]
   }
  },
- "count": 8,
+ "count": 9,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -76,6 +76,52 @@
   "Overhead tricep extension": 10
  },
  "entries": [
+  {
+   "when": "2026-12-15T13:02:16.350Z",
+   "t": 1797339736350,
+   "kind": "timer",
+   "name": "Arms",
+   "mins": 22.3,
+   "workMins": 15,
+   "kcal": 140,
+   "ex": [
+    {
+     "name": "Hammer curls",
+     "sets": 5,
+     "secs": 150,
+     "kg": 12.5
+    },
+    {
+     "name": "Hex dumbbell press-ups",
+     "sets": 5,
+     "secs": 150
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 5,
+     "secs": 150,
+     "kg": 10
+    },
+    {
+     "name": "Cross-body hammer curls",
+     "sets": 5,
+     "secs": 150,
+     "kg": 10
+    },
+    {
+     "name": "Dumbbell chest press",
+     "sets": 5,
+     "secs": 150,
+     "kg": 15
+    },
+    {
+     "name": "Overhead tricep extension",
+     "sets": 5,
+     "secs": 150,
+     "kg": 10
+    }
+   ]
+  },
   {
    "when": "2026-12-14T18:11:54.125Z",
    "t": 1797271914125,
