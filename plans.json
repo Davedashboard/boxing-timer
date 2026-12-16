@@ -147,89 +147,34 @@
       ]
     },
     {
-      "id": "2026-12-16-legpress-back-biceps",
-      "name": "📲 Wed 16 Dec — leg press, back & biceps",
+      "id": "2026-12-16-curls-back-shoulders",
+      "name": "📲 Wed 16 Dec — hammer curls, back & shoulders",
       "cfg": {
         "work": 45,
         "rest": 30,
         "ready": 10,
-        "sets": 1,
+        "sets": 3,
         "order": "circuit",
-        "setRest": 0,
-        "count": 14,
-        "focus": "pushpull"
+        "setRest": 30,
+        "count": 4,
+        "focus": "upper"
       },
       "list": [
         {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Single-arm dumbbell rows",
-          "kg": 15,
-          "cat": "back",
-          "dur": 60
-        },
-        {
-          "name": "Chest-supported dumbbell rows",
-          "kg": 10,
-          "cat": "back"
-        },
-        {
-          "name": "Single-arm reverse flyes",
-          "kg": 10,
-          "cat": "back"
-        },
-        {
           "name": "Hammer curls",
           "kg": 12.5
         },
         {
-          "name": "Single-arm dumbbell rows",
-          "kg": 15,
-          "cat": "back",
-          "dur": 60
+          "name": "Bent-over dumbbell rows",
+          "kg": 15
         },
         {
-          "name": "Chest-supported dumbbell rows",
-          "kg": 10,
-          "cat": "back"
+          "name": "Dumbbell shoulder press",
+          "kg": 15
         },
         {
-          "name": "Single-arm reverse flyes",
-          "kg": 10,
-          "cat": "back"
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Single-arm dumbbell rows",
-          "kg": 15,
-          "cat": "back",
-          "dur": 60
-        },
-        {
-          "name": "Chest-supported dumbbell rows",
-          "kg": 10,
-          "cat": "back"
-        },
-        {
-          "name": "Single-arm reverse flyes",
-          "kg": 10,
-          "cat": "back"
+          "name": "Delt raises",
+          "kg": 7.5
         }
       ]
     },
@@ -352,7 +297,8 @@
     "2026-12-16-room2-back-biceps",
     "2026-12-16-gym-legs-back-cardio",
     "2026-12-16-room1-legpress-chinups",
-    "2026-12-16-room2-back-biceps-v2"
+    "2026-12-16-room2-back-biceps-v2",
+    "2026-12-16-legpress-back-biceps"
   ],
   "food": [
     {
