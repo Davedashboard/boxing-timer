@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:16:37.729Z",
+ "updated": "2026-12-16T17:22:28.035Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -215,7 +215,7 @@
  "count": 10,
  "currentWeightsKg": {
   "Goblet squats": 15,
-  "Dumbbell Romanian deadlift": 15,
+  "Dumbbell Romanian deadlift": 20,
   "Dumbbell shrugs": 15,
   "Reverse lunges": 10,
   "Reverse flyes": 10,
@@ -226,7 +226,7 @@
   "Hammer curls": 12.5,
   "Dumbbell chest press": 15,
   "Lying tricep extensions": 10,
-  "Bent-over dumbbell rows": 12.5,
+  "Bent-over dumbbell rows": 15,
   "Single-arm reverse flyes": 10,
   "Single-arm dumbbell rows": 15,
   "Leg press": 80,
