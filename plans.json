@@ -147,84 +147,34 @@
       ]
     },
     {
-      "id": "2026-12-16-gym-legs-back-cardio",
-      "name": "📲 Wed 16 Dec — gym legs, back & cardio (5 min bike first, 10 min bike 30s hard / 30s easy after)",
+      "id": "2026-12-16-legpress-back-biceps",
+      "name": "📲 Wed 16 Dec — leg press, back & biceps",
       "cfg": {
         "work": 45,
-        "rest": 15,
+        "rest": 30,
         "ready": 10,
-        "sets": 3,
+        "sets": 1,
         "order": "circuit",
-        "setRest": 75,
-        "count": 6,
-        "focus": "legs"
-      },
-      "list": [
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Seated cable row",
-          "cat": "back"
-        },
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Dumbbell Romanian deadlift",
-          "kg": 15
-        },
-        {
-          "name": "Reverse lunges",
-          "kg": 10
-        },
-        {
-          "name": "Calf raises",
-          "kg": 12.5
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-room1-legpress-chinups",
-      "name": "📲 Wed 16 Dec — Room 1: leg press & chin-ups (10 leg press building to 80kg, 3–5 chin-ups)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 2,
-        "focus": "legs"
-      },
-      "list": [
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Chin-ups"
-        }
-      ]
-    },
-    {
-      "id": "2026-12-16-room2-back-biceps-v2",
-      "name": "📲 Wed 16 Dec — Room 2: back & biceps (rows 10 each arm, then 12 reps; skip curls in round 3)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 3,
+        "setRest": 0,
+        "count": 14,
         "focus": "pushpull"
       },
       "list": [
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
         {
           "name": "Single-arm dumbbell rows",
           "kg": 15,
@@ -237,8 +187,49 @@
           "cat": "back"
         },
         {
+          "name": "Single-arm reverse flyes",
+          "kg": 10,
+          "cat": "back"
+        },
+        {
           "name": "Hammer curls",
           "kg": 12.5
+        },
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 15,
+          "cat": "back",
+          "dur": 60
+        },
+        {
+          "name": "Chest-supported dumbbell rows",
+          "kg": 10,
+          "cat": "back"
+        },
+        {
+          "name": "Single-arm reverse flyes",
+          "kg": 10,
+          "cat": "back"
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 15,
+          "cat": "back",
+          "dur": 60
+        },
+        {
+          "name": "Chest-supported dumbbell rows",
+          "kg": 10,
+          "cat": "back"
+        },
+        {
+          "name": "Single-arm reverse flyes",
+          "kg": 10,
+          "cat": "back"
         }
       ]
     },
@@ -358,7 +349,10 @@
     "2026-12-13-back-core",
     "2026-12-16-gym-legs-back",
     "2026-12-16-gym-legs-chest-arms",
-    "2026-12-16-room2-back-biceps"
+    "2026-12-16-room2-back-biceps",
+    "2026-12-16-gym-legs-back-cardio",
+    "2026-12-16-room1-legpress-chinups",
+    "2026-12-16-room2-back-biceps-v2"
   ],
   "food": [
     {
