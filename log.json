@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:09:49.579Z",
+ "updated": "2026-12-16T18:09:53.184Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -165,7 +165,7 @@
    "kcal": 934,
    "protein": 95,
    "burnEveryday": 2087,
-   "burnWorkouts": 0,
+   "burnWorkouts": 170,
    "items": [
     {
      "meal": "Lunch",
@@ -212,7 +212,7 @@
    ]
   }
  },
- "count": 10,
+ "count": 11,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 20,
@@ -236,6 +236,16 @@
   "Chest-supported dumbbell rows": 10
  },
  "entries": [
+  {
+   "when": "2026-12-16T12:00:00.000Z",
+   "t": 1797422400000,
+   "kind": "manual",
+   "name": "Gym — legs, back & curls",
+   "mins": 30,
+   "workMins": 30,
+   "kcal": 170,
+   "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
+  },
   {
    "when": "2026-12-15T17:06:51.007Z",
    "t": 1797354411007,
