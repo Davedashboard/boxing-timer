@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:20:45.311Z",
+ "updated": "2026-12-16T07:21:31.791Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -60,8 +60,8 @@
    ]
   },
   "2026-12-15": {
-   "kcal": 1829,
-   "protein": 181,
+   "kcal": 1918,
+   "protein": 182,
    "burnEveryday": 2087,
    "burnWorkouts": 537,
    "items": [
@@ -144,6 +144,20 @@
      "name": "Extra olive oil on the chips (~1 tbsp, estimate)",
      "kcal": 120,
      "g": 14
+    },
+    {
+     "meal": "Snacks",
+     "name": "Homemade shortbread, 1 small piece (1/30 of batch)",
+     "kcal": 59,
+     "p": 0.6,
+     "g": 12
+    },
+    {
+     "meal": "Snacks",
+     "name": "Shortbread top-up (piece was 1/20 of batch, not 1/30)",
+     "kcal": 30,
+     "p": 0.3,
+     "g": 6
     }
    ]
   }
