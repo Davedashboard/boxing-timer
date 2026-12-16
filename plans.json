@@ -212,7 +212,7 @@
       ]
     },
     {
-      "id": "2026-12-16-room2-back-biceps",
+      "id": "2026-12-16-room2-back-biceps-v2",
       "name": "📲 Wed 16 Dec — Room 2: back & biceps (rows 10 each arm, then 12 reps; skip curls in round 3)",
       "cfg": {
         "work": 45,
@@ -222,7 +222,7 @@
         "order": "circuit",
         "setRest": 60,
         "count": 3,
-        "focus": "back"
+        "focus": "pushpull"
       },
       "list": [
         {
@@ -357,7 +357,8 @@
   "remove": [
     "2026-12-13-back-core",
     "2026-12-16-gym-legs-back",
-    "2026-12-16-gym-legs-chest-arms"
+    "2026-12-16-gym-legs-chest-arms",
+    "2026-12-16-room2-back-biceps"
   ],
   "food": [
     {
