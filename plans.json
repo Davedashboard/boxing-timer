@@ -466,6 +466,24 @@
       "kcal": 35,
       "p": 1.5,
       "g": 170
+    },
+    {
+      "id": "2026-12-16-breakfast-porridge",
+      "date": "2026-12-16",
+      "meal": "b",
+      "name": "Porridge made with whole milk",
+      "kcal": 340,
+      "p": 14.4,
+      "g": 300
+    },
+    {
+      "id": "2026-12-16-breakfast-tea",
+      "date": "2026-12-16",
+      "meal": "b",
+      "name": "Tea with milk (1 cup)",
+      "kcal": 20,
+      "p": 1.3,
+      "g": 250
     }
   ]
 }
