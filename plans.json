@@ -430,6 +430,42 @@
       "kcal": 30,
       "p": 0.3,
       "g": 6
+    },
+    {
+      "id": "2026-12-16-lunch-tuna",
+      "date": "2026-12-16",
+      "meal": "l",
+      "name": "Tuna, 2 tins (drained)",
+      "kcal": 244,
+      "p": 56,
+      "g": 224
+    },
+    {
+      "id": "2026-12-16-lunch-eggs",
+      "date": "2026-12-16",
+      "meal": "l",
+      "name": "Boiled eggs x2",
+      "kcal": 150,
+      "p": 13,
+      "g": 110
+    },
+    {
+      "id": "2026-12-16-lunch-cheese",
+      "date": "2026-12-16",
+      "meal": "l",
+      "name": "Grated cheese (estimate from photo)",
+      "kcal": 145,
+      "p": 9,
+      "g": 35
+    },
+    {
+      "id": "2026-12-16-lunch-salad",
+      "date": "2026-12-16",
+      "meal": "l",
+      "name": "Lettuce, red onion & tomato",
+      "kcal": 35,
+      "p": 1.5,
+      "g": 170
     }
   ]
 }
