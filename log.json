@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:16:00.214Z",
+ "updated": "2026-12-16T20:16:09.834Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -72,8 +72,8 @@
    ]
   },
   "2026-12-15": {
-   "kcal": 2098,
-   "protein": 189,
+   "kcal": 2168,
+   "protein": 190,
    "burnEveryday": 2087,
    "burnWorkouts": 537,
    "items": [
@@ -177,6 +177,13 @@
      "kcal": 180,
      "p": 7.5,
      "g": 30
+    },
+    {
+     "meal": "Snacks",
+     "name": "Rice cake",
+     "kcal": 70,
+     "p": 1.4,
+     "g": 18
     }
    ]
   },
