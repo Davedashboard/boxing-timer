@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:16:09.834Z",
+ "updated": "2026-12-16T20:17:04.208Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -68,6 +68,21 @@
      "kcal": 40,
      "p": 2.5,
      "g": 500
+    }
+   ]
+  },
+  "2026-12-14": {
+   "kcal": 264,
+   "protein": 13,
+   "burnEveryday": 2087,
+   "burnWorkouts": 427,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge made with semi-skimmed milk",
+     "kcal": 264,
+     "p": 13.1,
+     "g": 290
     }
    ]
   },
