@@ -3,6 +3,7 @@ package com.davedawson.roundtimer
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.Manifest
+import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.PackageManager
 import android.content.Intent
@@ -239,16 +240,18 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState)
         } else {
-            val hash = if (intent.getStringExtra("open") == "weight") "#weight" else ""
+            val hash = openPage(intent)?.let { "#$it" } ?: ""
             web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html$hash")
         }
     }
 
-    /** Weigh-in reminder tapped while the app is already open. */
+    /** The page a tapped reminder wants to open, if any. */
+    private fun openPage(i: Intent) = i.getStringExtra("open")?.takeIf { it in setOf("weight", "flex", "setup") }
+
+    /** Reminder tapped while the app is already open. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.getStringExtra("open") == "weight")
-            web.evaluateJavascript("window.__open && window.__open('weight')", null)
+        openPage(intent)?.let { web.evaluateJavascript("window.__open && window.__open('$it')", null) }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -362,6 +365,15 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         }
         @JavascriptInterface
         fun askNotifications() { main.post { askNotificationsOnce() } }
+
+        // ---- flexibility & workout reminders ----
+        @JavascriptInterface
+        fun reminders(json: String) { main.post { RoutineReminder.set(applicationContext, json) } }
+        @JavascriptInterface
+        fun testReminder() { main.post { RoutineReminder.test(applicationContext) } }
+        @JavascriptInterface
+        fun notificationsOn(): Boolean =
+            getSystemService(NotificationManager::class.java).areNotificationsEnabled()
 
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */

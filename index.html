@@ -203,8 +203,24 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 .wrow:first-child{border-top:0}
 .wrow .grow{flex:1;min-width:0}.wrow small{display:block;color:var(--mut);font-size:12px}
 #wChart svg{display:block;width:100%;height:auto}
-#weight textarea{width:100%;min-height:90px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:inherit}
-#weight select,#weight input[type=time]{font-size:16px}
+#me textarea{width:100%;min-height:90px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-family:inherit}
+#me select,#me input[type=time],#flex input[type=time],#flex input[type=date]{font-size:16px}
+#wadd{position:fixed;inset:0;z-index:20;background:var(--bg);overflow:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 14px 30px}
+#wadd.on{display:block}#wadd .inner{max-width:560px;margin:0 auto}
+.sech{font-family:Oswald,sans-serif;font-size:20px;letter-spacing:.04em;text-transform:uppercase;margin:22px 0 10px}
+/* flexibility */
+.fxw{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.fxw>div{background:var(--card2);border-radius:10px;padding:6px 5px 7px;font-size:11px;color:var(--mut);font-weight:700;border:2px solid transparent}
+.fxw>div.today{border-color:var(--acc)}
+.fxw b{display:block;font-family:Oswald,sans-serif;font-size:16px;color:var(--txt)}
+.fxw i{display:block;height:6px;border-radius:4px;margin-top:4px;border:1px solid var(--mut);opacity:.55}
+.fxw i.s.on{background:var(--acc);border-color:var(--acc);opacity:1}.fxw i.c.on{background:#4ade80;border-color:#4ade80;opacity:1}.fxw i.none{visibility:hidden}
+.fxkey{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:10px}
+.fxkey span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:4px;background:var(--acc);margin-right:6px;vertical-align:middle}.fxkey span.c::before{background:#4ade80}
+.fxm{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.fxm .grow{flex:1;min-width:0}.fxm b{font-weight:600;font-size:15px}.fxm em{font-style:normal;color:var(--acc);font-size:13px;font-weight:600}.fxm small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.fxtips{margin:0;padding-left:20px;line-height:1.5;font-size:15px}.fxtips li{margin-bottom:4px}
+.fxbtns{display:flex;gap:8px;margin-top:10px}.fxbtns button:first-child{flex:1}
 </style>
 </head>
 <body>
@@ -315,54 +331,11 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 <nav class="tabbar" id="tabbar">
   <button data-v="setup"><i>⏱</i>Timer</button>
   <button data-v="runv"><i>🏃</i>Run</button>
+  <button data-v="flex"><i>🤸</i>Flexibility</button>
   <button data-v="log"><i>📈</i>History</button>
   <button data-v="food"><i>🍽</i>Food</button>
-  <button data-v="weight"><i>⚖️</i>Weight</button>
   <button data-v="me"><i>👤</i>You</button>
 </nav>
-
-<!-- WEIGHT -->
-<section id="weight" class="view">
-  <h1>WEIGHT</h1>
-  <div class="card">
-    <h2 id="wFormT">Weigh in</h2>
-    <div class="row"><label>Date</label><div><input type="date" id="wiD" class="kgin" style="width:160px;font-size:16px"></div></div>
-    <div class="row"><label>Weight</label><div><input type="number" id="wiKg" inputmode="decimal" step="0.1"><span class="unit">kg</span></div></div>
-    <div class="row"><label>Body fat<span class="hint">Optional</span></label><div><input type="number" id="wiFat" inputmode="decimal" step="0.1"><span class="unit">%</span></div></div>
-    <div class="row"><label>Visceral fat<span class="hint">Optional</span></label><div><input type="number" id="wiVis" inputmode="decimal"><span class="unit"></span></div></div>
-    <div class="row"><label>BMI<span class="hint">Blank = worked out from your height</span></label><div><input type="number" id="wiBmi" inputmode="decimal" step="0.1"><span class="unit"></span></div></div>
-    <button class="btn acc" id="wiSave" style="width:100%;margin-top:8px">Save weigh-in</button>
-  </div>
-  <div class="card">
-    <h2>Progress</h2>
-    <div class="dstats" id="wStats"></div>
-    <div id="wChart" style="margin-top:12px"></div>
-    <div class="trend" id="wTrend" style="margin-top:10px"></div>
-  </div>
-  <div class="card">
-    <h2>Remind me</h2>
-    <div class="seg" id="wrMode"><button data-v="week">Weekly</button><button data-v="days">Every few days</button><button data-v="off">Off</button></div>
-    <div class="row" id="wrDayR" style="margin-top:6px"><label>Day</label><select id="wrDay" style="width:150px"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
-    <div class="row" id="wrNR" style="margin-top:6px"><label>Every</label><select id="wrN" style="width:150px"><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></div>
-    <div class="row" id="wrTR"><label>Time</label><input type="time" id="wrT" class="kgin" style="width:130px"></div>
-    <p class="mut" id="wrNote" style="margin-bottom:0"></p>
-  </div>
-  <div class="card">
-    <h2>History</h2>
-    <div id="wList"></div>
-    <button class="btn sm" id="wMore" style="margin-top:8px">Show all</button>
-  </div>
-  <div class="card">
-    <h2>Import</h2>
-    <p class="mut" style="margin-top:0">Paste one weigh-in per line: date, weight, body fat, visceral fat, BMI. Dates you already have are left alone.</p>
-    <textarea id="wImp" placeholder="13/07/2026, 80.0, 25, 8, 24"></textarea>
-    <button class="btn sm acc" id="wImpGo" style="margin-top:8px">Import</button>
-  </div>
-  <div class="card">
-    <h2>Claude can see</h2>
-    <div class="row"><label>Body fat, visceral fat &amp; BMI<span class="hint">Dates and weights always go with Sync to Claude. If your repo is public, so is anything synced.</span></label><label class="toggle"><input type="checkbox" id="wSyncAll"><span></span></label></div>
-  </div>
-</section>
 
 <!-- LIBRARY -->
 <section id="library" class="view">
@@ -377,6 +350,43 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <p class="mut" style="margin:10px 0 0">Untick anything you don't want the workout builder to pick. ▶ opens YouTube form guides.</p>
   </div>
   <div class="card" id="libList"></div>
+</section>
+
+<!-- FLEXIBILITY -->
+<section id="flex" class="view">
+  <h1>FLEXIBILITY</h1>
+  <div class="card">
+    <h2>Goal</h2>
+    <div style="font-family:Oswald,sans-serif;font-size:24px;line-height:1.2" id="fxGoal"></div>
+    <p class="mut" id="fxToday" style="margin:6px 0 12px"></p>
+    <button class="start" id="fxGo"></button>
+  </div>
+  <div class="card">
+    <h2>This week</h2>
+    <div class="fxw" id="fxWeek"></div>
+    <div class="fxkey" id="fxKey"></div>
+  </div>
+  <div class="card" id="fxS"></div>
+  <div class="card" id="fxC"></div>
+  <div class="card">
+    <h2>When you kick</h2>
+    <ul class="fxtips" id="fxTips"></ul>
+  </div>
+  <div class="card">
+    <h2>Routine reminder</h2>
+    <div class="row"><label>Remind me every day<span class="hint">Skips days you have already done it</span></label><label class="toggle"><input type="checkbox" id="fxOn"><span></span></label></div>
+    <div class="row"><label>Time</label><input type="time" id="fxT" class="kgin" style="width:130px"></div>
+    <div class="row"><label>Start from</label><input type="date" id="fxStart" class="kgin" style="width:160px"></div>
+    <div style="font-weight:600;margin:10px 0 8px">Strength &amp; control days</div>
+    <div class="fxd" id="fxDays" style="display:flex;gap:5px"></div>
+  </div>
+  <div class="card">
+    <h2>Workout reminder</h2>
+    <div class="row"><label>On days with a planned workout<span class="hint">Names the workout Claude has sent for that day. Open the app after planning so it picks them up.</span></label><label class="toggle"><input type="checkbox" id="fxWOn"><span></span></label></div>
+    <div class="row"><label>Time</label><input type="time" id="fxWT" class="kgin" style="width:130px"></div>
+  </div>
+  <p class="mut" id="fxNote"></p>
+  <button class="btn" id="fxTest" style="width:100%">Send a test notification</button>
 </section>
 
 <!-- FOOD -->
@@ -489,7 +499,19 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- ABOUT YOU -->
 <section id="me" class="view">
-  <h1>ABOUT YOU</h1>
+  <h1>YOU <button class="btn sm acc" id="wOpen">＋ Weigh in</button></h1>
+  <div class="card">
+    <h2>Weight</h2>
+    <div class="dstats" id="wStats"></div>
+    <div id="wChart" style="margin-top:12px"></div>
+    <div class="trend" id="wTrend" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h2>Weigh-ins</h2>
+    <div id="wList"></div>
+    <button class="btn sm" id="wMore" style="margin-top:8px">Show all</button>
+  </div>
+  <h2 class="sech" id="meAbout">About you</h2>
   <div class="card">
     <h2>Units</h2>
     <div class="seg" id="unitSeg"><button data-v="uk">st / lb · ft / in</button><button data-v="metric">kg · cm</button></div>
@@ -511,6 +533,14 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="row"><label>Protein target</label><div><input type="number" id="meProt" inputmode="numeric" placeholder="130"><span class="unit">g/day</span></div></div>
   </div>
   <div class="card">
+    <h2>Weigh-in reminder</h2>
+    <div class="seg" id="wrMode"><button data-v="week">Weekly</button><button data-v="days">Every few days</button><button data-v="off">Off</button></div>
+    <div class="row" id="wrDayR" style="margin-top:6px"><label>Day</label><select id="wrDay" style="width:150px"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></div>
+    <div class="row" id="wrNR" style="margin-top:6px"><label>Every</label><select id="wrN" style="width:150px"><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option></select></div>
+    <div class="row" id="wrTR"><label>Time</label><input type="time" id="wrT" class="kgin" style="width:130px"></div>
+    <p class="mut" id="wrNote" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
     <h2>Sync to Claude</h2>
     <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes.</p>
     <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Workout%20sync&amp;default_expires_at=none" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-bottom:8px;color:var(--txt)">1. Make a GitHub token ↗</a>
@@ -519,7 +549,30 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="sySave">2. Save &amp; sync now</button></div>
     <p class="mut" id="syStat" style="margin-bottom:0"></p>
   </div>
+  <div class="card">
+    <h2>Claude can see</h2>
+    <div class="row"><label>Body fat, visceral fat &amp; BMI<span class="hint">Dates and weights always go with Sync to Claude. If your repo is public, so is anything synced.</span></label><label class="toggle"><input type="checkbox" id="wSyncAll"><span></span></label></div>
+  </div>
+  <div class="card">
+    <h2>Import weigh-ins</h2>
+    <p class="mut" style="margin-top:0">Paste one weigh-in per line: date, weight, body fat, visceral fat, BMI. Dates you already have are left alone.</p>
+    <textarea id="wImp" placeholder="13/07/2026, 80.0, 25, 8, 24"></textarea>
+    <button class="btn sm acc" id="wImpGo" style="margin-top:8px">Import</button>
+  </div>
 </section>
+
+<!-- WEIGH IN (opened from You) -->
+<div id="wadd"><div class="inner">
+  <h1><span id="wFormT">Weigh in</span><button class="btn sm" id="wClose">Close</button></h1>
+  <div class="card">
+    <div class="row"><label>Date</label><div><input type="date" id="wiD" class="kgin" style="width:160px;font-size:16px"></div></div>
+    <div class="row"><label>Weight</label><div><input type="number" id="wiKg" inputmode="decimal" step="0.1"><span class="unit">kg</span></div></div>
+    <div class="row"><label>Body fat<span class="hint">Optional</span></label><div><input type="number" id="wiFat" inputmode="decimal" step="0.1"><span class="unit">%</span></div></div>
+    <div class="row"><label>Visceral fat<span class="hint">Optional</span></label><div><input type="number" id="wiVis" inputmode="decimal"><span class="unit"></span></div></div>
+    <div class="row"><label>BMI<span class="hint">Blank = worked out from your height</span></label><div><input type="number" id="wiBmi" inputmode="decimal" step="0.1"><span class="unit"></span></div></div>
+    <button class="btn acc" id="wiSave" style="width:100%;margin-top:8px">Save weigh-in</button>
+  </div>
+</div></div>
 
 <div id="det">
   <h1><span id="detTitle">SESSION</span><button class="btn sm" id="detClose">Close</button></h1>
@@ -583,6 +636,22 @@ const BASE=[
 ['Skipping','cardio'],['Burpees','cardio'],['High knees','cardio'],['Jumping jacks','cardio'],['Squat thrusts','cardio'],
 ['Shadow boxing','fight'],['Jab-cross-hook combos','fight'],['Teep + jab drill','fight'],['Alternate roundhouse kicks','fight'],['Knees (clinch)','fight'],['Slips & rolls','fight'],['Speed punches','fight'],['Elbows + knees','fight'],['Bag: power round','fight']
 ];
+/* flexibility moves: secs per hold/side, each done "sets" times (and on both legs if sides) */
+const FX_GOAL={name:'Higher kicks',
+  s:{title:'Stretches',when:'Every day',log:'Higher kicks: stretches',moves:[
+    {id:'fx-swing-front',name:'Front leg swings',secs:20,sets:1,sides:1,warm:1,reps:'10–15 swings',cue:'Hold a wall. Loose and controlled, a bit higher each swing.'},
+    {id:'fx-swing-side',name:'Side leg swings',secs:20,sets:1,sides:1,warm:1,reps:'10–15 swings',cue:'Face the wall and swing across your body, then out to the side.'},
+    {id:'fx-frog',name:'Frog stretch',secs:45,sets:2,cue:'Hands and knees, knees wide, ease your hips back. Best one for roundhouse height.'},
+    {id:'fx-butterfly',name:'Butterfly stretch',secs:45,sets:2,cue:'Soles together, sit tall, let your knees drop. Don\'t bounce.'},
+    {id:'fx-buttock',name:'Buttock stretch',secs:45,sets:1,sides:1,q:'lying figure four glute stretch',cue:'On your back, ankle over the other knee, pull the leg in. Ease off if you feel it in the knee.'}]},
+  c:{title:'Strength & control',when:'3 times a week',log:'Higher kicks: strength & control',moves:[
+    {id:'fx-hipflexor',name:'Half-kneeling hip flexor stretch',secs:30,sets:2,sides:1,met:2.3,cue:'Kneel on something soft. Squeeze the buttock of the kneeling leg and push your hips forward.'},
+    {id:'fx-sideraise',name:'Standing side leg raises',secs:40,sets:2,sides:1,reps:'8 slow reps',cue:'Hold a wall. Lift slowly, hold 2–3 seconds at the top, lower slowly.'},
+    {id:'fx-kneehold',name:'Knee-up holds',secs:40,sets:1,sides:1,reps:'3 × 10 sec holds',q:'standing knee raise hold hip flexor strength',cue:'Knee as high as it will go, stand tall, short breather between holds.'},
+    {id:'fx-slowkick',name:'Slow-motion roundhouses',secs:40,sets:2,sides:1,reps:'5 slow kicks',q:'slow motion roundhouse kick control drill muay thai',cue:'Chamber, extend, hold, then bring it back under control.'}]},
+  tips:['Turn your standing foot right out','Come up on the ball of that foot','Push your hip through','Lean back slightly']};
+const FXM={}; [['s',2.3],['c',3.5]].forEach(([k,met])=>FX_GOAL[k].moves.forEach(m=>{ FXM[m.id]={met,cat:'flex',...m}; }));
+let FXRUN=null;   // set while a flexibility routine is running: {name,parts}
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
 const FOCUS={
@@ -600,7 +669,7 @@ const FOCUS={
 const DEF_CFG={mode:'timer',rounds:3,work:180,rest:60,ready:10,focus:'upper',count:8,sets:3,order:'circuit',setRest:0,clap:true,beeps:true,vib:true,voice:true,voiceVol:200,sfxVol:150,music:'duck',timerAct:'bag'};
 let st={cfg:{...DEF_CFG},list:[],off:{},custom:[],presets:[],preset:'p-boxing',me:{units:'uk',sex:'m',age:0,hcm:0,wkg:0,effort:'steady'},wt:{},log:[]};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){st={...st,...s,cfg:{...DEF_CFG,...(s.cfg||{})}};}}catch(e){}
-const cfg=()=>st.cfg;
+const cfg=()=>FXRUN?{...st.cfg,mode:'workout',rest:30,clap:false,beeps:false}:st.cfg;
 st.me={units:'uk',sex:'m',age:0,hcm:0,wkg:0,effort:'steady',...(st.me||{})};
 // list items are {id, dur}; dur 0 = use the normal round time (old saves/presets stored plain ids)
 const norm=x=>typeof x==='string'?{id:x,dur:0}:{id:x.id,dur:+x.dur||0};
@@ -617,9 +686,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
 function lib(){
   return BASE.map(([n,c])=>({id:slug(n),name:n,cat:c})).concat(st.custom).map(e=>({...e,on:!st.off[e.id]}));
 }
-const exById=id=>lib().find(e=>e.id===id);
+const exById=id=>FXM[id]||lib().find(e=>e.id===id);
 function ytUrl(ex){
-  const q= ex.cat==='fight' ? ex.name+' muay thai boxing technique' : 'how to do '+ex.name+' proper form';
+  const q= ex.q ? ex.q : ex.cat==='fight' ? ex.name+' muay thai boxing technique' : 'how to do '+ex.name+' proper form';
   return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 }
 
@@ -830,6 +899,7 @@ $('#presetDel').onclick=()=>{
 
 /* ---------- library view ---------- */
 function show(id){
+  if(id!=='run') FXRUN=null;
   $$('.view').forEach(v=>v.classList.toggle('on',v.id===id));
   $('#tabbar').style.display= id==='run'?'none':'';
   $$('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===(id==='library'?'setup':id)));
@@ -837,7 +907,7 @@ function show(id){
 }
 function goTab(id){
   if($('#me').classList.contains('on')&&id!=='me') readMe();
-  if(id==='setup') render(); else if(id==='runv') renderRun(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me') renderMe(); else if(id==='food') renderFood(); else if(id==='weight') renderWeight();
+  if(id==='setup') render(); else if(id==='runv') renderRun(); else if(id==='log') renderLog(); else if(id==='library') renderLib(); else if(id==='me'){ renderMe(); renderWeight(); } else if(id==='food') renderFood(); else if(id==='flex') renderFlex();
   show(id);
 }
 $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) goTab(b.dataset.v);});
@@ -956,7 +1026,7 @@ const REST_MET=2.5, READY_MET=1.5;
 const EFFORT={easy:.85,steady:1,hard:1.15};
 const metOf=p=>{
   if(p.type==='rest') return REST_MET; if(p.type==='ready') return READY_MET;
-  if(p.ex){ const e=exById(p.ex); return EX_MET[p.ex]||(e&&CAT_MET[e.cat])||5; }
+  if(p.ex){ const e=exById(p.ex); return EX_MET[p.ex]||(e&&(e.met||CAT_MET[e.cat]))||5; }
   return (TIMER_ACT[cfg().timerAct]||TIMER_ACT.bag)[1];
 };
 // Burn per MET-minute in kcal. Compendium METs assume 1 MET = 1 kcal/kg/h, so this is weight-based.
@@ -983,7 +1053,7 @@ $('#timerAct').onchange=e=>{cfg().timerAct=e.target.value;save();render();};
 $('#kTarget').innerHTML=[150,200,300,400,500,600,800].map(k=>`<option value="${k}" ${k===500?'selected':''}>${k} kcal</option>`).join('');
 // adjust sets (workout) or rounds (timer), then round time if still short, to land nearest the target
 function fitTarget(){
-  if(!bmr()){ toast('Add your details in About you first'); goTab('me'); return; }
+  if(!bmr()){ toast('Add your details in About you first'); goAbout(); return; }
   const T=+$('#kTarget').value, c=cfg();
   if(c.mode==='workout' && !st.list.length) generate();
   const key=c.mode==='timer'?'rounds':'sets', lo=STEP[key].min, hi=c.mode==='timer'?30:STEP[key].max;
@@ -1011,6 +1081,7 @@ function renderMe(){
   $$('#sexSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===m.sex));
   $('#hMetric').style.display=uk?'none':''; $('#wMetric').style.display=uk?'none':'';
   $('#hUk').style.display=uk?'':'none'; $('#wUk').style.display=uk?'':'none';
+  if((st.weigh||[]).length) $('#wMetric').style.display=$('#wUk').style.display='none';   // comes from the weigh-ins
   $('#meAge').value=m.age||'';
   $('#meHcm').value=m.hcm?Math.round(m.hcm):''; $('#meWkg').value=m.wkg?r1(m.wkg):'';
   if(m.hcm){const ti=m.hcm/2.54; let f=Math.floor(ti/12), i=Math.round(ti-f*12); if(i===12){f++;i=0;} $('#meHft').value=f; $('#meHin').value=i;} else {$('#meHft').value='';$('#meHin').value='';}
@@ -1019,18 +1090,21 @@ function renderMe(){
   $('#meGoal').value=m.goal||''; $('#meProt').value=m.prot||'';
 }
 function readMe(){
-  const m=st.me, v=id=>parseFloat($(id).value)||0;
+  const m=st.me, v=id=>parseFloat($(id).value)||0, kg=m.wkg;
   m.age=Math.round(v('#meAge'));
   if(m.units==='metric'){ m.hcm=v('#meHcm'); m.wkg=v('#meWkg'); }
   else { const hi=v('#meHft')*12+v('#meHin'); m.hcm=hi?hi*2.54:0; const lb=v('#meWst')*14+v('#meWlb'); m.wkg=lb?lb*0.45359237:0; }
+  if((st.weigh||[]).length) m.wkg=kg;
   m.goal=v('#meGoal'); m.prot=Math.round(v('#meProt'));
   save();
 }
 ['#meAge','#meHcm','#meWkg','#meHft','#meHin','#meWst','#meWlb','#meGoal','#meProt'].forEach(id=>$(id).addEventListener('input',readMe));
+$('#meGoal').addEventListener('input',()=>wBody());
 $('#actSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.act=v;save();renderMe();});
 $('#unitSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.units=v;save();renderMe();});
 $('#sexSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;st.me.sex=v;save();renderMe();});
-$('#toMe').onclick=()=>goTab('me');
+const goAbout=()=>{ goTab('me'); $('#meAbout').scrollIntoView(); };
+$('#toMe').onclick=goAbout;
 
 /* ---------- weights & log ---------- */
 const kgAble=e=>!['cardio','fight'].includes(e.cat);
@@ -1465,9 +1539,9 @@ const now=()=>performance.now();
 function nextWorkIdx(i){for(let j=i+1;j<seq.length;j++)if(seq[j].type==='work')return j;return -1;}
 function nextWork(i){for(let j=i+1;j<seq.length;j++)if(seq[j].type==='work')return seq[j];return null;}
 
-function startRun(){
-  announced=-1;
-  unlock(); seq=buildSeq(); if(!seq.some(p=>p.type==='work')) return;
+function startRun(fx){
+  announced=-1; FXRUN=fx&&fx.seq?fx:null;
+  unlock(); seq=FXRUN?FXRUN.seq:buildSeq(); if(!seq.some(p=>p.type==='work')) return;
   $('#run').classList.remove('done'); $('#rDone').innerHTML=''; $('#rTip').textContent=''; show('run'); begin(0,now());
   clearInterval(iv); iv=setInterval(tick,100); reqWake(); bgOn();
 }
@@ -1481,7 +1555,7 @@ function tick(){
   let t=now();
   while(t>=pEnd){                         // phase(s) finished
     const late=t-pEnd>1500, p=seq[idx];
-    if(p.type==='work' && !late){ ding(3); vib([200,100,200,100,200]); }
+    if(p.type==='work' && !late){ ding(FXRUN?2:3); vib([200,100,200,100,200]); }
     if(idx>=seq.length-1){ finish(); return; }
     begin(idx+1,pEnd,late);
   }
@@ -1490,7 +1564,7 @@ function tick(){
   // voice: name the next exercise ~1s after the 10-second clapper (once per exercise)
   if(cfg().voice && s<=9 && s>4 && !fired.v){
     fired.v=1; const ni=nextWorkIdx(idx);
-    if(ni>=0 && seq[ni].ex && announced!==ni){ announced=ni; const e=exById(seq[ni].ex); if(e) say('Next up: '+e.name); }
+    if(ni>=0 && seq[ni].ex && announced!==ni){ announced=ni; const e=exById(seq[ni].ex); if(e) say('Next up: '+e.name+(seq[ni].side?', '+seq[ni].side+' leg':'')); }
   }
   if(cfg().beeps && p.dur>=5){ [3,2,1].forEach(k=>{ if(s===k&&!fired['b'+k]){ fired['b'+k]=1; beep(); vib(120);} }); }
   draw(left);
@@ -1509,12 +1583,15 @@ function draw(left){
   if(p.type==='work'){
     $('#rPhase').textContent=c.mode==='timer'?`ROUND ${p.round} / ${p.total}`:`${p.round} / ${p.total}`;
     $('#rSub').textContent=c.mode==='workout'?(`Set ${p.set} of ${c.sets}`+(p.pair?` · Superset ${p.pair}`:'')):'';
-    if(p.ex){ exShow=exById(p.ex); $('#rEx').textContent=exShow?exShow.name+(st.wt[p.ex]?' · '+r1(st.wt[p.ex])+' kg':''):''; } else $('#rEx').textContent='';
-    if(nw&&nw.ex&&s<=10){ const ne=exById(nw.ex); nextLine=ne?'Next: '+ne.name:''; }
+    if(FXRUN) $('#rSub').textContent=p.sub;
+    if(p.ex){ exShow=exById(p.ex); $('#rEx').textContent=exShow?exShow.name+(p.side?' · '+p.side+' leg':'')+(st.wt[p.ex]?' · '+r1(st.wt[p.ex])+' kg':''):''; } else $('#rEx').textContent='';
+    if(nw&&nw.ex&&s<=10){ const ne=exById(nw.ex); nextLine=ne?'Next: '+ne.name+(nw.side?' · '+nw.side+' leg':''):''; }
+    else if(FXRUN) nextLine=p.cue;
   } else {
     $('#rPhase').textContent=p.type==='ready'?'GET READY':(p.long?'SET REST':'REST');
     $('#rSub').textContent=nw?(c.mode==='timer'?`Round ${nw.round} next`:`Set ${nw.set} of ${c.sets}`):'';
-    if(nw&&nw.ex){ exShow=exById(nw.ex); $('#rEx').textContent=''; nextLine=exShow?'Next: '+exShow.name:''; }
+    if(nw&&nw.ex){ exShow=exById(nw.ex); $('#rEx').textContent=''; nextLine=exShow?'Next: '+exShow.name+(nw.side?' · '+nw.side+' leg':''):'';
+      if(FXRUN){ $('#rSub').textContent=nw.sub; $('#rEx').textContent=exShow.name+(nw.side?' · '+nw.side+' leg':''); nextLine=nw.cue; } }
     else $('#rEx').textContent='';
   }
   $('#rNext').textContent=nextLine;
@@ -1522,7 +1599,7 @@ function draw(left){
   $('#cPause').textContent=paused!==null?'▶':'❚❚';
 }
 function finish(){
-  const en=seq.length?makeEntry(seq):null; if(en) addEntry(en);
+  const en=seq.length?makeEntry(seq,FXRUN&&FXRUN.name):null; if(en){ if(FXRUN) en.fx=FXRUN.parts; addEntry(en); }
   clearInterval(iv); iv=null; seq=[];
   const run=$('#run'); run.classList.remove('work','warn','rest','ready','paused'); run.classList.add('done');
   $('#rPhase').textContent='DONE'; $('#rSub').textContent=en?'Saved to History':'Good work'; $('#rTime').textContent='💪';
@@ -1542,11 +1619,11 @@ $('#cPause').onclick=togglePause; $('#rTime').onclick=togglePause;
 $('#cSkip').onclick=()=>{ if(!seq.length) return; if(idx>=seq.length-1){finish();return;} begin(idx+1,now()); };
 $('#cBack').onclick=()=>{ if(!seq.length) return; announced=-1; const p=seq[idx], el=p.dur*1000-(paused!==null?paused:pEnd-now()); begin(el>2500?idx:Math.max(0,idx-1),now(),true); };
 $('#cStop').onclick=()=>{
-  if(!seq.length){ show('setup'); render(); return; }
+  if(!seq.length){ goTab(FXRUN?'flex':'setup'); return; }
   if(!stopArm){ stopArm=1; $('#cStop').textContent='Stop?'; $('#cStop').style.fontSize='16px'; setTimeout(()=>{stopArm=0;$('#cStop').textContent='✕';$('#cStop').style.fontSize='';},2500); return; }
-  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; clearInterval(iv); iv=null; seq=[]; releaseWake(); bgOff(); show('setup'); render();
+  stopArm=0; $('#cStop').textContent='✕'; $('#cStop').style.fontSize=''; clearInterval(iv); iv=null; seq=[]; releaseWake(); bgOff(); goTab(FXRUN?'flex':'setup');
 };
-$('#startBtn').onclick=startRun;
+$('#startBtn').onclick=()=>startRun();
 
 /* keep screen awake */
 async function reqWake(){
@@ -1567,10 +1644,11 @@ window.__nativeTick=()=>{
 
 // Android back button
 window.__back=()=>{
+  if($('#wadd').classList.contains('on')){ closeWeigh(); return true; }
   if($('#det').classList.contains('on')){ closeDetail(); return true; }
-  if(['library','me','log','runv','weight'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
+  if(['library','me','log','runv','flex'].some(v=>$('#'+v).classList.contains('on'))){ goTab('setup'); return true; }
   if($('#run').classList.contains('on')){
-    if(!seq.length){ show('setup'); render(); return true; }
+    if(!seq.length){ goTab(FXRUN?'flex':'setup'); return true; }
     $('#rTip').textContent='Tap ✕ twice to stop the workout'; return true;
   }
   return false;
@@ -1789,27 +1867,30 @@ function wForm(e){ WV.edit=e?e.d:''; $('#wFormT').textContent=e?'Edit weigh-in':
   [['#wiKg','kg'],['#wiFat','fat'],['#wiVis','vis'],['#wiBmi','bmi']].forEach(([i,k])=>$(i).value=e&&e[k]?e[k]:''); }
 function wBody(){
   const l=wLast(), f=st.weigh[0], g=st.me.goal, s=(v,n)=>`<div><b>${v}</b><span>${n}</span></div>`, d=l?r1(l.kg-f.kg):0;
-  $('#wStats').innerHTML=s(l?r1(l.kg):'–','now, kg')+s(l?(d>0?'+':'')+d:'–',l?'since '+wFmt(f.d):'change')+s(l&&g?(l.kg>g?r1(l.kg-g):'✓'):'–',g?'to '+r1(g)+' kg':'set goal in You');
+  $('#wStats').innerHTML=s(l?r1(l.kg):'–','now, kg')+s(l?(d>0?'+':'')+d:'–',l?'since '+wFmt(f.d):'change')+s(l&&g?(l.kg>g?r1(l.kg-g):'✓'):'–',g?'to '+r1(g)+' kg':'set goal below');
   $('#wChart').innerHTML=wChart(); $('#wTrend').innerHTML=wTrendText();
   const xs=[...st.weigh].reverse();
-  $('#wList').innerHTML=xs.length?xs.slice(0,WV.all?999:6).map((e,i)=>{ const p=xs[i+1], c=p?r1(e.kg-p.kg):0;
+  $('#wList').innerHTML=xs.length?xs.slice(0,WV.all?999:4).map((e,i)=>{ const p=xs[i+1], c=p?r1(e.kg-p.kg):0;
     const ex=[e.fat?e.fat+'% fat':'',e.vis?'visceral '+e.vis:'',e.bmi?'BMI '+e.bmi:''].filter(Boolean).join(' · ');
     return `<div class="wrow"><div class="grow"><b>${r1(e.kg)} kg</b> ${p?`<span class="mut">${c>0?'+':''}${c}</span>`:''}<small>${wFmt(e.d,true)}${ex?' · '+ex:''}</small></div><button class="btn sm" data-wed="${e.d}">Edit</button><button class="btn sm" data-wdel="${e.d}">${WV.del===e.d?'Sure?':'✕'}</button></div>`; }).join(''):'<div class="mut">No weigh-ins yet.</div>';
-  $('#wMore').style.display=xs.length>6?'':'none'; $('#wMore').textContent=WV.all?'Show fewer':'Show all '+xs.length;
+  $('#wMore').style.display=xs.length>4?'':'none'; $('#wMore').textContent=WV.all?'Show fewer':'Show all '+xs.length;
   const r=st.wrem; $$('#wrMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===r.mode));
   $('#wrDayR').style.display=r.mode==='week'?'':'none'; $('#wrNR').style.display=r.mode==='days'?'':'none'; $('#wrTR').style.display=r.mode==='off'?'none':'';
   $('#wrDay').value=r.day; $('#wrN').value=r.n; $('#wrT').value=r.time;
   $('#wrNote').textContent=r.mode==='off'?'No reminders.':NATIVE?(typeof AndroidApp.weighReminder==='function'?'You get a phone notification, which can arrive a few minutes late. It skips days you have already weighed in.':'Install the latest app build to get phone notifications.'):'Phone notifications need the Android app. Here you get a banner on the Timer tab.';
   $('#wSyncAll').checked=!!st.wSyncAll; }
-function renderWeight(){ WV.del=''; wForm(null); wBody(); if(st.wrem.mode!=='off'&&NATIVE&&AndroidApp.askNotifications) try{AndroidApp.askNotifications();}catch(e){} }
+function openWeigh(e){ wForm(e); $('#wadd').classList.add('on'); $('#wadd').scrollTop=0; }
+function closeWeigh(){ $('#wadd').classList.remove('on'); }
+$('#wOpen').onclick=()=>openWeigh(null); $('#wClose').onclick=closeWeigh;
+function renderWeight(){ WV.del=''; wBody(); if(st.wrem.mode!=='off'&&NATIVE&&AndroidApp.askNotifications) try{AndroidApp.askNotifications();}catch(e){} }
 $('#wiSave').onclick=()=>{ const v=i=>parseFloat($(i).value)||0, d=$('#wiD').value, kg=r1(v('#wiKg'));
   if(!d||d>dayKey(Date.now())){ toast('Pick a date, today or earlier'); return; } if(!(kg>=30&&kg<=300)){ toast('Enter your weight in kg'); return; }
   if(WV.edit&&WV.edit!==d) st.weigh=st.weigh.filter(x=>x.d!==WV.edit);
   const e={d,kg}, m=st.me, bmi=v('#wiBmi')||(m.hcm?r1(kg/(m.hcm/100)**2):0); if(v('#wiFat')) e.fat=v('#wiFat'); if(v('#wiVis')) e.vis=v('#wiVis'); if(bmi) e.bmi=bmi;
-  wPut(e); wApply(); wForm(null); wBody(); toast('Saved: '+kg+' kg'); };
+  wPut(e); wApply(); closeWeigh(); renderMe(); wBody(); toast('Saved: '+kg+' kg'); };
 $('#wList').onclick=ev=>{ const a=ev.target.closest('[data-wed]'), x=ev.target.closest('[data-wdel]');
-  if(a){ wForm(st.weigh.find(e=>e.d===a.dataset.wed)); window.scrollTo(0,0); }
-  if(x){ if(WV.del!==x.dataset.wdel) WV.del=x.dataset.wdel; else { st.weigh=st.weigh.filter(e=>e.d!==WV.del); WV.del=''; wApply(); } wBody(); } };
+  if(a){ openWeigh(st.weigh.find(e=>e.d===a.dataset.wed)); }
+  if(x){ if(WV.del!==x.dataset.wdel) WV.del=x.dataset.wdel; else { st.weigh=st.weigh.filter(e=>e.d!==WV.del); WV.del=''; wApply(); renderMe(); } wBody(); } };
 $('#wMore').onclick=()=>{ WV.all=!WV.all; wBody(); };
 $('#wrMode').onclick=e=>{ const v=e.target.dataset.v; if(!v) return; st.wrem.mode=v; wApply(); wBody(); };
 $('#wrDay').onchange=e=>{ st.wrem.day=+e.target.value; wApply(); }; $('#wrN').onchange=e=>{ st.wrem.n=+e.target.value; wApply(); };
@@ -1821,12 +1902,71 @@ $('#wImpGo').onclick=()=>{ let n=0,skip=0,bad=0;
     const d=m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:i?c[0]:'', kg=+c[1];
     if(!d||dayKey(dParse(d).getTime())!==d||d>dayKey(Date.now())||!(kg>=30&&kg<=300)){ bad++; return; } if(st.weigh.some(x=>x.d===d)){ skip++; return; }
     const e={d,kg}; if(+c[2]) e.fat=+c[2]; if(+c[3]) e.vis=+c[3]; if(+c[4]) e.bmi=+c[4]; wPut(e); n++; });
-  if(n){ wApply(); $('#wImp').value=''; } wBody(); toast(`${n} added`+(skip?`, ${skip} already there`:'')+(bad?`, ${bad} not understood`:'')); };
-$('#wDue').onclick=()=>goTab('weight');
+  if(n){ wApply(); $('#wImp').value=''; renderMe(); } wBody(); toast(`${n} added`+(skip?`, ${skip} already there`:'')+(bad?`, ${bad} not understood`:'')); };
+$('#wDue').onclick=()=>{ goTab('me'); openWeigh(null); };
 // tapping the phone reminder lands here (but never interrupts a workout)
-window.__open=id=>{ if(id==='weight'&&!seq.length) goTab('weight'); };
+window.__open=id=>{ if(seq.length) return; if(id==='weight'){ goTab('me'); openWeigh(null); } else if(id==='flex'||id==='setup') goTab(id); };
 wRemind(); wDueShow(); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') wDueShow(); });
-if(location.hash==='#weight') setTimeout(()=>window.__open('weight'),50);
+if(/^#(weight|flex|setup)$/.test(location.hash)) setTimeout(()=>window.__open(location.hash.slice(1)),50);
+
+/* ---------- flexibility: routine, week, reminders ---------- */
+st.fx={on:true,time:'20:00',start:'2027-01-01',days:[1,3,5],won:true,wtime:'07:30',...(st.fx||{})};
+const FXD=[[1,'M','Mon'],[2,'T','Tue'],[3,'W','Wed'],[4,'T','Thu'],[5,'F','Fri'],[6,'S','Sat'],[0,'S','Sun']];
+const fxDone=(k,part)=>st.log.some(s=>s.fx&&s.fx.includes(part)&&dayKey(s.t)===k);
+const fxCtrlDay=k=>st.fx.days.includes(dParse(k).getDay());
+function fxMoves(parts){ const S=FX_GOAL.s.moves, C=FX_GOAL.c.moves;   // both: warm up, strength, then the long holds
+  return parts==='sc'?[...S.filter(m=>m.warm),...C,...S.filter(m=>!m.warm)]:parts==='c'?C:S; }
+function fxSeq(parts){ const out=[{type:'ready',dur:10}], w=[];
+  fxMoves(parts).forEach(m=>{ for(let n=1;n<=m.sets;n++) (m.sides?['left','right']:['']).forEach(side=>w.push({type:'work',dur:m.secs,ex:m.id,set:n,side,cue:m.cue,
+    sub:[m.reps,m.sets>1?`Set ${n} of ${m.sets}`:''].filter(Boolean).join(' · ')})); });
+  w.forEach((p,i)=>{ p.round=i+1; p.total=w.length; if(i) out.push({type:'rest',dur:8}); out.push(p); }); return out; }
+const fxName=parts=>parts==='sc'?'Higher kicks: full routine':FX_GOAL[parts].log;
+const fxMins=parts=>Math.round(fxSeq(parts).reduce((a,p)=>a+p.dur,0)/60);
+function fxTodo(){ const k=dayKey(Date.now()); return (fxDone(k,'s')?'':'s')+(fxCtrlDay(k)&&!fxDone(k,'c')?'c':''); }
+function fxStart(parts){ startRun({seq:fxSeq(parts),parts,name:fxName(parts)}); }
+function fxLog(parts){ FXRUN={}; const en=makeEntry(fxSeq(parts),fxName(parts)); FXRUN=null; en.fx=parts; en.manual=true; addEntry(en); toast('Logged'); renderFlex(); }
+function fxCard(part){ const g=FX_GOAL[part], done=fxDone(dayKey(Date.now()),part);
+  return `<h2>${esc(g.title)} · ${part==="c"?st.fx.days.length+"× a week":g.when} · ${fxMins(part)} min</h2>`+g.moves.map(m=>`<div class="fxm"><div class="grow"><b>${esc(m.name)}</b> <em>${m.sets>1?m.sets+' × ':''}${m.reps||m.secs+' sec'}${m.sides?' each leg':''}</em><small>${esc(m.cue)}</small></div><a class="yt" href="${ytUrl(m)}" target="_blank" rel="noopener" aria-label="How to do ${esc(m.name)}">▶</a></div>`).join('')+
+    `<div class="fxbtns"><button class="btn acc" data-fxgo="${part}">${done?'Do it again':'Start'}</button>${done?'':`<button class="btn" data-fxlog="${part}">Already done</button>`}</div>`; }
+function renderFlex(){
+  const f=st.fx, t=dayKey(Date.now()), todo=fxTodo(), mon=dShift(t,-((new Date().getDay()+6)%7)), wk=FXD.map((d,i)=>dShift(mon,i));
+  $('#fxGoal').textContent=FX_GOAL.name;
+  $('#fxToday').textContent=!todo?'Today is done. See you tomorrow.':'Today: '+(todo==='sc'?'leg swings, strength & control, then the stretches':todo==='c'?'strength & control':'stretches')+`, about ${fxMins(todo)} min.`;
+  $('#fxGo').style.display=todo?'':'none'; $('#fxGo').textContent='START TODAY';
+  $('#fxWeek').innerHTML=wk.map((k,i)=>`<div class="${k===t?'today':''}">${FXD[i][1]}<b>${dParse(k).getDate()}</b><i class="s${fxDone(k,'s')?' on':''}"></i><i class="c${fxDone(k,'c')?' on':fxCtrlDay(k)?'':' none'}"></i></div>`).join('');
+  $('#fxKey').innerHTML=`<span>Stretches ${wk.filter(k=>fxDone(k,'s')).length}/7</span><span class="c">Strength ${wk.filter(k=>fxDone(k,'c')).length}/${f.days.length}</span>`;
+  $('#fxS').innerHTML=fxCard('s'); $('#fxC').innerHTML=fxCard('c');
+  $('#fxTips').innerHTML=FX_GOAL.tips.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('#fxOn').checked=f.on; $('#fxT').value=f.time; $('#fxStart').value=f.start; $('#fxWOn').checked=f.won; $('#fxWT').value=f.wtime;
+  $('#fxDays').innerHTML=FXD.map(([d,l,n])=>`<button class="chip${f.days.includes(d)?' on':''}" data-d="${d}" aria-label="${n}" aria-pressed="${f.days.includes(d)}" style="flex:1;padding:10px 0;text-align:center">${l}</button>`).join('');
+  fxNote();
+  if((f.on||f.won)&&NATIVE&&AndroidApp.askNotifications) try{AndroidApp.askNotifications();}catch(e){} }
+const fxNative=()=>NATIVE&&typeof AndroidApp.reminders==='function';
+function fxNote(){ let ok=true; if(fxNative()) try{ ok=AndroidApp.notificationsOn(); }catch(e){}
+  $('#fxTest').style.display=fxNative()?'':'none';
+  $('#fxNote').textContent=!fxNative()?'Phone notifications need the latest Android app build.':!ok?'Notifications are switched off for Fight Fit. Turn them on in your phone\'s Settings › Apps › Fight Fit › Notifications.':'Notifications can arrive a few minutes late.'; }
+// hand the phone the reminders to set alarms for; it does the rest with the app closed
+let fxSent='';
+function fxRemind(){ if(!fxNative()) return; const f=st.fx, t=dayKey(Date.now()), all=[1,2,3,4,5,6,0], out=[];
+  const last=p=>{ const s=st.log.filter(s=>s.fx&&[...p].every(x=>fxDone(dayKey(s.t),x))).map(s=>dayKey(s.t)).sort(); return s[s.length-1]||''; };
+  if(f.on){
+    const add=(days,parts,title)=>{ if(days.length) out.push({days,time:f.time,start:f.start,last:last(parts),open:'flex',title,text:`About ${fxMins(parts)} minutes. Tap to start.`}); };
+    add(all.filter(d=>!f.days.includes(d)),'s','Higher kicks: time to stretch');
+    add(f.days,'sc','Higher kicks: strength, then stretches'); }
+  if(f.won) st.presets.forEach(p=>{ const m=/^pl-(\d{4}-\d{2}-\d{2})/.exec(p.id); if(!m||m[1]<t||out.length>=16) return;
+    const did=st.log.some(s=>s.kind!=='rest'&&!s.fx&&dayKey(s.t)===m[1]);
+    out.push({date:m[1],time:f.wtime,start:'',last:did?m[1]:'',open:'setup',title:'Today\'s workout',text:p.name.replace(/^📲\s*/,'')}); });
+  const j=JSON.stringify(out); if(j===fxSent) return; fxSent=j; try{ AndroidApp.reminders(j); }catch(e){} }
+const fxSet=o=>{ Object.assign(st.fx,o); save(); renderFlex(); };
+$('#fxGo').onclick=()=>fxStart(fxTodo());
+$('#flex').addEventListener('click',e=>{ const g=e.target.closest('[data-fxgo]'), l=e.target.closest('[data-fxlog]'), d=e.target.closest('[data-d]');
+  if(g) fxStart(g.dataset.fxgo); else if(l) fxLog(l.dataset.fxlog);
+  else if(d){ const n=+d.dataset.d; fxSet({days:st.fx.days.includes(n)?st.fx.days.filter(x=>x!==n):[...st.fx.days,n]}); } });
+$('#fxOn').onchange=e=>fxSet({on:e.target.checked}); $('#fxWOn').onchange=e=>fxSet({won:e.target.checked});
+$('#fxT').onchange=e=>{ if(e.target.value) fxSet({time:e.target.value}); }; $('#fxWT').onchange=e=>{ if(e.target.value) fxSet({wtime:e.target.value}); };
+$('#fxStart').onchange=e=>{ if(e.target.value) fxSet({start:e.target.value}); };
+$('#fxTest').onclick=()=>{ try{ AndroidApp.askNotifications(); AndroidApp.testReminder(); }catch(e){} fxNote(); };
+fxRemind();
 
 /* ---------- plans pushed from Claude chat (plans.json in the GitHub repo) ---------- */
 const PLANS_URL='https://davedashboard.github.io/boxing-timer/plans.json';
@@ -1887,7 +2027,7 @@ function syPayload(){
   const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
     food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
   const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
-  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
@@ -1909,7 +2049,7 @@ async function syncNow(force){
   syBusy=false; sySave(); syRender();
 }
 function syncSoon(ms){ clearTimeout(syncSoon.t); syncSoon.t=setTimeout(()=>syncNow(false),ms||3000); }
-const _save=save; save=function(){ _save(); syncSoon(); };
+const _save=save; save=function(){ _save(); fxRemind(); syncSoon(); };
 $('#syRepo').value=SY.repo; $('#syTok').value=SY.tok; syRender();
 $('#sySave').onclick=()=>{ SY.repo=$('#syRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''); SY.tok=$('#syTok').value.trim(); SY.err=''; sySave(); syRender(); toast('Syncing…'); syncNow(true); };
 addEventListener('online',()=>syncSoon(1000));
