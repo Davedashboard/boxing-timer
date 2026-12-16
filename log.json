@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:17:04.208Z",
+ "updated": "2026-12-16T20:17:09.231Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -72,8 +72,8 @@
    ]
   },
   "2026-12-14": {
-   "kcal": 264,
-   "protein": 13,
+   "kcal": 304,
+   "protein": 16,
    "burnEveryday": 2087,
    "burnWorkouts": 427,
    "items": [
@@ -83,6 +83,13 @@
      "kcal": 264,
      "p": 13.1,
      "g": 290
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with milk",
+     "kcal": 40,
+     "p": 2.5,
+     "g": 500
     }
    ]
   },
