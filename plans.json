@@ -343,6 +343,15 @@
       "kind": "rest",
       "name": "Rest day",
       "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
+    },
+    {
+      "id": "2026-12-16-gym",
+      "date": "2026-12-16",
+      "kind": "manual",
+      "name": "Gym — legs, back & curls",
+      "mins": 30,
+      "kcal": 170,
+      "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
     }
   ],
   "runs": [
