@@ -147,19 +147,54 @@
       ]
     },
     {
-      "id": "2026-12-16-curls-back-shoulders",
-      "name": "📲 Wed 16 Dec — hammer curls, back & shoulders",
+      "id": "2026-12-16-legs-back-curls",
+      "name": "📲 Wed 16 Dec — legs, back & curls",
       "cfg": {
         "work": 45,
-        "rest": 30,
+        "rest": 20,
         "ready": 10,
-        "sets": 3,
+        "sets": 1,
         "order": "circuit",
-        "setRest": 30,
-        "count": 4,
-        "focus": "upper"
+        "setRest": 0,
+        "count": 19,
+        "focus": "full"
       },
       "list": [
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 20
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 20
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 20
+        },
         {
           "name": "Hammer curls",
           "kg": 12.5
@@ -169,12 +204,42 @@
           "kg": 15
         },
         {
-          "name": "Dumbbell shoulder press",
+          "name": "Goblet squats",
           "kg": 15
         },
         {
-          "name": "Delt raises",
-          "kg": 7.5
+          "name": "Bent-over dumbbell rows",
+          "kg": 15
+        },
+        {
+          "name": "Goblet squats",
+          "kg": 15
+        },
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 15
+        },
+        {
+          "name": "Goblet squats",
+          "kg": 15
+        },
+        {
+          "name": "Dumbbell shrugs",
+          "kg": 15,
+          "cat": "back"
+        },
+        {
+          "name": "Calf raises",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell shrugs",
+          "kg": 15,
+          "cat": "back"
+        },
+        {
+          "name": "Calf raises",
+          "kg": 12.5
         }
       ]
     },
@@ -298,7 +363,8 @@
     "2026-12-16-gym-legs-back-cardio",
     "2026-12-16-room1-legpress-chinups",
     "2026-12-16-room2-back-biceps-v2",
-    "2026-12-16-legpress-back-biceps"
+    "2026-12-16-legpress-back-biceps",
+    "2026-12-16-curls-back-shoulders"
   ],
   "food": [
     {
