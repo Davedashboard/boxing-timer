@@ -609,6 +609,15 @@
       "kcal": 445,
       "p": 33,
       "g": 385
+    },
+    {
+      "id": "2026-12-16-dinner-seconds-correction",
+      "date": "2026-12-16",
+      "meal": "d",
+      "name": "Seconds correction (was a quarter portion, not half)",
+      "kcal": -221,
+      "p": -16.6,
+      "g": -192
     }
   ]
 }
