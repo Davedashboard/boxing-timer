@@ -188,6 +188,61 @@
       ]
     },
     {
+      "id": "2026-12-16-room1-legpress-chinups",
+      "name": "📲 Wed 16 Dec — Room 1: leg press & chin-ups (10 leg press building to 80kg, 3–5 chin-ups)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 2,
+        "focus": "legs"
+      },
+      "list": [
+        {
+          "name": "Leg press",
+          "kg": 80,
+          "cat": "legs"
+        },
+        {
+          "name": "Chin-ups"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-room2-back-biceps",
+      "name": "📲 Wed 16 Dec — Room 2: back & biceps (rows 10 each arm, then 12 reps; skip curls in round 3)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 3,
+        "focus": "back"
+      },
+      "list": [
+        {
+          "name": "Single-arm dumbbell rows",
+          "kg": 15,
+          "cat": "back",
+          "dur": 60
+        },
+        {
+          "name": "Chest-supported dumbbell rows",
+          "kg": 10,
+          "cat": "back"
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        }
+      ]
+    },
+    {
       "id": "2026-12-18-chest-arms-core",
       "name": "📲 Fri 18 Dec — chest, arms & core (6 min skipping first)",
       "cfg": {
