@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T12:45:17.776Z",
+ "updated": "2026-12-16T12:46:55.414Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -158,6 +158,56 @@
      "kcal": 30,
      "p": 0.3,
      "g": 6
+    }
+   ]
+  },
+  "2026-12-16": {
+   "kcal": 934,
+   "protein": 95,
+   "burnEveryday": 2087,
+   "burnWorkouts": 0,
+   "items": [
+    {
+     "meal": "Lunch",
+     "name": "Tuna, 2 tins (drained)",
+     "kcal": 244,
+     "p": 56,
+     "g": 224
+    },
+    {
+     "meal": "Lunch",
+     "name": "Boiled eggs x2",
+     "kcal": 150,
+     "p": 13,
+     "g": 110
+    },
+    {
+     "meal": "Lunch",
+     "name": "Grated cheese (estimate from photo)",
+     "kcal": 145,
+     "p": 9,
+     "g": 35
+    },
+    {
+     "meal": "Lunch",
+     "name": "Lettuce, red onion & tomato",
+     "kcal": 35,
+     "p": 1.5,
+     "g": 170
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Porridge made with whole milk",
+     "kcal": 340,
+     "p": 14.4,
+     "g": 300
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with milk (1 cup)",
+     "kcal": 20,
+     "p": 1.3,
+     "g": 250
     }
    ]
   }
