@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T20:17:09.231Z",
+ "updated": "2026-12-16T20:17:18.265Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -72,8 +72,8 @@
    ]
   },
   "2026-12-14": {
-   "kcal": 304,
-   "protein": 16,
+   "kcal": 538,
+   "protein": 21,
    "burnEveryday": 2087,
    "burnWorkouts": 427,
    "items": [
@@ -90,6 +90,13 @@
      "kcal": 40,
      "p": 2.5,
      "g": 500
+    },
+    {
+     "meal": "Lunch",
+     "name": "White rice (cooked)",
+     "kcal": 234,
+     "p": 4.9,
+     "g": 180
     }
    ]
   },
