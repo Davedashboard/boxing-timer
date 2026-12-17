@@ -334,6 +334,52 @@
           "kg": 7.5
         }
       ]
+    },
+    {
+      "id": "2026-12-18-chest-arms-shoulders",
+      "name": "📲 Fri 18 Dec — chest, arms & shoulders (skip 4 min first)",
+      "cfg": {
+        "work": 45,
+        "rest": 15,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 60,
+        "count": 8,
+        "focus": "chestarms"
+      },
+      "list": [
+        {
+          "name": "Hex dumbbell press-ups"
+        },
+        {
+          "name": "Dumbbell shoulder press",
+          "kg": 15
+        },
+        {
+          "name": "Hammer curls",
+          "kg": 12.5
+        },
+        {
+          "name": "Dumbbell chest press",
+          "kg": 15
+        },
+        {
+          "name": "Bent-over rows",
+          "kg": 15
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Delt raises",
+          "kg": 10
+        },
+        {
+          "name": "Press-ups"
+        }
+      ]
     }
   ],
   "log": [
