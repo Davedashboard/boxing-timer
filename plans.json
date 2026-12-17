@@ -352,6 +352,15 @@
       "mins": 30,
       "kcal": 170,
       "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
+    },
+    {
+      "id": "2026-12-17-muay-thai",
+      "date": "2026-12-17",
+      "kind": "manual",
+      "name": "Muay Thai class — circuit, pads & sparring",
+      "mins": 90,
+      "kcal": 700,
+      "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 × 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3–5. Stretching. Sparring 6–7 × 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
     }
   ],
   "runs": [
@@ -618,6 +627,96 @@
       "kcal": -221,
       "p": -16.6,
       "g": -192
+    },
+    {
+      "id": "2026-12-17-breakfast-porridge",
+      "date": "2026-12-17",
+      "meal": "b",
+      "name": "Porridge made with whole milk",
+      "kcal": 340,
+      "p": 14.4,
+      "g": 300
+    },
+    {
+      "id": "2026-12-17-tea",
+      "date": "2026-12-17",
+      "meal": "b",
+      "name": "Tea with milk (5 cups through the day)",
+      "kcal": 100,
+      "p": 6.5,
+      "g": 1250
+    },
+    {
+      "id": "2026-12-17-lunch-chicken",
+      "date": "2026-12-17",
+      "meal": "l",
+      "name": "Leftover roast chicken, ~100 g",
+      "kcal": 165,
+      "p": 31,
+      "g": 100
+    },
+    {
+      "id": "2026-12-17-lunch-tuna",
+      "date": "2026-12-17",
+      "meal": "l",
+      "name": "Tuna, 1 tin (drained)",
+      "kcal": 122,
+      "p": 28,
+      "g": 112
+    },
+    {
+      "id": "2026-12-17-lunch-salad",
+      "date": "2026-12-17",
+      "meal": "l",
+      "name": "Salad",
+      "kcal": 30,
+      "p": 1.2,
+      "g": 120
+    },
+    {
+      "id": "2026-12-17-lunch-cheese",
+      "date": "2026-12-17",
+      "meal": "l",
+      "name": "Cheese, a bit (estimate)",
+      "kcal": 120,
+      "p": 7,
+      "g": 30
+    },
+    {
+      "id": "2026-12-17-dinner-chicken",
+      "date": "2026-12-17",
+      "meal": "d",
+      "name": "Leftover roast chicken, ~100 g",
+      "kcal": 165,
+      "p": 31,
+      "g": 100
+    },
+    {
+      "id": "2026-12-17-dinner-pasta-pesto",
+      "date": "2026-12-17",
+      "meal": "d",
+      "name": "Pasta with pesto (estimate, ~100 g dry pasta)",
+      "kcal": 500,
+      "p": 14,
+      "g": 250
+    },
+    {
+      "id": "2026-12-17-snack-ricecake-pb",
+      "date": "2026-12-17",
+      "meal": "s",
+      "name": "Rice cake with peanut butter",
+      "kcal": 125,
+      "p": 5,
+      "g": 25
+    },
+    {
+      "id": "2026-12-17-snack-eggs",
+      "date": "2026-12-17",
+      "meal": "s",
+      "name": "Eggs x3",
+      "kcal": 215,
+      "p": 19,
+      "g": 165
     }
   ]
 }
