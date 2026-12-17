@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:19:22.485Z",
+ "updated": "2026-12-17T22:19:43.254Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -328,9 +328,87 @@
      "g": 30
     }
    ]
+  },
+  "2026-12-17": {
+   "kcal": 1882,
+   "protein": 157,
+   "burnEveryday": 2087,
+   "burnWorkouts": 700,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge made with whole milk",
+     "kcal": 340,
+     "p": 14.4,
+     "g": 300
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with milk (5 cups through the day)",
+     "kcal": 100,
+     "p": 6.5,
+     "g": 1250
+    },
+    {
+     "meal": "Lunch",
+     "name": "Leftover roast chicken, ~100 g",
+     "kcal": 165,
+     "p": 31,
+     "g": 100
+    },
+    {
+     "meal": "Lunch",
+     "name": "Tuna, 1 tin (drained)",
+     "kcal": 122,
+     "p": 28,
+     "g": 112
+    },
+    {
+     "meal": "Lunch",
+     "name": "Salad",
+     "kcal": 30,
+     "p": 1.2,
+     "g": 120
+    },
+    {
+     "meal": "Lunch",
+     "name": "Cheese, a bit (estimate)",
+     "kcal": 120,
+     "p": 7,
+     "g": 30
+    },
+    {
+     "meal": "Dinner",
+     "name": "Leftover roast chicken, ~100 g",
+     "kcal": 165,
+     "p": 31,
+     "g": 100
+    },
+    {
+     "meal": "Dinner",
+     "name": "Pasta with pesto (estimate, ~100 g dry pasta)",
+     "kcal": 500,
+     "p": 14,
+     "g": 250
+    },
+    {
+     "meal": "Snacks",
+     "name": "Rice cake with peanut butter",
+     "kcal": 125,
+     "p": 5,
+     "g": 25
+    },
+    {
+     "meal": "Snacks",
+     "name": "Eggs x3",
+     "kcal": 215,
+     "p": 19,
+     "g": 165
+    }
+   ]
   }
  },
- "count": 11,
+ "count": 12,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 20,
@@ -354,6 +432,16 @@
   "Chest-supported dumbbell rows": 10
  },
  "entries": [
+  {
+   "when": "2026-12-17T12:00:00.000Z",
+   "t": 1797508800000,
+   "kind": "manual",
+   "name": "Muay Thai class — circuit, pads & sparring",
+   "mins": 90,
+   "workMins": 90,
+   "kcal": 700,
+   "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 × 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3–5. Stretching. Sparring 6–7 × 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
+  },
   {
    "when": "2026-12-16T12:00:00.000Z",
    "t": 1797422400000,
