@@ -227,7 +227,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 
 <!-- SETUP -->
 <section id="setup" class="view on">
-  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1"><span style="font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none">fight<span style="color:var(--acc)">fit</span></span> <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v11</small></span> </h1>
+  <h1><span style="font-size:clamp(18px,5.6vw,28px);line-height:1.1"><span style="font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.01em;text-transform:none">fight<span style="color:var(--acc)">fit</span></span> <small id="ver" style="font-size:12px;color:var(--mut);font-weight:400">v12</small></span> </h1>
 
   <button class="btn wdue" id="wDue">⚖️ <b>Weigh-in due</b> <span class="mut" id="wDueT"></span></button>
 
@@ -2003,6 +2003,12 @@ function importPlans(data){
     (st.food[f.date]=st.food[f.date]||[]).push({id:'c'+f.id,meal:['b','l','d','s'].includes(f.meal)?f.meal:({breakfast:'b',lunch:'l',dinner:'d',snack:'s',snacks:'s'}[String(f.meal).toLowerCase()]||'s'),name:f.name,kcal:Math.round(+f.kcal||0),p:+f.p||0,g:+f.g||0,chat:true});
     st.imported.push('food-'+f.id); meals++; });
   if(meals){ save(); if($('#food').classList.contains('on')) renderFood(); }
+  let wn=0;
+  ((data&&data.weigh)||[]).forEach(w=>{ if(!w||!w.id||!w.date||!(+w.kg>0)||st.imported.includes('weigh-'+w.id)) return;
+    if(!st.weigh.some(x=>x.d===w.date)){ const e={d:w.date,kg:+w.kg}; if(+w.fat>0) e.fat=+w.fat; if(+w.vis>0) e.vis=+w.vis; if(+w.bmi>0) e.bmi=+w.bmi; wPut(e); wn++; }
+    st.imported.push('weigh-'+w.id); });
+  if(wn){ wApply(); try{wBody();}catch(e){} toast(wn+' weigh-in'+(wn>1?'s':'')+' added from Claude'); }
+  else save();
   if(added.length){ save(); render(); toast('New workout added: '+added.join(', ')); }
   else if(meals) toast(meals+' food item'+(meals>1?'s':'')+' added from Claude');
 }
