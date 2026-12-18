@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:19:43.254Z",
+ "updated": "2026-12-18T06:29:59.592Z",
  "me": {
   "weightKg": 79,
   "goalKg": 76,
@@ -417,7 +417,7 @@
   "Reverse flyes": 10,
   "Calf raises": 12.5,
   "Russian twists": 10,
-  "Dumbbell shoulder press": 12.5,
+  "Dumbbell shoulder press": 15,
   "Weighted sit-ups": 10,
   "Hammer curls": 12.5,
   "Dumbbell chest press": 15,
@@ -426,10 +426,11 @@
   "Single-arm reverse flyes": 10,
   "Single-arm dumbbell rows": 15,
   "Leg press": 80,
-  "Delt raises": 7.5,
+  "Delt raises": 10,
   "Cross-body hammer curls": 10,
   "Overhead tricep extension": 10,
-  "Chest-supported dumbbell rows": 10
+  "Chest-supported dumbbell rows": 10,
+  "Bent-over rows": 15
  },
  "entries": [
   {
