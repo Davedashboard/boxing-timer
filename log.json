@@ -1,13 +1,21 @@
 {
- "updated": "2026-12-18T06:29:59.592Z",
+ "updated": "2026-12-18T06:30:35.406Z",
  "me": {
-  "weightKg": 79,
+  "weightKg": 77.6,
   "goalKg": 76,
   "proteinTarget": 130,
   "everydayActivity": "desk",
-  "everydayBurn": 2087
+  "everydayBurn": 2070
  },
- "weighIns": [],
+ "weighIns": [
+  {
+   "date": "2026-12-18",
+   "kg": 77.6,
+   "fatPct": 26.1,
+   "visceral": 8,
+   "bmi": 23.4
+  }
+ ],
  "weighReminder": {
   "mode": "days",
   "day": 5,
@@ -30,7 +38,7 @@
   "2026-12-12": {
    "kcal": 378,
    "protein": 26,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 183,
    "items": [
     {
@@ -59,7 +67,7 @@
   "2026-12-13": {
    "kcal": 40,
    "protein": 3,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 0,
    "items": [
     {
@@ -74,7 +82,7 @@
   "2026-12-14": {
    "kcal": 538,
    "protein": 21,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 427,
    "items": [
     {
@@ -103,7 +111,7 @@
   "2026-12-15": {
    "kcal": 2168,
    "protein": 190,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 537,
    "items": [
     {
@@ -219,7 +227,7 @@
   "2026-12-16": {
    "kcal": 2303,
    "protein": 186,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 170,
    "items": [
     {
@@ -332,7 +340,7 @@
   "2026-12-17": {
    "kcal": 1882,
    "protein": 157,
-   "burnEveryday": 2087,
+   "burnEveryday": 2070,
    "burnWorkouts": 700,
    "items": [
     {
