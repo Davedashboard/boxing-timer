@@ -380,6 +380,67 @@
           "name": "Press-ups"
         }
       ]
+    },
+    {
+      "id": "2026-12-19-full-body-legs",
+      "name": "📲 Sat 19 Dec — full body incl. legs, 60s / 10s × 3 (no cardio)",
+      "cfg": {
+        "work": 60,
+        "rest": 10,
+        "ready": 10,
+        "sets": 3,
+        "order": "circuit",
+        "setRest": 120,
+        "count": 12,
+        "focus": "full"
+      },
+      "list": [
+        {
+          "name": "Goblet squats",
+          "kg": 15
+        },
+        {
+          "name": "Hex dumbbell press-ups"
+        },
+        {
+          "name": "Plank"
+        },
+        {
+          "name": "Dumbbell Romanian deadlift",
+          "kg": 15
+        },
+        {
+          "name": "Dumbbell shoulder press",
+          "kg": 12.5
+        },
+        {
+          "name": "Weighted sit-ups",
+          "kg": 10
+        },
+        {
+          "name": "Reverse lunges",
+          "kg": 10
+        },
+        {
+          "name": "Bent-over dumbbell rows",
+          "kg": 15
+        },
+        {
+          "name": "Side plank"
+        },
+        {
+          "name": "Glute bridges",
+          "kg": 15
+        },
+        {
+          "name": "Lying tricep extensions",
+          "kg": 10
+        },
+        {
+          "name": "Russian twists",
+          "kg": 10
+        }
+      ]
     }
   ],
   "log": [
