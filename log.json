@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T11:16:51.457Z",
+ "updated": "2026-12-19T11:59:47.745Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -416,7 +416,7 @@
    ]
   }
  },
- "count": 12,
+ "count": 13,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -443,6 +443,98 @@
   "Press-ups": 15
  },
  "entries": [
+  {
+   "when": "2026-12-19T11:59:44.686Z",
+   "t": 1797681584686,
+   "kind": "timer",
+   "name": "Full body",
+   "mins": 56.9,
+   "workMins": 45,
+   "kcal": 356,
+   "ex": [
+    {
+     "name": "Goblet squats",
+     "sets": 4,
+     "secs": 180,
+     "kg": 15
+    },
+    {
+     "name": "Hex dumbbell press-ups",
+     "sets": 4,
+     "secs": 180
+    },
+    {
+     "name": "Plank",
+     "sets": 4,
+     "secs": 240
+    },
+    {
+     "name": "Dumbbell Romanian deadlift",
+     "sets": 4,
+     "secs": 180,
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "sets": 4,
+     "secs": 180,
+     "kg": 12.5
+    },
+    {
+     "name": "Weighted sit-ups",
+     "sets": 4,
+     "secs": 240,
+     "kg": 10
+    },
+    {
+     "name": "Reverse lunges",
+     "sets": 4,
+     "secs": 180,
+     "kg": 10
+    },
+    {
+     "name": "Bent-over dumbbell rows",
+     "sets": 4,
+     "secs": 180,
+     "kg": 15
+    },
+    {
+     "name": "Side plank",
+     "sets": 4,
+     "secs": 240
+    },
+    {
+     "name": "Glute bridges",
+     "sets": 4,
+     "secs": 180,
+     "kg": 15
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 4,
+     "secs": 180,
+     "kg": 10
+    },
+    {
+     "name": "Russian twists",
+     "sets": 4,
+     "secs": 180,
+     "kg": 10
+    },
+    {
+     "name": "Hammer curls",
+     "sets": 4,
+     "secs": 180,
+     "kg": 12.5
+    },
+    {
+     "name": "Delt raises",
+     "sets": 4,
+     "secs": 180,
+     "kg": 10
+    }
+   ]
+  },
   {
    "when": "2026-12-17T12:00:00.000Z",
    "t": 1797508800000,
