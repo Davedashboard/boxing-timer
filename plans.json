@@ -824,6 +824,42 @@
       "kcal": 215,
       "p": 19,
       "g": 165
+    },
+    {
+      "id": "2026-12-20-breakfast-ricekrispies",
+      "date": "2026-12-20",
+      "meal": "b",
+      "name": "Rice Krispies with whole milk & a little maple syrup",
+      "kcal": 280,
+      "p": 7,
+      "g": 215
+    },
+    {
+      "id": "2026-12-20-breakfast-teas",
+      "date": "2026-12-20",
+      "meal": "b",
+      "name": "Tea with semi-skimmed milk x2",
+      "kcal": 30,
+      "p": 2,
+      "g": 60
+    },
+    {
+      "id": "2026-12-20-breakfast-americano",
+      "date": "2026-12-20",
+      "meal": "b",
+      "name": "Americano, black",
+      "kcal": 5,
+      "p": 0,
+      "g": 250
+    },
+    {
+      "id": "2026-12-20-breakfast-cafe-roll",
+      "date": "2026-12-20",
+      "meal": "b",
+      "name": "Sausage, egg & bacon roll (café, estimate)",
+      "kcal": 600,
+      "p": 30,
+      "g": 220
     }
   ],
   "weigh": [
