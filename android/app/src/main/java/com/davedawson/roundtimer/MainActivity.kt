@@ -87,6 +87,20 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     }
     private val RUN_PERMS = 7
 
+    /** Samsung battery saving pauses GPS with the screen off - ask once to be left alone during runs. */
+    @SuppressLint("BatteryLife")
+    private fun askBatteryExemptOnce() {
+        try {
+            val pm = getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+            if (pm.isIgnoringBatteryOptimizations(packageName)) return
+            val prefs = getSharedPreferences("app", Context.MODE_PRIVATE)
+            if (prefs.getBoolean("askedBattery", false)) return
+            prefs.edit().putBoolean("askedBattery", true).apply()
+            startActivity(Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                android.net.Uri.parse("package:$packageName")))
+        } catch (e: Exception) {}
+    }
+
     private fun hasLocation() = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
     /** Ask for location (and notifications on Android 13+), then start the run if allowed. */
@@ -101,7 +115,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode != RUN_PERMS) return
         val ok = hasLocation()
-        if (ok) { RunService.start(this); startHeartbeat() }
+        if (ok) { RunService.start(this); startHeartbeat(); askBatteryExemptOnce() }
         web.evaluateJavascript("window.__runPerm && window.__runPerm($ok)", null)
     }
     private var tts: TextToSpeech? = null
@@ -379,7 +393,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         /** Returns "started", or "asking" while the location permission prompt is up. */
         @JavascriptInterface
         fun runStart(): String {
-            if (hasLocation()) { main.post { RunService.start(this@MainActivity); startHeartbeat() }; return "started" }
+            if (hasLocation()) { main.post { RunService.start(this@MainActivity); startHeartbeat(); askBatteryExemptOnce() }; return "started" }
             main.post { startRunWithPermission() }
             return "asking"
         }

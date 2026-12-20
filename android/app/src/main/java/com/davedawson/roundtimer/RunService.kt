@@ -16,7 +16,6 @@ import android.os.Build
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
-import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -125,7 +124,10 @@ class RunService : Service(), LocationListener {
         }
         try {
             lm.removeUpdates(this)
-            lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this, Looper.getMainLooper())
+            // Fused (GPS + wifi/cell assist) holds a fix better between buildings; fall back to raw GPS
+            val provider = if (Build.VERSION.SDK_INT >= 31 && lm.hasProvider(LocationManager.FUSED_PROVIDER))
+                LocationManager.FUSED_PROVIDER else LocationManager.GPS_PROVIDER
+            lm.requestLocationUpdates(provider, 1000L, 0f, this, Looper.getMainLooper())
         } catch (e: Exception) {
         }
         return START_STICKY
@@ -135,10 +137,12 @@ class RunService : Service(), LocationListener {
         lastFix = System.currentTimeMillis()
         lastAcc = if (loc.hasAccuracy()) loc.accuracy.toDouble() else -1.0
         if (!active || paused) return
-        // skip stale fixes (older than 10 s)
-        val ageMs = (SystemClock.elapsedRealtimeNanos() - loc.elapsedRealtimeNanos) / 1_000_000
-        if (ageMs > 10_000) return
+        // With the screen off, phones often hold fixes back and hand them over in a batch.
+        // Keep those (they are real points on the route) - only skip cached fixes from before the run,
+        // and anything not newer than the last point we stored.
+        if (loc.time < startedAt - 2000) return
         synchronized(points) {
+            if (points.isNotEmpty() && loc.time <= points[points.size - 1][2].toLong()) return
             points.add(doubleArrayOf(loc.latitude, loc.longitude, loc.time.toDouble(), lastAcc, segment.toDouble()))
         }
     }

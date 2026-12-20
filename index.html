@@ -139,6 +139,7 @@ a.yt{white-space:nowrap;color:#ff5a5a;text-decoration:none;font-weight:600;font-
 .rstats b{display:block;font-family:Oswald,sans-serif;font-size:34px;line-height:1.05;font-variant-numeric:tabular-nums}
 .rstats span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 #map{height:42vh;min-height:240px;background:#1a1c21;border-radius:16px;overflow:hidden}
+#map .leaflet-tile-container img{width:256.5px!important;height:256.5px!important}
 .runbtns{display:flex;gap:10px;margin-top:10px}.runbtns button{flex:1}
 .start.pause{background:var(--warn)}.start.fin{background:#b91c1c}
 .splits div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
@@ -1446,15 +1447,31 @@ function runPauseToggle(){
   if(s.paused){ s.pausedTotal+=Date.now()-s.pausedAt; s.pausedAt=0; s.paused=false; s.seg++; } else { s.paused=true; s.pausedAt=Date.now(); }
   runSave(); runDraw();
 }
-function runEnd(keep){
-  if(!RUN.st) return; const s=RUN.st, el=Math.round(runElapsed(s)), km=Math.round(RUN.dist)/1000;
+// GPS dropouts get joined with a straight line - re-route those gaps along footpaths/roads (OSM walking directions)
+async function runFillGaps(segs){
+  const gaps=[]; segs.forEach((sg,si)=>{ for(let i=1;i<sg.length;i++){ const d=hav(sg[i-1],sg[i]); if(d>60) gaps.push({si,i,d}); } });
+  if(!gaps.length || !navigator.onLine) return {segs,extra:0,n:0};
+  const ac=new AbortController(); const to=setTimeout(()=>ac.abort(),7000);
+  const res=await Promise.all(gaps.slice(0,30).map(async g=>{ const a=segs[g.si][g.i-1], b=segs[g.si][g.i];
+    try{ const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ac.signal});
+      const j=await r.json(), rt=j.routes&&j.routes[0]; if(!rt || rt.distance>g.d*2.2+100) return null;
+      return {g, line:rt.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]), extra:rt.distance-g.d};
+    }catch(e){ return null; } }));
+  clearTimeout(to);
+  const out=segs.map(sg=>sg.slice()); let extra=0, n=0;
+  res.filter(Boolean).sort((x,y)=>y.g.si-x.g.si||y.g.i-x.g.i).forEach(r=>{ out[r.g.si].splice(r.g.i,0,...r.line.slice(1,-1)); extra+=r.extra; n++; });
+  return {segs:out,extra,n};
+}
+async function runEnd(keep){
+  if(!RUN.st) return; const s=RUN.st, el=Math.round(runElapsed(s)); let km=Math.round(RUN.dist)/1000;
   if(NATIVE){ try{AndroidApp.runStop();}catch(e){} } else { if(RUN.watch!=null) navigator.geolocation.clearWatch(RUN.watch); RUN.watch=null; releaseWake(); }
   clearInterval(RUN.iv); RUN.iv=null;
   try{ localStorage.removeItem(KEY+'.run'); }catch(e){}
   let en=null;
   if(keep && el>=60){
     // keep the route small: round to ~1 m and keep at most ~800 points
-    const segs=runRoute(RUN.pts).map(sg=>{ const step=Math.max(1,Math.ceil(RUN.pts.length/800)); return sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); });
+    let segs=runRoute(RUN.pts).map(sg=>{ const step=Math.max(1,Math.ceil(RUN.pts.length/800)); return sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); });
+    toast('Saving run…'); const f=await runFillGaps(segs); segs=f.segs; if(f.n) km=Math.round(RUN.dist+f.extra)/1000;
     en={t:s.startedAt,kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,ex:[]};
     addEntry(en); say(`Run finished. ${km.toFixed(2)} kilometres.`); toast(`Saved: ${km.toFixed(2)} km in ${fmt(el)}`);
   } else if(keep) toast('Too short to save');
