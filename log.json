@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:20:57.562Z",
+ "updated": "2026-12-20T11:21:00.627Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -412,6 +412,41 @@
      "kcal": 215,
      "p": 19,
      "g": 165
+    }
+   ]
+  },
+  "2026-12-20": {
+   "kcal": 915,
+   "protein": 39,
+   "burnEveryday": 2070,
+   "burnWorkouts": 0,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Rice Krispies with whole milk & a little maple syrup",
+     "kcal": 280,
+     "p": 7,
+     "g": 215
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with semi-skimmed milk x2",
+     "kcal": 30,
+     "p": 2,
+     "g": 60
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Americano, black",
+     "kcal": 5,
+     "g": 250
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Sausage, egg & bacon roll (café, estimate)",
+     "kcal": 600,
+     "p": 30,
+     "g": 220
     }
    ]
   }
