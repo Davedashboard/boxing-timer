@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:35:15.982Z",
+ "updated": "2026-12-21T20:22:13.003Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -609,16 +609,11 @@
    "t": 1797854976957,
    "kind": "run",
    "name": "Run",
-   "mins": 25,
-   "workMins": 25,
-   "kcal": 351,
-   "km": 4.53,
-   "splits": [
-    416,
-    302,
-    309,
-    316
-   ]
+   "mins": 24.8,
+   "workMins": 24.8,
+   "kcal": 388,
+   "km": 5,
+   "note": "Corrected from chat: GPS was slow to lock at the start, so the tracker read 4.53 km in 25:00. Actual about 5 km in just under 25 min (24:50)."
   },
   {
    "when": "2026-12-20T11:55:11.313Z",
