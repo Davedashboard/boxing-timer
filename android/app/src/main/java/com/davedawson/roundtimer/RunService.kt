@@ -12,8 +12,13 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Build
+import android.os.Handler
 import android.os.IBinder
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.os.Looper
 import android.os.PowerManager
 import org.json.JSONArray
@@ -37,6 +42,15 @@ class RunService : Service(), LocationListener {
         @Volatile var segment = 0
         @Volatile var lastFix = 0L
         @Volatile var lastAcc = -1.0
+        // GPS watchdog state, read by the page so it can speak a warning
+        @Volatile var gpsLost = false
+        @Volatile var powerSave = false
+        @Volatile var locationOn = true
+        @Volatile var lostCount = 0             // goes up each time a dropout starts
+
+        const val LOST_AFTER_MS = 20_000L       // no fix for this long mid-run = lost
+        const val FIRST_FIX_GRACE_MS = 30_000L  // allowed at the start to get the first fix
+        const val REPEAT_MS = 60_000L           // warn again every minute while still lost
 
         private const val CHANNEL = "run"
         private const val NOTE_ID = 42
@@ -46,6 +60,7 @@ class RunService : Service(), LocationListener {
             active = true; paused = false
             startedAt = System.currentTimeMillis(); pausedTotal = 0; pausedAt = 0; segment = 0
             lastFix = 0; lastAcc = -1.0
+            gpsLost = false; powerSave = false; locationOn = true; lostCount = 0
             val i = Intent(ctx, RunService::class.java)
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
         }
@@ -73,6 +88,7 @@ class RunService : Service(), LocationListener {
             o.put("active", active); o.put("paused", paused)
             o.put("startedAt", startedAt); o.put("pausedTotal", pausedTotal); o.put("pausedAt", pausedAt)
             o.put("lastFix", lastFix); o.put("acc", lastAcc)
+            o.put("gpsLost", gpsLost); o.put("powerSave", powerSave); o.put("locOn", locationOn); o.put("lostCount", lostCount)
             val arr = JSONArray()
             synchronized(points) {
                 o.put("count", points.size)
@@ -87,6 +103,13 @@ class RunService : Service(), LocationListener {
     }
 
     private var wake: PowerManager.WakeLock? = null
+    private val handler = Handler(Looper.getMainLooper())
+    private var lastWarn = 0L
+    private var warnedSaver = false
+    private var openIntent: PendingIntent? = null
+    private val watchdog = object : Runnable {
+        override fun run() { check(); handler.postDelayed(this, 5000) }
+    }
 
     private val lm by lazy { getSystemService(Context.LOCATION_SERVICE) as LocationManager }
 
@@ -103,13 +126,8 @@ class RunService : Service(), LocationListener {
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val note: Notification = Notification.Builder(this, CHANNEL)
-            .setContentTitle("Run in progress")
-            .setContentText("Tracking your route — tap to open")
-            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setOngoing(true)
-            .setContentIntent(open)
-            .build()
+        openIntent = open
+        val note = buildNote("Run in progress", "Tracking your route — tap to open")
         if (Build.VERSION.SDK_INT >= 29) {
             startForeground(NOTE_ID, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
         } else {
@@ -130,7 +148,81 @@ class RunService : Service(), LocationListener {
             lm.requestLocationUpdates(provider, 1000L, 0f, this, Looper.getMainLooper())
         } catch (e: Exception) {
         }
+        handler.removeCallbacks(watchdog)
+        warnedSaver = false; lastWarn = 0
+        handler.postDelayed(watchdog, 3000)
         return START_STICKY
+    }
+
+    private fun buildNote(title: String, text: String): Notification =
+        Notification.Builder(this, CHANNEL)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .apply { openIntent?.let { setContentIntent(it) } }
+            .build()
+
+    private fun setNote(title: String, text: String) {
+        try { getSystemService(NotificationManager::class.java).notify(NOTE_ID, buildNote(title, text)) } catch (e: Exception) {}
+    }
+
+    /** Runs every 5 s: spots battery saver, location switched off, or no GPS fixes coming in. */
+    private fun check() {
+        if (!active) return
+        val now = System.currentTimeMillis()
+        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+        powerSave = try { pm.isPowerSaveMode } catch (e: Exception) { false }
+        locationOn = try { if (Build.VERSION.SDK_INT >= 28) lm.isLocationEnabled else true } catch (e: Exception) { true }
+
+        if (powerSave && !warnedSaver) { warnedSaver = true; alarm(2) }
+        if (!powerSave) warnedSaver = false
+        if (paused) return
+
+        val lost = if (lastFix == 0L) now - startedAt > FIRST_FIX_GRACE_MS
+                   else now - lastFix > LOST_AFTER_MS
+        val bad = lost || !locationOn
+        if (bad && !gpsLost) {
+            gpsLost = true; lostCount++; lastWarn = now; alarm(3)
+        } else if (bad && now - lastWarn > REPEAT_MS) {
+            lastWarn = now; alarm(3)
+        } else if (!bad && gpsLost) {
+            gpsLost = false; chirp()
+        }
+        when {
+            !locationOn -> setNote("⚠ Location is switched off", "Your run isn't being tracked — turn location on")
+            gpsLost -> setNote("⚠ GPS signal lost", if (powerSave) "Battery saver is on — turn it off to keep tracking" else "Not tracking — waiting for GPS")
+            powerSave -> setNote("Run in progress", "Battery saver is on — GPS may stop with the screen off")
+            else -> setNote("Run in progress", "Tracking your route — tap to open")
+        }
+    }
+
+    /** Loud warning: [n] long beeps plus a strong buzz. Plays through headphones if connected. */
+    private fun alarm(n: Int) {
+        try {
+            val tg = ToneGenerator(AudioManager.STREAM_MUSIC, 100)
+            for (k in 0 until n) handler.postDelayed({ try { tg.startTone(ToneGenerator.TONE_PROP_BEEP2, 450) } catch (e: Exception) {} }, k * 650L)
+            handler.postDelayed({ try { tg.release() } catch (e: Exception) {} }, n * 650L + 600)
+        } catch (e: Exception) {}
+        buzz(longArrayOf(0, 600, 250, 600, 250, 600))
+    }
+
+    /** Short happy double beep when GPS comes back. */
+    private fun chirp() {
+        try {
+            val tg = ToneGenerator(AudioManager.STREAM_MUSIC, 80)
+            tg.startTone(ToneGenerator.TONE_PROP_ACK, 300)
+            handler.postDelayed({ try { tg.release() } catch (e: Exception) {} }, 800)
+        } catch (e: Exception) {}
+        buzz(longArrayOf(0, 120, 100, 120))
+    }
+
+    private fun buzz(p: LongArray) {
+        try {
+            val v = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+            v.vibrate(VibrationEffect.createWaveform(p, -1))
+        } catch (e: Exception) {}
     }
 
     override fun onLocationChanged(loc: Location) {
@@ -153,6 +245,7 @@ class RunService : Service(), LocationListener {
     override fun onProviderDisabled(provider: String) {}
 
     override fun onDestroy() {
+        handler.removeCallbacksAndMessages(null)
         try { lm.removeUpdates(this) } catch (e: Exception) {}
         try { wake?.release() } catch (e: Exception) {}
         wake = null

@@ -1352,11 +1352,31 @@ function runSave(){ try{ localStorage.setItem(KEY+'.run',JSON.stringify({st:RUN.
 function runPoll(){
   if(NATIVE){
     let o; try{ o=JSON.parse(AndroidApp.runState(RUN.from)); }catch(e){ return; }
-    RUN.st={active:o.active,paused:o.paused,startedAt:o.startedAt,pausedTotal:o.pausedTotal,pausedAt:o.pausedAt,acc:o.acc,lastFix:o.lastFix};
+    RUN.st={active:o.active,paused:o.paused,startedAt:o.startedAt,pausedTotal:o.pausedTotal,pausedAt:o.pausedAt,acc:o.acc,lastFix:o.lastFix,
+      gpsLost:!!o.gpsLost,powerSave:!!o.powerSave,locOn:o.locOn!==false,lostCount:o.lostCount||0};
     runAdd(o.pts); RUN.from=o.count;
     if(!o.active){ clearInterval(RUN.iv); RUN.iv=null; }
-  } else runSave();
+  } else { runWebWatch(); runSave(); }
+  runGpsVoice();
   runDraw();
+}
+// Browser version: work out GPS-lost ourselves (the Android app does this in its run service, with beeps + buzz)
+function runWebWatch(){
+  const s=RUN.st; if(!s||!s.active) return; const now=Date.now();
+  const lost=!s.paused && (s.lastFix? now-s.lastFix>20000 : now-s.startedAt>30000);
+  if(lost&&!s.gpsLost){ s.lostCount=(s.lostCount||0)+1; s.lostAt=now; [0,1,2].forEach(i=>setTimeout(()=>beep(),i*650)); vib([600,250,600,250,600]); }
+  else if(lost && now-(s.lostAt||0)>60000){ s.lostAt=now; [0,1,2].forEach(i=>setTimeout(()=>beep(),i*650)); vib([600,250,600]); }
+  s.gpsLost=lost;
+}
+// Spoken warnings when GPS drops / comes back / battery saver is on (forced on even if voice callouts are off)
+function runGpsVoice(){
+  const s=RUN.st; if(!s||!s.active){ RUN.gv=null; return; }
+  const g=RUN.gv||(RUN.gv={lost:false,saver:false,n:0,at:0}), now=Date.now();
+  if(s.powerSave && !g.saver){ g.saver=true; setTimeout(()=>say('Battery saver is on. GPS may stop tracking. Turn battery saver off.',true),1800); }
+  if(!s.powerSave) g.saver=false;
+  if(s.gpsLost && (!g.lost || now-g.at>60000)){ g.lost=true; g.at=now;
+    setTimeout(()=>say(s.locOn===false?'Location is switched off. Your run is not being tracked.':'GPS signal lost. Your run is not being tracked.'+(s.powerSave?' Turn battery saver off.':''),true),2000); }
+  else if(!s.gpsLost && g.lost){ g.lost=false; setTimeout(()=>say('GPS is back.',true),700); }
 }
 async function runMapReady(){
   if(window.L) return true;
@@ -1407,7 +1427,11 @@ function runDraw(fit){
   $('#rsTime').textContent=fmt(Math.floor(el)); $('#rsDist').innerHTML=km.toFixed(2)+'<small style="font-size:16px"> km</small>';
   $('#rsPace').textContent=paceStr(el,km); const k=runKcal(km,el); $('#rsKcal').textContent=k||'–';
   if(on){ const age=s.lastFix?(Date.now()-s.lastFix)/1000:999;
-    $('#gpsInfo').textContent= s.paused?'Paused':(age>15?'Waiting for GPS… stand still outside for a moment':`GPS good · ±${Math.round(s.acc)} m`);
+    $('#gpsInfo').innerHTML= s.paused?'Paused':
+      (s.locOn===false?'<b style="color:#ff5050">⚠ Location is switched off — not tracking</b>':
+       s.gpsLost?'<b style="color:#ff5050">⚠ GPS LOST — not tracking'+(s.powerSave?'. Turn battery saver off':'')+'</b>':
+       (age>15?'Waiting for GPS… stand still outside for a moment':`GPS good · ±${Math.round(s.acc)} m`)+
+       (s.powerSave?'<br><b style="color:#ffb020">⚠ Battery saver is on — GPS may stop</b>':''));
   } else $('#gpsInfo').textContent=st.me.wkg>0?'Tracks your route with GPS while switched on'+(NATIVE?', even with the screen off.':'. Keep this page open.'):'Add your weight in the You tab to see calories.';
   const ctl=$('#runCtl');
   const want= !on?'idle':(s.paused?'paused':'going');
