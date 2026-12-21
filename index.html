@@ -2046,6 +2046,16 @@ function importPlans(data){
     const secs=Math.round(+r.mins*60), km=+r.km, en={t,kind:'run',name:r.name||'Run',secs,workSecs:secs,km,kcal:runKcal(km,secs),splits:[],route:[],ex:[],chat:true};
     if(r.note) en.note=r.note; st.log.push(en); st.imported.push('run-'+r.id); logs++; });
   if(logs){ st.log.sort((a,b)=>b.t-a.t); save(); if($('#log')&&$('#log').classList.contains('on')) renderLog(); toast(logs+' entr'+(logs>1?'ies':'y')+' added from Claude'); }
+  // corrections to entries already in the log, from Claude chat: {id, t (entry time ms), km?, mins?, note?, name?}
+  let fixed=0;
+  ((data&&data.edits)||[]).forEach(x=>{ if(!x||!x.id||!x.t||st.imported.includes('edit-'+x.id)) return;
+    const en=st.log.find(s=>s.t===+x.t); if(!en) return;
+    if(+x.mins>0){ en.secs=Math.round(+x.mins*60); en.workSecs=en.secs; }
+    if(+x.km>0){ en.km=+x.km; en.splits=[]; }
+    if(en.kind==='run' && (+x.km>0||+x.mins>0)) en.kcal=runKcal(en.km,en.secs);
+    if(x.note) en.note=x.note; if(x.name) en.name=x.name;
+    st.imported.push('edit-'+x.id); fixed++; });
+  if(fixed){ save(); if($('#log')&&$('#log').classList.contains('on')) renderLog(); toast(fixed+' entr'+(fixed>1?'ies':'y')+' corrected from Claude'); }
   let meals=0;
   ((data&&data.food)||[]).forEach(f=>{ if(!f||!f.id||!f.date||!f.name||st.imported.includes('food-'+f.id)) return;
     (st.food[f.date]=st.food[f.date]||[]).push({id:'c'+f.id,meal:['b','l','d','s'].includes(f.meal)?f.meal:({breakfast:'b',lunch:'l',dinner:'d',snack:'s',snacks:'s'}[String(f.meal).toLowerCase()]||'s'),name:f.name,kcal:Math.round(+f.kcal||0),p:+f.p||0,g:+f.g||0,chat:true});

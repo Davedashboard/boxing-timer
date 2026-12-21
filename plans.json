@@ -1,1011 +1,1020 @@
 {
-  "plans": [
+ "plans": [
+  {
+   "id": "2026-12-12-chest-arms-shoulders",
+   "name": "📲 Sat 12 Dec — chest, arms & shoulders (skip 4 min first)",
+   "cfg": {
+    "work": 45,
+    "rest": 15,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 60,
+    "count": 10,
+    "focus": "chestarms"
+   },
+   "list": [
     {
-      "id": "2026-12-12-chest-arms-shoulders",
-      "name": "📲 Sat 12 Dec — chest, arms & shoulders (skip 4 min first)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 10,
-        "focus": "chestarms"
-      },
-      "list": [
-        {
-          "name": "Hex dumbbell press-ups"
-        },
-        {
-          "name": "Plank"
-        },
-        {
-          "name": "Dumbbell shoulder press",
-          "kg": 10
-        },
-        {
-          "name": "Weighted sit-ups",
-          "kg": 10
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Leg raises"
-        },
-        {
-          "name": "Dumbbell chest press",
-          "kg": 15
-        },
-        {
-          "name": "Russian twists",
-          "kg": 10
-        },
-        {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
-          "name": "Delt raises",
-          "kg": 7.5
-        }
-      ]
+     "name": "Hex dumbbell press-ups"
     },
     {
-      "id": "2026-12-14-back-shoulders-core-elbow-easy",
-      "name": "📲 Mon 14 Dec — back, shoulders & core, elbow-easy (after the swimming run)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 75,
-        "count": 10,
-        "focus": "core"
-      },
-      "list": [
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 12.5
-        },
-        {
-          "name": "Plank"
-        },
-        {
-          "name": "Single-arm reverse flyes",
-          "kg": 10
-        },
-        {
-          "name": "Weighted sit-ups",
-          "kg": 10
-        },
-        {
-          "name": "Delt raises",
-          "kg": 7.5
-        },
-        {
-          "name": "Russian twists",
-          "kg": 10
-        },
-        {
-          "name": "Single-arm dumbbell rows",
-          "kg": 12.5
-        },
-        {
-          "name": "Side plank"
-        },
-        {
-          "name": "Dumbbell shoulder press",
-          "kg": 10
-        },
-        {
-          "name": "Leg raises"
-        }
-      ]
+     "name": "Plank"
     },
     {
-      "id": "2026-12-15-lunch-arms",
-      "name": "📲 Tue 15 Dec — lunch arms, 20 min (2 min warm-up first)",
-      "cfg": {
-        "work": 30,
-        "rest": 10,
-        "ready": 10,
-        "sets": 4,
-        "order": "circuit",
-        "setRest": 45,
-        "count": 6,
-        "focus": "arms"
-      },
-      "list": [
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Hex dumbbell press-ups"
-        },
-        {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
-          "name": "Cross-body hammer curls",
-          "kg": 10,
-          "cat": "biceps"
-        },
-        {
-          "name": "Dumbbell chest press",
-          "kg": 15
-        },
-        {
-          "name": "Overhead tricep extension",
-          "kg": 10
-        }
-      ]
+     "name": "Dumbbell shoulder press",
+     "kg": 10
     },
     {
-      "id": "2026-12-16-legs-back-curls",
-      "name": "📲 Wed 16 Dec — legs, back & curls",
-      "cfg": {
-        "work": 45,
-        "rest": 20,
-        "ready": 10,
-        "sets": 1,
-        "order": "circuit",
-        "setRest": 0,
-        "count": 19,
-        "focus": "full"
-      },
-      "list": [
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Leg press",
-          "kg": 80,
-          "cat": "legs"
-        },
-        {
-          "name": "Dumbbell Romanian deadlift",
-          "kg": 20
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Dumbbell Romanian deadlift",
-          "kg": 20
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Dumbbell Romanian deadlift",
-          "kg": 20
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Dumbbell shrugs",
-          "kg": 15,
-          "cat": "back"
-        },
-        {
-          "name": "Calf raises",
-          "kg": 12.5
-        },
-        {
-          "name": "Dumbbell shrugs",
-          "kg": 15,
-          "cat": "back"
-        },
-        {
-          "name": "Calf raises",
-          "kg": 12.5
-        }
-      ]
+     "name": "Weighted sit-ups",
+     "kg": 10
     },
     {
-      "id": "2026-12-18-chest-arms-core",
-      "name": "📲 Fri 18 Dec — chest, arms & core (6 min skipping first)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 10,
-        "focus": "arms"
-      },
-      "list": [
-        {
-          "name": "Hex dumbbell press-ups"
-        },
-        {
-          "name": "Plank"
-        },
-        {
-          "name": "Dumbbell chest press",
-          "kg": 15
-        },
-        {
-          "name": "Weighted sit-ups",
-          "kg": 10
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Russian twists",
-          "kg": 10
-        },
-        {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
-          "name": "Leg raises"
-        },
-        {
-          "name": "Delt raises",
-          "kg": 7.5
-        },
-        {
-          "name": "Side plank"
-        }
-      ]
+     "name": "Hammer curls",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-19-back-shoulders",
-      "name": "📲 Sat 19 Dec — back & shoulders, 20 min, elbow-easy",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 6,
-        "focus": "upper"
-      },
-      "list": [
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 12.5
-        },
-        {
-          "name": "Dumbbell shoulder press",
-          "kg": 12.5
-        },
-        {
-          "name": "Single-arm reverse flyes",
-          "kg": 10
-        },
-        {
-          "name": "Dumbbell shrugs",
-          "kg": 15
-        },
-        {
-          "name": "Single-arm dumbbell rows",
-          "kg": 12.5
-        },
-        {
-          "name": "Delt raises",
-          "kg": 7.5
-        }
-      ]
+     "name": "Leg raises"
     },
     {
-      "id": "2026-12-18-chest-arms-shoulders",
-      "name": "📲 Fri 18 Dec — chest, arms & shoulders (skip 4 min first)",
-      "cfg": {
-        "work": 45,
-        "rest": 15,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 60,
-        "count": 8,
-        "focus": "chestarms"
-      },
-      "list": [
-        {
-          "name": "Hex dumbbell press-ups"
-        },
-        {
-          "name": "Dumbbell shoulder press",
-          "kg": 15
-        },
-        {
-          "name": "Hammer curls",
-          "kg": 12.5
-        },
-        {
-          "name": "Dumbbell chest press",
-          "kg": 15
-        },
-        {
-          "name": "Bent-over rows",
-          "kg": 15
-        },
-        {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
-          "name": "Delt raises",
-          "kg": 10
-        },
-        {
-          "name": "Press-ups"
-        }
-      ]
+     "name": "Dumbbell chest press",
+     "kg": 15
     },
     {
-      "id": "2026-12-19-full-body-legs",
-      "name": "📲 Sat 19 Dec — full body incl. legs, 60s / 10s × 3 (no cardio)",
-      "cfg": {
-        "work": 60,
-        "rest": 10,
-        "ready": 10,
-        "sets": 3,
-        "order": "circuit",
-        "setRest": 120,
-        "count": 12,
-        "focus": "full"
-      },
-      "list": [
-        {
-          "name": "Goblet squats",
-          "kg": 15
-        },
-        {
-          "name": "Hex dumbbell press-ups"
-        },
-        {
-          "name": "Plank"
-        },
-        {
-          "name": "Dumbbell Romanian deadlift",
-          "kg": 15
-        },
-        {
-          "name": "Dumbbell shoulder press",
-          "kg": 12.5
-        },
-        {
-          "name": "Weighted sit-ups",
-          "kg": 10
-        },
-        {
-          "name": "Reverse lunges",
-          "kg": 10
-        },
-        {
-          "name": "Bent-over dumbbell rows",
-          "kg": 15
-        },
-        {
-          "name": "Side plank"
-        },
-        {
-          "name": "Glute bridges",
-          "kg": 15
-        },
-        {
-          "name": "Lying tricep extensions",
-          "kg": 10
-        },
-        {
-          "name": "Russian twists",
-          "kg": 10
-        }
-      ]
+     "name": "Russian twists",
+     "kg": 10
+    },
+    {
+     "name": "Lying tricep extensions",
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "kg": 7.5
     }
-  ],
-  "log": [
+   ]
+  },
+  {
+   "id": "2026-12-14-back-shoulders-core-elbow-easy",
+   "name": "📲 Mon 14 Dec — back, shoulders & core, elbow-easy (after the swimming run)",
+   "cfg": {
+    "work": 45,
+    "rest": 15,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 75,
+    "count": 10,
+    "focus": "core"
+   },
+   "list": [
     {
-      "id": "2026-12-13-rest",
-      "date": "2026-12-13",
-      "kind": "rest",
-      "name": "Rest day",
-      "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
+     "name": "Bent-over dumbbell rows",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-16-gym",
-      "date": "2026-12-16",
-      "kind": "manual",
-      "name": "Gym — legs, back & curls",
-      "mins": 30,
-      "kcal": 170,
-      "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
+     "name": "Plank"
     },
     {
-      "id": "2026-12-17-muay-thai",
-      "date": "2026-12-17",
-      "kind": "manual",
-      "name": "Muay Thai class — circuit, pads & sparring",
-      "mins": 90,
-      "kcal": 700,
-      "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 × 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3–5. Stretching. Sparring 6–7 × 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
+     "name": "Single-arm reverse flyes",
+     "kg": 10
+    },
+    {
+     "name": "Weighted sit-ups",
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "kg": 7.5
+    },
+    {
+     "name": "Russian twists",
+     "kg": 10
+    },
+    {
+     "name": "Single-arm dumbbell rows",
+     "kg": 12.5
+    },
+    {
+     "name": "Side plank"
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "kg": 10
+    },
+    {
+     "name": "Leg raises"
     }
-  ],
-  "runs": [
+   ]
+  },
+  {
+   "id": "2026-12-15-lunch-arms",
+   "name": "📲 Tue 15 Dec — lunch arms, 20 min (2 min warm-up first)",
+   "cfg": {
+    "work": 30,
+    "rest": 10,
+    "ready": 10,
+    "sets": 4,
+    "order": "circuit",
+    "setRest": 45,
+    "count": 6,
+    "focus": "arms"
+   },
+   "list": [
     {
-      "id": "2026-12-14-run",
-      "date": "2026-12-14",
-      "time": "16:55",
-      "km": 4,
-      "mins": 20,
-      "note": "Logged from chat — tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
+     "name": "Hammer curls",
+     "kg": 12.5
+    },
+    {
+     "name": "Hex dumbbell press-ups"
+    },
+    {
+     "name": "Lying tricep extensions",
+     "kg": 10
+    },
+    {
+     "name": "Cross-body hammer curls",
+     "kg": 10,
+     "cat": "biceps"
+    },
+    {
+     "name": "Dumbbell chest press",
+     "kg": 15
+    },
+    {
+     "name": "Overhead tricep extension",
+     "kg": 10
     }
-  ],
-  "remove": [
-    "2026-12-13-back-core",
-    "2026-12-16-gym-legs-back",
-    "2026-12-16-gym-legs-chest-arms",
-    "2026-12-16-room2-back-biceps",
-    "2026-12-16-gym-legs-back-cardio",
-    "2026-12-16-room1-legpress-chinups",
-    "2026-12-16-room2-back-biceps-v2",
-    "2026-12-16-legpress-back-biceps",
-    "2026-12-16-curls-back-shoulders"
-  ],
-  "food": [
+   ]
+  },
+  {
+   "id": "2026-12-16-legs-back-curls",
+   "name": "📲 Wed 16 Dec — legs, back & curls",
+   "cfg": {
+    "work": 45,
+    "rest": 20,
+    "ready": 10,
+    "sets": 1,
+    "order": "circuit",
+    "setRest": 0,
+    "count": 19,
+    "focus": "full"
+   },
+   "list": [
     {
-      "id": "2026-12-15-tea",
-      "date": "2026-12-15",
-      "meal": "b",
-      "name": "Tea with milk (3 cups)",
-      "kcal": 60,
-      "p": 3.8,
-      "g": 750
+     "name": "Leg press",
+     "kg": 80,
+     "cat": "legs"
     },
     {
-      "id": "2026-12-15-porridge",
-      "date": "2026-12-15",
-      "meal": "b",
-      "name": "Porridge made with whole milk",
-      "kcal": 340,
-      "p": 14.4,
-      "g": 300
+     "name": "Leg press",
+     "kg": 80,
+     "cat": "legs"
     },
     {
-      "id": "2026-12-15-honey",
-      "date": "2026-12-15",
-      "meal": "b",
-      "name": "Honey",
-      "kcal": 30,
-      "p": 0,
-      "g": 10
+     "name": "Leg press",
+     "kg": 80,
+     "cat": "legs"
     },
     {
-      "id": "2026-12-15-tuna",
-      "date": "2026-12-15",
-      "meal": "l",
-      "name": "Tuna, 1 tin (drained)",
-      "kcal": 122,
-      "p": 28,
-      "g": 112
+     "name": "Dumbbell Romanian deadlift",
+     "kg": 20
     },
     {
-      "id": "2026-12-15-fish",
-      "date": "2026-12-15",
-      "meal": "l",
-      "name": "White fish fillets x2 (cooked, estimate)",
-      "kcal": 252,
-      "p": 55.2,
-      "g": 240
+     "name": "Hammer curls",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-15-salad",
-      "date": "2026-12-15",
-      "meal": "l",
-      "name": "Lettuce, red onion & tomato",
-      "kcal": 25,
-      "p": 1.2,
-      "g": 120
+     "name": "Dumbbell Romanian deadlift",
+     "kg": 20
     },
     {
-      "id": "2026-12-15-dressing",
-      "date": "2026-12-15",
-      "meal": "l",
-      "name": "Light salad dressing",
-      "kcal": 25,
-      "p": 0,
-      "g": 20
+     "name": "Hammer curls",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-15-dinner-chips",
-      "date": "2026-12-15",
-      "meal": "d",
-      "name": "Homemade chips, 1 large potato (estimate, incl. ~1 tbsp oil)",
-      "kcal": 350,
-      "p": 6,
-      "g": 220
+     "name": "Dumbbell Romanian deadlift",
+     "kg": 20
     },
     {
-      "id": "2026-12-15-dinner-corn",
-      "date": "2026-12-15",
-      "meal": "d",
-      "name": "Corn on the cob, 1 whole",
-      "kcal": 110,
-      "p": 4,
-      "g": 125
+     "name": "Hammer curls",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-15-dinner-chicken",
-      "date": "2026-12-15",
-      "meal": "d",
-      "name": "Chicken breast, extra large, Cajun seasoning (cooked, estimate)",
-      "kcal": 370,
-      "p": 68,
-      "g": 220
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
     },
     {
-      "id": "2026-12-15-dinner-sauces",
-      "date": "2026-12-15",
-      "meal": "d",
-      "name": "Low-cal sauces",
-      "kcal": 25,
-      "p": 0,
-      "g": 30
+     "name": "Goblet squats",
+     "kg": 15
     },
     {
-      "id": "2026-12-15-dinner-extra-oil",
-      "date": "2026-12-15",
-      "meal": "d",
-      "name": "Extra olive oil on the chips (~1 tbsp, estimate)",
-      "kcal": 120,
-      "p": 0,
-      "g": 14
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
     },
     {
-      "id": "2026-12-15-shortbread-1",
-      "date": "2026-12-15",
-      "meal": "s",
-      "name": "Homemade shortbread, 1 small piece (1/30 of batch)",
-      "kcal": 59,
-      "p": 0.6,
-      "g": 12
+     "name": "Goblet squats",
+     "kg": 15
     },
     {
-      "id": "2026-12-15-shortbread-1-topup",
-      "date": "2026-12-15",
-      "meal": "s",
-      "name": "Shortbread top-up (piece was 1/20 of batch, not 1/30)",
-      "kcal": 30,
-      "p": 0.3,
-      "g": 6
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
     },
     {
-      "id": "2026-12-16-lunch-tuna",
-      "date": "2026-12-16",
-      "meal": "l",
-      "name": "Tuna, 2 tins (drained)",
-      "kcal": 244,
-      "p": 56,
-      "g": 224
+     "name": "Goblet squats",
+     "kg": 15
     },
     {
-      "id": "2026-12-16-lunch-eggs",
-      "date": "2026-12-16",
-      "meal": "l",
-      "name": "Boiled eggs x2",
-      "kcal": 150,
-      "p": 13,
-      "g": 110
+     "name": "Dumbbell shrugs",
+     "kg": 15,
+     "cat": "back"
     },
     {
-      "id": "2026-12-16-lunch-cheese",
-      "date": "2026-12-16",
-      "meal": "l",
-      "name": "Grated cheese (estimate from photo)",
-      "kcal": 145,
-      "p": 9,
-      "g": 35
+     "name": "Calf raises",
+     "kg": 12.5
     },
     {
-      "id": "2026-12-16-lunch-salad",
-      "date": "2026-12-16",
-      "meal": "l",
-      "name": "Lettuce, red onion & tomato",
-      "kcal": 35,
-      "p": 1.5,
-      "g": 170
+     "name": "Dumbbell shrugs",
+     "kg": 15,
+     "cat": "back"
     },
     {
-      "id": "2026-12-16-breakfast-porridge",
-      "date": "2026-12-16",
-      "meal": "b",
-      "name": "Porridge made with whole milk",
-      "kcal": 340,
-      "p": 14.4,
-      "g": 300
-    },
-    {
-      "id": "2026-12-16-breakfast-tea",
-      "date": "2026-12-16",
-      "meal": "b",
-      "name": "Tea with milk (1 cup)",
-      "kcal": 20,
-      "p": 1.3,
-      "g": 250
-    },
-    {
-      "id": "2026-12-16-dinner-chicken",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Roast chicken, large portion (estimate)",
-      "kcal": 340,
-      "p": 54,
-      "g": 200
-    },
-    {
-      "id": "2026-12-16-dinner-roasties",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Roast potatoes, large portion (estimate)",
-      "kcal": 400,
-      "p": 6,
-      "g": 250
-    },
-    {
-      "id": "2026-12-16-dinner-broccoli",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Broccoli",
-      "kcal": 35,
-      "p": 3,
-      "g": 100
-    },
-    {
-      "id": "2026-12-16-dinner-carrots",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Carrots",
-      "kcal": 40,
-      "p": 0.7,
-      "g": 100
-    },
-    {
-      "id": "2026-12-16-dinner-gravy",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Homemade gravy from chicken juices (estimate)",
-      "kcal": 80,
-      "p": 2,
-      "g": 120
-    },
-    {
-      "id": "2026-12-16-dinner-seconds",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Roast dinner seconds, about half a plate (estimate)",
-      "kcal": 445,
-      "p": 33,
-      "g": 385
-    },
-    {
-      "id": "2026-12-16-dinner-seconds-correction",
-      "date": "2026-12-16",
-      "meal": "d",
-      "name": "Seconds correction (was a quarter portion, not half)",
-      "kcal": -221,
-      "p": -16.6,
-      "g": -192
-    },
-    {
-      "id": "2026-12-17-breakfast-porridge",
-      "date": "2026-12-17",
-      "meal": "b",
-      "name": "Porridge made with whole milk",
-      "kcal": 340,
-      "p": 14.4,
-      "g": 300
-    },
-    {
-      "id": "2026-12-17-tea",
-      "date": "2026-12-17",
-      "meal": "b",
-      "name": "Tea with milk (5 cups through the day)",
-      "kcal": 100,
-      "p": 6.5,
-      "g": 1250
-    },
-    {
-      "id": "2026-12-17-lunch-chicken",
-      "date": "2026-12-17",
-      "meal": "l",
-      "name": "Leftover roast chicken, ~100 g",
-      "kcal": 165,
-      "p": 31,
-      "g": 100
-    },
-    {
-      "id": "2026-12-17-lunch-tuna",
-      "date": "2026-12-17",
-      "meal": "l",
-      "name": "Tuna, 1 tin (drained)",
-      "kcal": 122,
-      "p": 28,
-      "g": 112
-    },
-    {
-      "id": "2026-12-17-lunch-salad",
-      "date": "2026-12-17",
-      "meal": "l",
-      "name": "Salad",
-      "kcal": 30,
-      "p": 1.2,
-      "g": 120
-    },
-    {
-      "id": "2026-12-17-lunch-cheese",
-      "date": "2026-12-17",
-      "meal": "l",
-      "name": "Cheese, a bit (estimate)",
-      "kcal": 120,
-      "p": 7,
-      "g": 30
-    },
-    {
-      "id": "2026-12-17-dinner-chicken",
-      "date": "2026-12-17",
-      "meal": "d",
-      "name": "Leftover roast chicken, ~100 g",
-      "kcal": 165,
-      "p": 31,
-      "g": 100
-    },
-    {
-      "id": "2026-12-17-dinner-pasta-pesto",
-      "date": "2026-12-17",
-      "meal": "d",
-      "name": "Pasta with pesto (estimate, ~100 g dry pasta)",
-      "kcal": 500,
-      "p": 14,
-      "g": 250
-    },
-    {
-      "id": "2026-12-17-snack-ricecake-pb",
-      "date": "2026-12-17",
-      "meal": "s",
-      "name": "Rice cake with peanut butter",
-      "kcal": 125,
-      "p": 5,
-      "g": 25
-    },
-    {
-      "id": "2026-12-17-snack-eggs",
-      "date": "2026-12-17",
-      "meal": "s",
-      "name": "Eggs x3",
-      "kcal": 215,
-      "p": 19,
-      "g": 165
-    },
-    {
-      "id": "2026-12-20-breakfast-ricekrispies",
-      "date": "2026-12-20",
-      "meal": "b",
-      "name": "Rice Krispies with whole milk & a little maple syrup",
-      "kcal": 280,
-      "p": 7,
-      "g": 215
-    },
-    {
-      "id": "2026-12-20-breakfast-teas",
-      "date": "2026-12-20",
-      "meal": "b",
-      "name": "Tea with semi-skimmed milk x2",
-      "kcal": 30,
-      "p": 2,
-      "g": 60
-    },
-    {
-      "id": "2026-12-20-breakfast-americano",
-      "date": "2026-12-20",
-      "meal": "b",
-      "name": "Americano, black",
-      "kcal": 5,
-      "p": 0,
-      "g": 250
-    },
-    {
-      "id": "2026-12-20-breakfast-cafe-roll",
-      "date": "2026-12-20",
-      "meal": "b",
-      "name": "Sausage, egg & bacon roll (café, estimate)",
-      "kcal": 600,
-      "p": 30,
-      "g": 220
+     "name": "Calf raises",
+     "kg": 12.5
     }
-  ],
-  "weigh": [
+   ]
+  },
+  {
+   "id": "2026-12-18-chest-arms-core",
+   "name": "📲 Fri 18 Dec — chest, arms & core (6 min skipping first)",
+   "cfg": {
+    "work": 45,
+    "rest": 15,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 60,
+    "count": 10,
+    "focus": "arms"
+   },
+   "list": [
     {
-      "id": "sheet-2026-07-13",
-      "date": "2026-07-13",
-      "kg": 83.3,
-      "fat": 23.4,
-      "vis": 8,
-      "bmi": 23.4
+     "name": "Hex dumbbell press-ups"
     },
     {
-      "id": "sheet-2026-07-15",
-      "date": "2026-07-15",
-      "kg": 80.8,
-      "fat": 27.6,
-      "vis": 9,
-      "bmi": 24.4
+     "name": "Plank"
     },
     {
-      "id": "sheet-2026-07-17",
-      "date": "2026-07-17",
-      "kg": 80.2,
-      "fat": 26.9,
-      "vis": 8,
-      "bmi": 24.2
+     "name": "Dumbbell chest press",
+     "kg": 15
     },
     {
-      "id": "sheet-2026-07-24",
-      "date": "2026-07-24",
-      "kg": 79.5,
-      "fat": 17.0,
-      "vis": 8,
-      "bmi": 24.0
+     "name": "Weighted sit-ups",
+     "kg": 10
     },
     {
-      "id": "sheet-2026-07-31",
-      "date": "2026-07-31",
-      "kg": 79.0,
-      "fat": 26.1,
-      "vis": 8,
-      "bmi": 23.8
+     "name": "Hammer curls",
+     "kg": 12.5
     },
     {
-      "id": "sheet-2026-08-07",
-      "date": "2026-08-07",
-      "kg": 78.2,
-      "fat": 25.4,
-      "vis": 8,
-      "bmi": 23.6
+     "name": "Russian twists",
+     "kg": 10
     },
     {
-      "id": "sheet-2026-08-14",
-      "date": "2026-08-14",
-      "kg": 78.0,
-      "fat": 15.4,
-      "vis": 5,
-      "bmi": 23.5
+     "name": "Lying tricep extensions",
+     "kg": 10
     },
     {
-      "id": "sheet-2026-08-21",
-      "date": "2026-08-21",
-      "kg": 77.9,
-      "fat": 17.4,
-      "vis": 5,
-      "bmi": 23.5
+     "name": "Leg raises"
     },
     {
-      "id": "sheet-2026-08-27",
-      "date": "2026-08-27",
-      "kg": 77.8,
-      "fat": 15.4,
-      "vis": 7,
-      "bmi": 23.5
+     "name": "Delt raises",
+     "kg": 7.5
     },
     {
-      "id": "sheet-2026-09-04",
-      "date": "2026-09-04",
-      "kg": 77.9,
-      "fat": 24.9,
-      "vis": 8,
-      "bmi": 23.5
-    },
-    {
-      "id": "sheet-2026-09-11",
-      "date": "2026-09-11",
-      "kg": 77.2,
-      "fat": 23.6,
-      "vis": 7,
-      "bmi": 23.3
-    },
-    {
-      "id": "sheet-2026-10-02",
-      "date": "2026-10-02",
-      "kg": 77.9,
-      "fat": 25.8,
-      "vis": 8,
-      "bmi": 23.5
-    },
-    {
-      "id": "sheet-2026-10-09",
-      "date": "2026-10-09",
-      "kg": 77.4,
-      "fat": 15.4,
-      "vis": 7,
-      "bmi": 23.4
-    },
-    {
-      "id": "sheet-2026-10-23",
-      "date": "2026-10-23",
-      "kg": 77.4,
-      "fat": 25.1,
-      "vis": 8,
-      "bmi": 23.4
-    },
-    {
-      "id": "sheet-2026-10-30",
-      "date": "2026-10-30",
-      "kg": 77.3,
-      "fat": 24.9,
-      "vis": 8,
-      "bmi": 23.3
-    },
-    {
-      "id": "sheet-2026-11-06",
-      "date": "2026-11-06",
-      "kg": 78.1,
-      "fat": 25.5,
-      "vis": 8,
-      "bmi": 23.4
-    },
-    {
-      "id": "sheet-2026-11-26",
-      "date": "2026-11-26",
-      "kg": 78.1,
-      "fat": 26.3,
-      "vis": 8,
-      "bmi": 23.6
-    },
-    {
-      "id": "sheet-2026-12-11",
-      "date": "2026-12-11",
-      "kg": 78.4,
-      "fat": 26.2,
-      "vis": 8,
-      "bmi": 23.7
+     "name": "Side plank"
     }
-  ]
+   ]
+  },
+  {
+   "id": "2026-12-19-back-shoulders",
+   "name": "📲 Sat 19 Dec — back & shoulders, 20 min, elbow-easy",
+   "cfg": {
+    "work": 45,
+    "rest": 15,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 60,
+    "count": 6,
+    "focus": "upper"
+   },
+   "list": [
+    {
+     "name": "Bent-over dumbbell rows",
+     "kg": 12.5
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "kg": 12.5
+    },
+    {
+     "name": "Single-arm reverse flyes",
+     "kg": 10
+    },
+    {
+     "name": "Dumbbell shrugs",
+     "kg": 15
+    },
+    {
+     "name": "Single-arm dumbbell rows",
+     "kg": 12.5
+    },
+    {
+     "name": "Delt raises",
+     "kg": 7.5
+    }
+   ]
+  },
+  {
+   "id": "2026-12-18-chest-arms-shoulders",
+   "name": "📲 Fri 18 Dec — chest, arms & shoulders (skip 4 min first)",
+   "cfg": {
+    "work": 45,
+    "rest": 15,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 60,
+    "count": 8,
+    "focus": "chestarms"
+   },
+   "list": [
+    {
+     "name": "Hex dumbbell press-ups"
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "kg": 15
+    },
+    {
+     "name": "Hammer curls",
+     "kg": 12.5
+    },
+    {
+     "name": "Dumbbell chest press",
+     "kg": 15
+    },
+    {
+     "name": "Bent-over rows",
+     "kg": 15
+    },
+    {
+     "name": "Lying tricep extensions",
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "kg": 10
+    },
+    {
+     "name": "Press-ups"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-19-full-body-legs",
+   "name": "📲 Sat 19 Dec — full body incl. legs, 60s / 10s × 3 (no cardio)",
+   "cfg": {
+    "work": 60,
+    "rest": 10,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 120,
+    "count": 12,
+    "focus": "full"
+   },
+   "list": [
+    {
+     "name": "Goblet squats",
+     "kg": 15
+    },
+    {
+     "name": "Hex dumbbell press-ups"
+    },
+    {
+     "name": "Plank"
+    },
+    {
+     "name": "Dumbbell Romanian deadlift",
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "kg": 12.5
+    },
+    {
+     "name": "Weighted sit-ups",
+     "kg": 10
+    },
+    {
+     "name": "Reverse lunges",
+     "kg": 10
+    },
+    {
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
+    },
+    {
+     "name": "Side plank"
+    },
+    {
+     "name": "Glute bridges",
+     "kg": 15
+    },
+    {
+     "name": "Lying tricep extensions",
+     "kg": 10
+    },
+    {
+     "name": "Russian twists",
+     "kg": 10
+    }
+   ]
+  }
+ ],
+ "log": [
+  {
+   "id": "2026-12-13-rest",
+   "date": "2026-12-13",
+   "kind": "rest",
+   "name": "Rest day",
+   "note": "Legs a bit sore, golfer's elbow a bit sore. Plan: run tomorrow at the boys' swimming, weights later in the day."
+  },
+  {
+   "id": "2026-12-16-gym",
+   "date": "2026-12-16",
+   "kind": "manual",
+   "name": "Gym — legs, back & curls",
+   "mins": 30,
+   "kcal": 170,
+   "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
+  },
+  {
+   "id": "2026-12-17-muay-thai",
+   "date": "2026-12-17",
+   "kind": "manual",
+   "name": "Muay Thai class — circuit, pads & sparring",
+   "mins": 90,
+   "kcal": 700,
+   "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 × 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3–5. Stretching. Sparring 6–7 × 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
+  }
+ ],
+ "runs": [
+  {
+   "id": "2026-12-14-run",
+   "date": "2026-12-14",
+   "time": "16:55",
+   "km": 4,
+   "mins": 20,
+   "note": "Logged from chat — tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
+  }
+ ],
+ "remove": [
+  "2026-12-13-back-core",
+  "2026-12-16-gym-legs-back",
+  "2026-12-16-gym-legs-chest-arms",
+  "2026-12-16-room2-back-biceps",
+  "2026-12-16-gym-legs-back-cardio",
+  "2026-12-16-room1-legpress-chinups",
+  "2026-12-16-room2-back-biceps-v2",
+  "2026-12-16-legpress-back-biceps",
+  "2026-12-16-curls-back-shoulders"
+ ],
+ "food": [
+  {
+   "id": "2026-12-15-tea",
+   "date": "2026-12-15",
+   "meal": "b",
+   "name": "Tea with milk (3 cups)",
+   "kcal": 60,
+   "p": 3.8,
+   "g": 750
+  },
+  {
+   "id": "2026-12-15-porridge",
+   "date": "2026-12-15",
+   "meal": "b",
+   "name": "Porridge made with whole milk",
+   "kcal": 340,
+   "p": 14.4,
+   "g": 300
+  },
+  {
+   "id": "2026-12-15-honey",
+   "date": "2026-12-15",
+   "meal": "b",
+   "name": "Honey",
+   "kcal": 30,
+   "p": 0,
+   "g": 10
+  },
+  {
+   "id": "2026-12-15-tuna",
+   "date": "2026-12-15",
+   "meal": "l",
+   "name": "Tuna, 1 tin (drained)",
+   "kcal": 122,
+   "p": 28,
+   "g": 112
+  },
+  {
+   "id": "2026-12-15-fish",
+   "date": "2026-12-15",
+   "meal": "l",
+   "name": "White fish fillets x2 (cooked, estimate)",
+   "kcal": 252,
+   "p": 55.2,
+   "g": 240
+  },
+  {
+   "id": "2026-12-15-salad",
+   "date": "2026-12-15",
+   "meal": "l",
+   "name": "Lettuce, red onion & tomato",
+   "kcal": 25,
+   "p": 1.2,
+   "g": 120
+  },
+  {
+   "id": "2026-12-15-dressing",
+   "date": "2026-12-15",
+   "meal": "l",
+   "name": "Light salad dressing",
+   "kcal": 25,
+   "p": 0,
+   "g": 20
+  },
+  {
+   "id": "2026-12-15-dinner-chips",
+   "date": "2026-12-15",
+   "meal": "d",
+   "name": "Homemade chips, 1 large potato (estimate, incl. ~1 tbsp oil)",
+   "kcal": 350,
+   "p": 6,
+   "g": 220
+  },
+  {
+   "id": "2026-12-15-dinner-corn",
+   "date": "2026-12-15",
+   "meal": "d",
+   "name": "Corn on the cob, 1 whole",
+   "kcal": 110,
+   "p": 4,
+   "g": 125
+  },
+  {
+   "id": "2026-12-15-dinner-chicken",
+   "date": "2026-12-15",
+   "meal": "d",
+   "name": "Chicken breast, extra large, Cajun seasoning (cooked, estimate)",
+   "kcal": 370,
+   "p": 68,
+   "g": 220
+  },
+  {
+   "id": "2026-12-15-dinner-sauces",
+   "date": "2026-12-15",
+   "meal": "d",
+   "name": "Low-cal sauces",
+   "kcal": 25,
+   "p": 0,
+   "g": 30
+  },
+  {
+   "id": "2026-12-15-dinner-extra-oil",
+   "date": "2026-12-15",
+   "meal": "d",
+   "name": "Extra olive oil on the chips (~1 tbsp, estimate)",
+   "kcal": 120,
+   "p": 0,
+   "g": 14
+  },
+  {
+   "id": "2026-12-15-shortbread-1",
+   "date": "2026-12-15",
+   "meal": "s",
+   "name": "Homemade shortbread, 1 small piece (1/30 of batch)",
+   "kcal": 59,
+   "p": 0.6,
+   "g": 12
+  },
+  {
+   "id": "2026-12-15-shortbread-1-topup",
+   "date": "2026-12-15",
+   "meal": "s",
+   "name": "Shortbread top-up (piece was 1/20 of batch, not 1/30)",
+   "kcal": 30,
+   "p": 0.3,
+   "g": 6
+  },
+  {
+   "id": "2026-12-16-lunch-tuna",
+   "date": "2026-12-16",
+   "meal": "l",
+   "name": "Tuna, 2 tins (drained)",
+   "kcal": 244,
+   "p": 56,
+   "g": 224
+  },
+  {
+   "id": "2026-12-16-lunch-eggs",
+   "date": "2026-12-16",
+   "meal": "l",
+   "name": "Boiled eggs x2",
+   "kcal": 150,
+   "p": 13,
+   "g": 110
+  },
+  {
+   "id": "2026-12-16-lunch-cheese",
+   "date": "2026-12-16",
+   "meal": "l",
+   "name": "Grated cheese (estimate from photo)",
+   "kcal": 145,
+   "p": 9,
+   "g": 35
+  },
+  {
+   "id": "2026-12-16-lunch-salad",
+   "date": "2026-12-16",
+   "meal": "l",
+   "name": "Lettuce, red onion & tomato",
+   "kcal": 35,
+   "p": 1.5,
+   "g": 170
+  },
+  {
+   "id": "2026-12-16-breakfast-porridge",
+   "date": "2026-12-16",
+   "meal": "b",
+   "name": "Porridge made with whole milk",
+   "kcal": 340,
+   "p": 14.4,
+   "g": 300
+  },
+  {
+   "id": "2026-12-16-breakfast-tea",
+   "date": "2026-12-16",
+   "meal": "b",
+   "name": "Tea with milk (1 cup)",
+   "kcal": 20,
+   "p": 1.3,
+   "g": 250
+  },
+  {
+   "id": "2026-12-16-dinner-chicken",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Roast chicken, large portion (estimate)",
+   "kcal": 340,
+   "p": 54,
+   "g": 200
+  },
+  {
+   "id": "2026-12-16-dinner-roasties",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Roast potatoes, large portion (estimate)",
+   "kcal": 400,
+   "p": 6,
+   "g": 250
+  },
+  {
+   "id": "2026-12-16-dinner-broccoli",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Broccoli",
+   "kcal": 35,
+   "p": 3,
+   "g": 100
+  },
+  {
+   "id": "2026-12-16-dinner-carrots",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Carrots",
+   "kcal": 40,
+   "p": 0.7,
+   "g": 100
+  },
+  {
+   "id": "2026-12-16-dinner-gravy",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Homemade gravy from chicken juices (estimate)",
+   "kcal": 80,
+   "p": 2,
+   "g": 120
+  },
+  {
+   "id": "2026-12-16-dinner-seconds",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Roast dinner seconds, about half a plate (estimate)",
+   "kcal": 445,
+   "p": 33,
+   "g": 385
+  },
+  {
+   "id": "2026-12-16-dinner-seconds-correction",
+   "date": "2026-12-16",
+   "meal": "d",
+   "name": "Seconds correction (was a quarter portion, not half)",
+   "kcal": -221,
+   "p": -16.6,
+   "g": -192
+  },
+  {
+   "id": "2026-12-17-breakfast-porridge",
+   "date": "2026-12-17",
+   "meal": "b",
+   "name": "Porridge made with whole milk",
+   "kcal": 340,
+   "p": 14.4,
+   "g": 300
+  },
+  {
+   "id": "2026-12-17-tea",
+   "date": "2026-12-17",
+   "meal": "b",
+   "name": "Tea with milk (5 cups through the day)",
+   "kcal": 100,
+   "p": 6.5,
+   "g": 1250
+  },
+  {
+   "id": "2026-12-17-lunch-chicken",
+   "date": "2026-12-17",
+   "meal": "l",
+   "name": "Leftover roast chicken, ~100 g",
+   "kcal": 165,
+   "p": 31,
+   "g": 100
+  },
+  {
+   "id": "2026-12-17-lunch-tuna",
+   "date": "2026-12-17",
+   "meal": "l",
+   "name": "Tuna, 1 tin (drained)",
+   "kcal": 122,
+   "p": 28,
+   "g": 112
+  },
+  {
+   "id": "2026-12-17-lunch-salad",
+   "date": "2026-12-17",
+   "meal": "l",
+   "name": "Salad",
+   "kcal": 30,
+   "p": 1.2,
+   "g": 120
+  },
+  {
+   "id": "2026-12-17-lunch-cheese",
+   "date": "2026-12-17",
+   "meal": "l",
+   "name": "Cheese, a bit (estimate)",
+   "kcal": 120,
+   "p": 7,
+   "g": 30
+  },
+  {
+   "id": "2026-12-17-dinner-chicken",
+   "date": "2026-12-17",
+   "meal": "d",
+   "name": "Leftover roast chicken, ~100 g",
+   "kcal": 165,
+   "p": 31,
+   "g": 100
+  },
+  {
+   "id": "2026-12-17-dinner-pasta-pesto",
+   "date": "2026-12-17",
+   "meal": "d",
+   "name": "Pasta with pesto (estimate, ~100 g dry pasta)",
+   "kcal": 500,
+   "p": 14,
+   "g": 250
+  },
+  {
+   "id": "2026-12-17-snack-ricecake-pb",
+   "date": "2026-12-17",
+   "meal": "s",
+   "name": "Rice cake with peanut butter",
+   "kcal": 125,
+   "p": 5,
+   "g": 25
+  },
+  {
+   "id": "2026-12-17-snack-eggs",
+   "date": "2026-12-17",
+   "meal": "s",
+   "name": "Eggs x3",
+   "kcal": 215,
+   "p": 19,
+   "g": 165
+  },
+  {
+   "id": "2026-12-20-breakfast-ricekrispies",
+   "date": "2026-12-20",
+   "meal": "b",
+   "name": "Rice Krispies with whole milk & a little maple syrup",
+   "kcal": 280,
+   "p": 7,
+   "g": 215
+  },
+  {
+   "id": "2026-12-20-breakfast-teas",
+   "date": "2026-12-20",
+   "meal": "b",
+   "name": "Tea with semi-skimmed milk x2",
+   "kcal": 30,
+   "p": 2,
+   "g": 60
+  },
+  {
+   "id": "2026-12-20-breakfast-americano",
+   "date": "2026-12-20",
+   "meal": "b",
+   "name": "Americano, black",
+   "kcal": 5,
+   "p": 0,
+   "g": 250
+  },
+  {
+   "id": "2026-12-20-breakfast-cafe-roll",
+   "date": "2026-12-20",
+   "meal": "b",
+   "name": "Sausage, egg & bacon roll (café, estimate)",
+   "kcal": 600,
+   "p": 30,
+   "g": 220
+  }
+ ],
+ "weigh": [
+  {
+   "id": "sheet-2026-07-13",
+   "date": "2026-07-13",
+   "kg": 83.3,
+   "fat": 23.4,
+   "vis": 8,
+   "bmi": 23.4
+  },
+  {
+   "id": "sheet-2026-07-15",
+   "date": "2026-07-15",
+   "kg": 80.8,
+   "fat": 27.6,
+   "vis": 9,
+   "bmi": 24.4
+  },
+  {
+   "id": "sheet-2026-07-17",
+   "date": "2026-07-17",
+   "kg": 80.2,
+   "fat": 26.9,
+   "vis": 8,
+   "bmi": 24.2
+  },
+  {
+   "id": "sheet-2026-07-24",
+   "date": "2026-07-24",
+   "kg": 79.5,
+   "fat": 17.0,
+   "vis": 8,
+   "bmi": 24.0
+  },
+  {
+   "id": "sheet-2026-07-31",
+   "date": "2026-07-31",
+   "kg": 79.0,
+   "fat": 26.1,
+   "vis": 8,
+   "bmi": 23.8
+  },
+  {
+   "id": "sheet-2026-08-07",
+   "date": "2026-08-07",
+   "kg": 78.2,
+   "fat": 25.4,
+   "vis": 8,
+   "bmi": 23.6
+  },
+  {
+   "id": "sheet-2026-08-14",
+   "date": "2026-08-14",
+   "kg": 78.0,
+   "fat": 15.4,
+   "vis": 5,
+   "bmi": 23.5
+  },
+  {
+   "id": "sheet-2026-08-21",
+   "date": "2026-08-21",
+   "kg": 77.9,
+   "fat": 17.4,
+   "vis": 5,
+   "bmi": 23.5
+  },
+  {
+   "id": "sheet-2026-08-27",
+   "date": "2026-08-27",
+   "kg": 77.8,
+   "fat": 15.4,
+   "vis": 7,
+   "bmi": 23.5
+  },
+  {
+   "id": "sheet-2026-09-04",
+   "date": "2026-09-04",
+   "kg": 77.9,
+   "fat": 24.9,
+   "vis": 8,
+   "bmi": 23.5
+  },
+  {
+   "id": "sheet-2026-09-11",
+   "date": "2026-09-11",
+   "kg": 77.2,
+   "fat": 23.6,
+   "vis": 7,
+   "bmi": 23.3
+  },
+  {
+   "id": "sheet-2026-10-02",
+   "date": "2026-10-02",
+   "kg": 77.9,
+   "fat": 25.8,
+   "vis": 8,
+   "bmi": 23.5
+  },
+  {
+   "id": "sheet-2026-10-09",
+   "date": "2026-10-09",
+   "kg": 77.4,
+   "fat": 15.4,
+   "vis": 7,
+   "bmi": 23.4
+  },
+  {
+   "id": "sheet-2026-10-23",
+   "date": "2026-10-23",
+   "kg": 77.4,
+   "fat": 25.1,
+   "vis": 8,
+   "bmi": 23.4
+  },
+  {
+   "id": "sheet-2026-10-30",
+   "date": "2026-10-30",
+   "kg": 77.3,
+   "fat": 24.9,
+   "vis": 8,
+   "bmi": 23.3
+  },
+  {
+   "id": "sheet-2026-11-06",
+   "date": "2026-11-06",
+   "kg": 78.1,
+   "fat": 25.5,
+   "vis": 8,
+   "bmi": 23.4
+  },
+  {
+   "id": "sheet-2026-11-26",
+   "date": "2026-11-26",
+   "kg": 78.1,
+   "fat": 26.3,
+   "vis": 8,
+   "bmi": 23.6
+  },
+  {
+   "id": "sheet-2026-12-11",
+   "date": "2026-12-11",
+   "kg": 78.4,
+   "fat": 26.2,
+   "vis": 8,
+   "bmi": 23.7
+  }
+ ],
+ "edits": [
+  {
+   "id": "2026-12-21-run-fix",
+   "t": 1797854976957,
+   "km": 5,
+   "mins": 24.83,
+   "note": "Corrected from chat: GPS was slow to lock at the start, so the tracker read 4.53 km in 25:00. Actual about 5 km in just under 25 min (24:50)."
+  }
+ ]
 }
