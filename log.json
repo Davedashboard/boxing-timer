@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T20:24:24.866Z",
+ "updated": "2026-12-21T20:24:29.703Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -570,8 +570,8 @@
    ]
   },
   "2026-12-21": {
-   "kcal": 264,
-   "protein": 13,
+   "kcal": 479,
+   "protein": 32,
    "burnEveryday": 2070,
    "burnWorkouts": 388,
    "items": [
@@ -581,6 +581,13 @@
      "kcal": 264,
      "p": 13.1,
      "g": 290
+    },
+    {
+     "meal": "Lunch",
+     "name": "Egg (large)",
+     "kcal": 215,
+     "p": 18.9,
+     "g": 150
     }
    ]
   }
