@@ -398,6 +398,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
             return "asking"
         }
         @JavascriptInterface fun runPause() { RunService.pause() }
+        @JavascriptInterface fun runGoNow() { RunService.goNow() }
         @JavascriptInterface fun runResume() { RunService.resume() }
         @JavascriptInterface fun runStop() { main.post { RunService.stop(this@MainActivity) } }
         @JavascriptInterface fun runState(from: Int): String = RunService.state(from)

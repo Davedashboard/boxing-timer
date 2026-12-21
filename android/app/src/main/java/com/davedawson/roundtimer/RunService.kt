@@ -47,6 +47,9 @@ class RunService : Service(), LocationListener {
         @Volatile var powerSave = false
         @Volatile var locationOn = true
         @Volatile var lostCount = 0             // goes up each time a dropout starts
+        @Volatile var waiting = false           // started, but holding the clock until GPS locks on
+        @Volatile var waitSince = 0L
+        const val LOCK_ACC = 25.0               // accuracy (m) good enough to start the clock
 
         const val LOST_AFTER_MS = 20_000L       // no fix for this long mid-run = lost
         const val FIRST_FIX_GRACE_MS = 30_000L  // allowed at the start to get the first fix
@@ -61,12 +64,19 @@ class RunService : Service(), LocationListener {
             startedAt = System.currentTimeMillis(); pausedTotal = 0; pausedAt = 0; segment = 0
             lastFix = 0; lastAcc = -1.0
             gpsLost = false; powerSave = false; locationOn = true; lostCount = 0
+            waiting = true; waitSince = startedAt
             val i = Intent(ctx, RunService::class.java)
             if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
         }
 
+        /** Start the clock now without waiting for a good GPS lock. */
+        fun goNow() {
+            if (!active || !waiting) return
+            waiting = false; startedAt = System.currentTimeMillis()
+        }
+
         fun pause() {
-            if (!active || paused) return
+            if (!active || paused || waiting) return
             paused = true; pausedAt = System.currentTimeMillis()
         }
 
@@ -89,6 +99,7 @@ class RunService : Service(), LocationListener {
             o.put("startedAt", startedAt); o.put("pausedTotal", pausedTotal); o.put("pausedAt", pausedAt)
             o.put("lastFix", lastFix); o.put("acc", lastAcc)
             o.put("gpsLost", gpsLost); o.put("powerSave", powerSave); o.put("locOn", locationOn); o.put("lostCount", lostCount)
+            o.put("waiting", waiting); o.put("waitSince", waitSince)
             val arr = JSONArray()
             synchronized(points) {
                 o.put("count", points.size)
@@ -179,6 +190,11 @@ class RunService : Service(), LocationListener {
         if (powerSave && !warnedSaver) { warnedSaver = true; alarm(2) }
         if (!powerSave) warnedSaver = false
         if (paused) return
+        if (waiting) {
+            if (!locationOn) { if (now - lastWarn > REPEAT_MS) { lastWarn = now; alarm(3) } ; setNote("⚠ Location is switched off", "Turn location on to start your run") }
+            else setNote("Waiting for GPS…", if (powerSave) "Battery saver is on — turn it off" else "Your run starts when GPS locks on")
+            return
+        }
 
         val lost = if (lastFix == 0L) now - startedAt > FIRST_FIX_GRACE_MS
                    else now - lastFix > LOST_AFTER_MS
@@ -228,7 +244,14 @@ class RunService : Service(), LocationListener {
     override fun onLocationChanged(loc: Location) {
         lastFix = System.currentTimeMillis()
         lastAcc = if (loc.hasAccuracy()) loc.accuracy.toDouble() else -1.0
-        if (!active || paused) return
+        if (!active) return
+        if (waiting) {
+            if (lastAcc < 0 || lastAcc > LOCK_ACC) return
+            // locked on: start the clock from this fix
+            waiting = false; startedAt = System.currentTimeMillis(); gpsLost = false
+            chirp()
+        }
+        if (paused) return
         // With the screen off, phones often hold fixes back and hand them over in a batch.
         // Keep those (they are real points on the route) - only skip cached fixes from before the run,
         // and anything not newer than the last point we stored.
