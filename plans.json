@@ -476,7 +476,7 @@
    "name": "Gym — chest, back, shoulders & arms",
    "mins": 40,
    "kcal": 225,
-   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging leg raises 3 × 12. Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; time and calories are estimates. Logged from chat."
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; time and calories are estimates. Logged from chat."
   }
  ],
  "runs": [
@@ -1078,6 +1078,11 @@
    "km": 5,
    "mins": 24.83,
    "note": "Corrected from chat: GPS was slow to lock at the start, so the tracker read 4.53 km in 25:00. Actual about 5 km in just under 25 min (24:50)."
+  },
+  {
+   "id": "2026-12-22-gym-knee-raises",
+   "t": 1797940800000,
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; time and calories are estimates. Logged from chat."
   }
  ]
 }
