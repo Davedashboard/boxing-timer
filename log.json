@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T17:36:48.523Z",
+ "updated": "2026-12-22T18:01:00.789Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -592,7 +592,7 @@
    ]
   }
  },
- "count": 16,
+ "count": 17,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -619,6 +619,62 @@
   "Press-ups": 15
  },
  "entries": [
+  {
+   "when": "2026-12-22T18:00:57.763Z",
+   "t": 1797962457763,
+   "kind": "timer",
+   "name": "Core & cardio",
+   "mins": 24.2,
+   "workMins": 19.5,
+   "kcal": 131,
+   "ex": [
+    {
+     "name": "Plank",
+     "sets": 3,
+     "secs": 180
+    },
+    {
+     "name": "Hammer curls",
+     "sets": 3,
+     "secs": 90,
+     "kg": 12.5
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 180,
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Side plank",
+     "sets": 3,
+     "secs": 180
+    },
+    {
+     "name": "Weighted sit-ups",
+     "sets": 3,
+     "secs": 180,
+     "kg": 6
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Leg raises",
+     "sets": 3,
+     "secs": 180
+    }
+   ]
+  },
   {
    "when": "2026-12-21T12:09:36.957Z",
    "t": 1797854976957,
