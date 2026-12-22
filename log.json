@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:03:30.072Z",
+ "updated": "2026-12-22T18:03:39.345Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -627,6 +627,7 @@
    "mins": 24.2,
    "workMins": 19.5,
    "kcal": 131,
+   "rating": "Good",
    "ex": [
     {
      "name": "Plank",
