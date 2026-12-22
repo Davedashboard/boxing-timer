@@ -923,6 +923,15 @@
    "kcal": 120,
    "p": 28,
    "g": 112
+  },
+  {
+   "id": "2026-12-22-snack-grahams-pouch",
+   "date": "2026-12-22",
+   "meal": "s",
+   "name": "Graham's protein pouch",
+   "kcal": 180,
+   "p": 25,
+   "g": 200
   }
  ],
  "weigh": [
