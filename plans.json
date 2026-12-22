@@ -860,6 +860,60 @@
    "kcal": 600,
    "p": 30,
    "g": 220
+  },
+  {
+   "id": "2026-12-22-breakfast-porridge",
+   "date": "2026-12-22",
+   "meal": "b",
+   "name": "Porridge (estimate)",
+   "kcal": 250,
+   "p": 9,
+   "g": 250
+  },
+  {
+   "id": "2026-12-22-lunch-toast",
+   "date": "2026-12-22",
+   "meal": "l",
+   "name": "Toast, ~3 slices (estimate)",
+   "kcal": 270,
+   "p": 9,
+   "g": 110
+  },
+  {
+   "id": "2026-12-22-lunch-eggs",
+   "date": "2026-12-22",
+   "meal": "l",
+   "name": "Eggs x2 with a bit of butter",
+   "kcal": 180,
+   "p": 13,
+   "g": 115
+  },
+  {
+   "id": "2026-12-22-lunch-tortilla",
+   "date": "2026-12-22",
+   "meal": "l",
+   "name": "Lidl Spanish tortilla, ~2/5 (estimate)",
+   "kcal": 300,
+   "p": 10,
+   "g": 200
+  },
+  {
+   "id": "2026-12-22-snack-crisps",
+   "date": "2026-12-22",
+   "meal": "s",
+   "name": "Crisps: a few Walkers, Wotsits & Quavers (estimate)",
+   "kcal": 150,
+   "p": 2,
+   "g": 28
+  },
+  {
+   "id": "2026-12-22-dinner-tuna",
+   "date": "2026-12-22",
+   "meal": "d",
+   "name": "Tuna, 1 tin (drained)",
+   "kcal": 120,
+   "p": 28,
+   "g": 112
   }
  ],
  "weigh": [
