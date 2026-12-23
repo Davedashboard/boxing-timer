@@ -986,6 +986,15 @@
    "kcal": 555,
    "p": 37,
    "g": 350
+  },
+  {
+   "id": "2026-12-23-lunch-italian-sausage",
+   "date": "2026-12-23",
+   "meal": "l",
+   "name": "Homemade Italian sausage, oven-cooked, ~150 g (estimate)",
+   "kcal": 390,
+   "p": 27,
+   "g": 150
   }
  ],
  "weigh": [
