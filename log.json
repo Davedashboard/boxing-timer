@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:03:39.345Z",
+ "updated": "2026-12-23T15:42:41.651Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -590,9 +590,122 @@
      "g": 150
     }
    ]
+  },
+  "2026-12-22": {
+   "kcal": 1450,
+   "protein": 96,
+   "burnEveryday": 2070,
+   "burnWorkouts": 356,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge (estimate)",
+     "kcal": 250,
+     "p": 9,
+     "g": 250
+    },
+    {
+     "meal": "Lunch",
+     "name": "Toast, ~3 slices (estimate)",
+     "kcal": 270,
+     "p": 9,
+     "g": 110
+    },
+    {
+     "meal": "Lunch",
+     "name": "Eggs x2 with a bit of butter",
+     "kcal": 180,
+     "p": 13,
+     "g": 115
+    },
+    {
+     "meal": "Lunch",
+     "name": "Lidl Spanish tortilla, ~2/5 (estimate)",
+     "kcal": 300,
+     "p": 10,
+     "g": 200
+    },
+    {
+     "meal": "Snacks",
+     "name": "Crisps: a few Walkers, Wotsits & Quavers (estimate)",
+     "kcal": 150,
+     "p": 2,
+     "g": 28
+    },
+    {
+     "meal": "Dinner",
+     "name": "Tuna, 1 tin (drained)",
+     "kcal": 120,
+     "p": 28,
+     "g": 112
+    },
+    {
+     "meal": "Snacks",
+     "name": "Graham's protein pouch",
+     "kcal": 180,
+     "p": 25,
+     "g": 200
+    }
+   ]
+  },
+  "2026-12-23": {
+   "kcal": 1645,
+   "protein": 98,
+   "burnEveryday": 2070,
+   "burnWorkouts": 0,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge, big bowl with whole milk (estimate)",
+     "kcal": 420,
+     "p": 17,
+     "g": 360
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with semi-skimmed milk x2",
+     "kcal": 30,
+     "p": 2,
+     "g": 60
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Americano, black x2",
+     "kcal": 10,
+     "g": 500
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Eggs x2",
+     "kcal": 145,
+     "p": 13,
+     "g": 100
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Homemade sourdough, ~1/2 slice with a little butter (estimate)",
+     "kcal": 95,
+     "p": 2,
+     "g": 30
+    },
+    {
+     "meal": "Lunch",
+     "name": "Egg fried rice with beef, tuna, peas & broccoli stem, half the batch (estimate)",
+     "kcal": 555,
+     "p": 37,
+     "g": 350
+    },
+    {
+     "meal": "Lunch",
+     "name": "Homemade Italian sausage, oven-cooked, ~150 g (estimate)",
+     "kcal": 390,
+     "p": 27,
+     "g": 150
+    }
+   ]
   }
  },
- "count": 17,
+ "count": 18,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -675,6 +788,16 @@
      "secs": 180
     }
    ]
+  },
+  {
+   "when": "2026-12-22T12:00:00.000Z",
+   "t": 1797940800000,
+   "kind": "manual",
+   "name": "Gym — chest, back, shoulders & arms",
+   "mins": 45,
+   "workMins": 45,
+   "kcal": 225,
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; about 45 min; calories are an estimate. Logged from chat."
   },
   {
    "when": "2026-12-21T12:09:36.957Z",
