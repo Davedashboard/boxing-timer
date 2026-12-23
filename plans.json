@@ -932,6 +932,60 @@
    "kcal": 180,
    "p": 25,
    "g": 200
+  },
+  {
+   "id": "2026-12-23-breakfast-porridge",
+   "date": "2026-12-23",
+   "meal": "b",
+   "name": "Porridge, big bowl with whole milk (estimate)",
+   "kcal": 420,
+   "p": 17,
+   "g": 360
+  },
+  {
+   "id": "2026-12-23-breakfast-teas",
+   "date": "2026-12-23",
+   "meal": "b",
+   "name": "Tea with semi-skimmed milk x2",
+   "kcal": 30,
+   "p": 2,
+   "g": 60
+  },
+  {
+   "id": "2026-12-23-breakfast-americanos",
+   "date": "2026-12-23",
+   "meal": "b",
+   "name": "Americano, black x2",
+   "kcal": 10,
+   "p": 0,
+   "g": 500
+  },
+  {
+   "id": "2026-12-23-breakfast-eggs",
+   "date": "2026-12-23",
+   "meal": "b",
+   "name": "Eggs x2",
+   "kcal": 145,
+   "p": 13,
+   "g": 100
+  },
+  {
+   "id": "2026-12-23-breakfast-sourdough",
+   "date": "2026-12-23",
+   "meal": "b",
+   "name": "Homemade sourdough, ~1/2 slice with a little butter (estimate)",
+   "kcal": 95,
+   "p": 2,
+   "g": 30
+  },
+  {
+   "id": "2026-12-23-lunch-beef-fried-rice",
+   "date": "2026-12-23",
+   "meal": "l",
+   "name": "Egg fried rice with beef, tuna, peas & broccoli stem, half the batch (estimate)",
+   "kcal": 555,
+   "p": 37,
+   "g": 350
   }
  ],
  "weigh": [
