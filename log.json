@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:42:41.651Z",
+ "updated": "2026-12-24T07:05:05.601Z",
  "me": {
   "weightKg": 77.6,
   "goalKg": 76,
@@ -649,8 +649,8 @@
    ]
   },
   "2026-12-23": {
-   "kcal": 1645,
-   "protein": 98,
+   "kcal": 1705,
+   "protein": 112,
    "burnEveryday": 2070,
    "burnWorkouts": 0,
    "items": [
@@ -701,6 +701,13 @@
      "kcal": 390,
      "p": 27,
      "g": 150
+    },
+    {
+     "meal": "Lunch",
+     "name": "Tuna, other half of the tin (ate the whole tin on the side)",
+     "kcal": 60,
+     "p": 14,
+     "g": 56
     }
    ]
   }
