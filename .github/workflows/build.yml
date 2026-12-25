@@ -39,6 +39,7 @@ jobs:
           path: RoundTimer.apk
 
       - name: Publish to "latest" release (open this on your phone to install)
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

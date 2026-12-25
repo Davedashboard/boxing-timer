@@ -12,6 +12,7 @@ import android.content.pm.ServiceInfo
 import android.location.Location
 import android.location.LocationListener
 import android.location.LocationManager
+import android.location.LocationRequest
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Build
@@ -50,6 +51,9 @@ class RunService : Service(), LocationListener {
         @Volatile var waiting = false           // started, but holding the clock until GPS locks on
         @Volatile var waitSince = 0L
         const val LOCK_ACC = 25.0               // accuracy (m) good enough to start the clock
+
+        const val USABLE_ACC = 35.0             // the page ignores anything rougher than this
+        const val FUSED_ACC = 20.0              // stricter for stand-in fixes
 
         const val LOST_AFTER_MS = 20_000L       // no fix for this long mid-run = lost
         const val FIRST_FIX_GRACE_MS = 30_000L  // allowed at the start to get the first fix
@@ -116,6 +120,7 @@ class RunService : Service(), LocationListener {
     private var wake: PowerManager.WakeLock? = null
     private val handler = Handler(Looper.getMainLooper())
     private var lastWarn = 0L
+    private var lastGps = 0L   // when satellite GPS last gave a usable fix
     private var warnedSaver = false
     private var openIntent: PendingIntent? = null
     private val watchdog = object : Runnable {
@@ -153,16 +158,31 @@ class RunService : Service(), LocationListener {
         }
         try {
             lm.removeUpdates(this)
-            // Fused (GPS + wifi/cell assist) holds a fix better between buildings; fall back to raw GPS
-            val provider = if (Build.VERSION.SDK_INT >= 31 && lm.hasProvider(LocationManager.FUSED_PROVIDER))
-                LocationManager.FUSED_PROVIDER else LocationManager.GPS_PROVIDER
-            lm.requestLocationUpdates(provider, 1000L, 0f, this, Looper.getMainLooper())
+            // Satellite GPS measures the run. The fused provider (GPS + wifi + sensors) only covers for it when
+            // GPS goes quiet, and must be asked for high accuracy or it settles for sparse wifi/cell positions.
+            listen(LocationManager.GPS_PROVIDER)
+            if (Build.VERSION.SDK_INT >= 31) listen(LocationManager.FUSED_PROVIDER)
         } catch (e: Exception) {
         }
         handler.removeCallbacks(watchdog)
         warnedSaver = false; lastWarn = 0
         handler.postDelayed(watchdog, 3000)
         return START_STICKY
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun listen(provider: String) {
+        try {
+            if (!lm.allProviders.contains(provider)) return
+            if (Build.VERSION.SDK_INT >= 31) {
+                val req = LocationRequest.Builder(1000L)
+                    .setQuality(LocationRequest.QUALITY_HIGH_ACCURACY)
+                    .setMinUpdateIntervalMillis(500L)
+                    .setMaxUpdateDelayMillis(0L)   // don't batch
+                    .build()
+                lm.requestLocationUpdates(provider, req, mainExecutor, this)
+            } else lm.requestLocationUpdates(provider, 1000L, 0f, this, Looper.getMainLooper())
+        } catch (e: Exception) {}
     }
 
     private fun buildNote(title: String, text: String): Notification =
@@ -242,8 +262,17 @@ class RunService : Service(), LocationListener {
     }
 
     override fun onLocationChanged(loc: Location) {
-        lastFix = System.currentTimeMillis()
-        lastAcc = if (loc.hasAccuracy()) loc.accuracy.toDouble() else -1.0
+        val now = System.currentTimeMillis()
+        val acc = if (loc.hasAccuracy()) loc.accuracy.toDouble() else -1.0
+        if (loc.provider == LocationManager.GPS_PROVIDER) {
+            if (acc in 0.0..USABLE_ACC) lastGps = now
+        } else {
+            // stand-in only: ignore while GPS is working, while it is still warming up, or if it's a rough guess
+            val quietSince = maxOf(lastGps, if (waiting) waitSince + 15_000L else startedAt)
+            if (now - quietSince < 5_000L || acc < 0 || acc > FUSED_ACC) return
+        }
+        lastFix = now
+        lastAcc = acc
         if (!active) return
         if (waiting) {
             if (lastAcc < 0 || lastAcc > LOCK_ACC) return
