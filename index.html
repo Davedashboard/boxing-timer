@@ -581,7 +581,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   <div class="card" id="detSavedMsg" style="display:none;border-color:var(--acc)"><b>✅ Saved to your history.</b> <span class="mut">Add how it went and any comments below.</span></div>
   <div class="card"><div class="dstats" id="detStats"></div></div>
   <div class="card" id="detRouteCard" style="display:none"><h2>Route</h2><div id="detMap"></div>
-    <div class="flex" style="margin-top:8px"><button class="btn sm" id="detOpenMap">🗺 Open on map</button></div></div>
+    <div class="flex" style="margin-top:8px"><button class="btn sm" id="detOpenMap">🗺 Open on map</button><button class="btn sm" id="detMeasure">📏 Re-measure</button></div></div>
   <div class="card" id="detSplitCard" style="display:none"><h2>Splits</h2><div class="splits" id="detSplits"></div></div>
   <div class="card" id="detExCard" style="display:none"><h2>What you did</h2><div id="detEx"></div></div>
   <div class="card" id="detCmpCard" style="display:none"><h2>Compared to last time</h2><div class="cmp" id="detCmp"></div></div>
@@ -1260,6 +1260,14 @@ $('#detClose').onclick=closeDetail;
 $('#detDel').onclick=()=>{ if(!DET.delArm){ DET.delArm=1; $('#detDel').textContent='Delete?'; setTimeout(()=>{DET.delArm=0;$('#detDel').textContent='Delete';},2500); return; }
   st.log=st.log.filter(s=>s.t!==DET.t); save(); toast('Deleted'); closeDetail(); };
 $('#detOpenMap').onclick=()=>{ const en=st.log.find(s=>s.t===DET.t); if(!en) return; $('#det').classList.remove('on'); RUN.view=en; goTab('runv'); setTimeout(()=>runDraw(true),300); };
+$('#detMeasure').onclick=async()=>{ const e=st.log.find(s=>s.t===DET.t), b=$('#detMeasure'); if(!e||!e.route||b.disabled) return;
+  if(!navigator.onLine){ toast('Needs an internet connection'); return; }
+  b.disabled=true; b.textContent='Measuring…'; const note=$('#detNote').value;
+  try{ const was=e.km, f=await runRemeasure(e);
+    if(f.km-was>=0.01){ e.km=f.km; e.route=f.segs; e.kcal=runKcal(e.km,e.secs); save(); if(DET.t===e.t&&$('#det').classList.contains('on')){ openDetail(e.t); $('#detNote').value=note; } toast(`${was.toFixed(2)} → ${f.km.toFixed(2)} km`); }
+    else toast(!f.gaps?'No gaps in this route — distance unchanged':!f.n?'Couldn’t match the gaps to paths — unchanged':'Checked against the map — unchanged');
+  }catch(x){ toast('Couldn’t re-measure'); }
+  b.disabled=false; b.textContent='📏 Re-measure'; };
 
 let logDelArm=0;
 $('#logList').addEventListener('click',e=>{
@@ -1293,7 +1301,9 @@ $('#logCsv').onclick=()=>{
 
 /* ---------- run tracker ---------- */
 const RUN={st:null,pts:[],from:0,iv:null,watch:null,map:null,line:null,dot:null,view:null,dist:0,last:{},splits:[],finArm:0,follow:true};
-const hav=(a,b)=>{const R=6371000,t=Math.PI/180,dLa=(b[0]-a[0])*t,dLo=(b[1]-a[1])*t,x=Math.sin(dLa/2)**2+Math.cos(a[0]*t)*Math.cos(b[0]*t)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
+// metres between two points, on the real (WGS84) shape of the earth at that latitude
+const hav=(a,b)=>{const t=Math.PI/180,la=(a[0]+b[0])/2*t,w=1-0.00669437999*Math.sin(la)**2,N=6378137/Math.sqrt(w),M=N*(1-0.00669437999)/w;
+  return Math.hypot((b[0]-a[0])*t*M,(b[1]-a[1])*t*N*Math.cos(la));};
 const paceStr=(secs,km)=>{ if(!(km>0.02)) return '–'; const s=Math.round(secs/km); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 const runKcal=(km,secs)=>{ const w=st.me.wkg; if(!(w>0)||!(km>0)) return 0; const kmh=km/(secs/3600); return Math.round(w*km*(kmh>=7?1.0:0.6)); };
 const runElapsed=s=>!s||s.waiting?0:Math.max(0,((s.paused?s.pausedAt:Date.now())-s.startedAt-s.pausedTotal)/1000);
@@ -1400,8 +1410,8 @@ async function runMapInit(){
   RUN.map.on('dragstart',()=>{RUN.follow=false;});
   runDraw(true);
 }
-function runRoute(pts){ // group into segments of accurate points
-  const segs={}; pts.forEach(p=>{ if(p[3]>35) return; (segs[p[4]]=segs[p[4]]||[]).push([p[0],p[1]]); }); return Object.values(segs);
+function runRoute(pts,withT){ // group into segments of accurate points
+  const segs={}; pts.forEach(p=>{ if(p[3]>35) return; (segs[p[4]]=segs[p[4]]||[]).push(withT?[p[0],p[1],p[2]]:[p[0],p[1]]); }); return Object.values(segs);
 }
 function runDrawSvg(segs,cur){ // no map tiles (offline): just draw the route shape
   const el=$('#map'), all=segs.flat(); if(!all.length){ el.innerHTML=''; return; }
@@ -1476,20 +1486,38 @@ function runPauseToggle(){
   if(s.paused){ s.pausedTotal+=Date.now()-s.pausedAt; s.pausedAt=0; s.paused=false; s.seg++; } else { s.paused=true; s.pausedAt=Date.now(); }
   runSave(); runDraw();
 }
-// GPS dropouts get joined with a straight line - re-route those gaps along footpaths/roads (OSM walking directions)
-async function runFillGaps(segs){
-  const gaps=[]; segs.forEach((sg,si)=>{ for(let i=1;i<sg.length;i++){ const d=hav(sg[i-1],sg[i]); if(d>60) gaps.push({si,i,d}); } });
-  if(!gaps.length || !navigator.onLine) return {segs,extra:0,n:0};
+// GPS dropouts get joined with a straight line, which cuts corners and reads short.
+// Re-route those gaps along footpaths/roads (OSM walking directions). Points are [lat,lng] or [lat,lng,ms];
+// with times we only accept a path that could have been run in the time, at up to 1.25x the run's own pace.
+const GAP_M=30;
+async function runFillGaps(segs,min=GAP_M,speed=0){
+  const gaps=[]; let gapM=0; segs.forEach((sg,si)=>{ for(let i=1;i<sg.length;i++){ const d=hav(sg[i-1],sg[i]); if(d>min){ gaps.push({si,i,d}); gapM+=d; } } });
+  const none={segs,extra:0,n:0,gaps:gaps.length,gapM};
+  if(!gaps.length || !navigator.onLine) return none;
   const ac=new AbortController(); const to=setTimeout(()=>ac.abort(),7000);
-  const res=await Promise.all(gaps.slice(0,30).map(async g=>{ const a=segs[g.si][g.i-1], b=segs[g.si][g.i];
+  const res=await Promise.all(gaps.sort((x,y)=>y.d-x.d).slice(0,30).map(async g=>{ const a=segs[g.si][g.i-1], b=segs[g.si][g.i];
     try{ const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/foot/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`,{signal:ac.signal});
-      const j=await r.json(), rt=j.routes&&j.routes[0]; if(!rt || rt.distance>g.d*2.2+100) return null;
-      return {g, line:rt.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]), extra:rt.distance-g.d};
+      const j=await r.json(), rt=j.routes&&j.routes[0]; if(!rt) return null;
+      const secs=b[2]&&a[2]?(b[2]-a[2])/1000:0, max=speed>0&&secs>0?Math.max(g.d*1.05,speed*1.25*secs):g.d*1.5+20;
+      if(rt.distance>max) return null;
+      return {g, line:rt.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)]), extra:Math.max(0,rt.distance-g.d)};
     }catch(e){ return null; } }));
   clearTimeout(to);
-  const out=segs.map(sg=>sg.slice()); let extra=0, n=0;
-  res.filter(Boolean).sort((x,y)=>y.g.si-x.g.si||y.g.i-x.g.i).forEach(r=>{ out[r.g.si].splice(r.g.i,0,...r.line.slice(1,-1)); extra+=r.extra; n++; });
-  return {segs:out,extra,n};
+  const out=segs.map(sg=>sg.slice()), ok=res.filter(Boolean); let extra=0;
+  ok.sort((x,y)=>y.g.si-x.g.si||y.g.i-x.g.i).forEach(r=>{ out[r.g.si].splice(r.g.i,0,...r.line.slice(1,-1)); extra+=r.extra; });
+  return {...none,segs:out,extra,n:ok.length};
+}
+// typical running speed (m/s) while GPS was good, so gaps don't drag it down
+function runSpeed(segs){
+  let d=0,t=0; segs.forEach(sg=>{ for(let i=1;i<sg.length;i++){ const m=hav(sg[i-1],sg[i]), s=(sg[i][2]-sg[i-1][2])/1000; if(s>0&&s<=5&&m/s<=12){ d+=m; t+=s; } } });
+  return t>=30?d/t:0;
+}
+// check a saved run against the map again: follows the paths through any gap still drawn as a straight line
+async function runRemeasure(e){
+  const ds=[]; e.route.forEach(sg=>{ for(let i=1;i<sg.length;i++) ds.push(hav(sg[i-1],sg[i])); });
+  const mid=ds.sort((a,b)=>a-b)[Math.floor(ds.length/2)]||0, f=await runFillGaps(e.route,Math.max(GAP_M,mid*3));
+  const line=ds.reduce((a,x)=>a+x,0); // a distance corrected by hand may already include the gaps: never go past the line itself
+  return {...f,km:Math.round(Math.max(e.km*1000,Math.min(e.km*1000,line)+f.extra))/1000};
 }
 async function runEnd(keep){
   if(!RUN.st) return; const s=RUN.st, el=Math.round(runElapsed(s)); let km=Math.round(RUN.dist)/1000;
@@ -1498,10 +1526,13 @@ async function runEnd(keep){
   try{ localStorage.removeItem(KEY+'.run'); }catch(e){}
   let en=null;
   if(keep && el>=60){
-    // keep the route small: round to ~1 m and keep at most ~800 points
-    let segs=runRoute(RUN.pts).map(sg=>{ const step=Math.max(1,Math.ceil(RUN.pts.length/800)); return sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]); });
-    toast('Saving run…'); const f=await runFillGaps(segs); segs=f.segs; if(f.n) km=Math.round(RUN.dist+f.extra)/1000;
-    en={t:s.startedAt,kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,ex:[]};
+    // fill gaps at full detail first, then keep the route small: round to ~1 m and at most ~800 points
+    let segs=runRoute(RUN.pts,true);
+    toast('Saving run…'); const f=await runFillGaps(segs,GAP_M,runSpeed(segs)); if(f.n) km=Math.round(RUN.dist+f.extra)/1000;
+    const step=Math.max(1,Math.ceil(f.segs.flat().length/800));
+    segs=f.segs.map(sg=>sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]));
+    const gps={fixes:RUN.pts.length,weak:RUN.pts.filter(p=>p[3]>35).length,gaps:f.gaps,gapM:Math.round(f.gapM),filled:f.n,addedM:Math.round(f.extra)};
+    en={t:s.startedAt,kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,gps,ex:[]};
     addEntry(en); say(`Run finished. ${km.toFixed(2)} kilometres.`); toast(`Saved: ${km.toFixed(2)} km in ${fmt(el)}`);
   } else if(keep) toast('Too short to save');
   runReset(); RUN.view=en; runDraw(true);
@@ -2084,7 +2115,7 @@ const sySave=()=>{ try{ localStorage.setItem(SY_KEY,JSON.stringify(SY)); }catch(
 function syPayload(){
   const fmtD=t=>new Date(t).toISOString();
   const entries=st.log.map(s=>{ const o={when:fmtD(s.t),t:s.t,kind:s.kind||'timer',name:s.name,mins:Math.round((s.secs||0)/6)/10,workMins:Math.round((s.workSecs||0)/6)/10};
-    if(s.kcal) o.kcal=s.kcal; if(s.km) o.km=Math.round(s.km*100)/100; if(s.splits&&s.splits.length) o.splits=s.splits;
+    if(s.kcal) o.kcal=s.kcal; if(s.km) o.km=Math.round(s.km*100)/100; if(s.splits&&s.splits.length) o.splits=s.splits; if(s.gps) o.gps=s.gps; // counts only, never the route
     if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true;
     if(s.ex&&s.ex.length) o.ex=s.ex.map(x=>{ const e={name:x.name,sets:x.sets,secs:x.secs}; if(x.kg) e.kg=x.kg; return e; });
     return o; });
