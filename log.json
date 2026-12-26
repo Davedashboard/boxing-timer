@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:34:36.253Z",
+ "updated": "2026-12-26T13:48:18.008Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -719,7 +719,7 @@
    ]
   }
  },
- "count": 21,
+ "count": 22,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -758,7 +758,18 @@
    "splits": [
     348,
     412
-   ]
+   ],
+   "rating": "Good"
+  },
+  {
+   "when": "2026-12-26T12:00:00.000Z",
+   "t": 1798286400000,
+   "kind": "manual",
+   "name": "Muay Thai class — pad drills",
+   "mins": 60,
+   "workMins": 60,
+   "kcal": 500,
+   "note": "About 5 min skipping to start, then 3 min pad drills with 1 min rest for most of the class, switching to southpaw and swapping pads with partner. Light stretching. Going pretty hard. Calories are an estimate. Logged from chat."
   },
   {
    "when": "2026-12-26T10:02:16.096Z",
