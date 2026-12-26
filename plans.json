@@ -1013,6 +1013,87 @@
    "kcal": 60,
    "p": 14,
    "g": 56
+  },
+  {
+   "id": "2026-12-26-breakfast-eggs",
+   "date": "2026-12-26",
+   "meal": "b",
+   "name": "Eggs x3",
+   "kcal": 215,
+   "p": 19,
+   "g": 150
+  },
+  {
+   "id": "2026-12-26-breakfast-sourdough",
+   "date": "2026-12-26",
+   "meal": "b",
+   "name": "Homemade sourdough, 1 small slice (estimate)",
+   "kcal": 100,
+   "p": 3.5,
+   "g": 40
+  },
+  {
+   "id": "2026-12-26-breakfast-teas",
+   "date": "2026-12-26",
+   "meal": "b",
+   "name": "Tea with semi-skimmed milk x3",
+   "kcal": 45,
+   "p": 3,
+   "g": 90
+  },
+  {
+   "id": "2026-12-26-breakfast-americano",
+   "date": "2026-12-26",
+   "meal": "b",
+   "name": "Americano, black",
+   "kcal": 5,
+   "p": 0,
+   "g": 250
+  },
+  {
+   "id": "2026-12-26-lunch-roast-potatoes",
+   "date": "2026-12-26",
+   "meal": "l",
+   "name": "Roast potatoes, ~7 (estimate)",
+   "kcal": 480,
+   "p": 8,
+   "g": 315
+  },
+  {
+   "id": "2026-12-26-lunch-carrots",
+   "date": "2026-12-26",
+   "meal": "l",
+   "name": "Carrots (estimate)",
+   "kcal": 35,
+   "p": 1,
+   "g": 80
+  },
+  {
+   "id": "2026-12-26-lunch-meats",
+   "date": "2026-12-26",
+   "meal": "l",
+   "name": "Gammon/ham, chicken & turkey, ~260 g (estimate)",
+   "kcal": 455,
+   "p": 72,
+   "g": 260
+  },
+  {
+   "id": "2026-12-26-lunch-stuffing",
+   "date": "2026-12-26",
+   "meal": "l",
+   "name": "Stuffing, a bit (estimate)",
+   "kcal": 130,
+   "p": 4,
+   "g": 60
+  },
+  {
+   "id": "2026-12-26-lunch-turkey-sourdough",
+   "date": "2026-12-26",
+   "meal": "l",
+   "name": "Turkey, chicken & stuffing on ~1/2 slice sourdough with hot sauce (estimate)",
+   "kcal": 275,
+   "p": 28,
+   "g": 150
   }
  ],
  "weigh": [
