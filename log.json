@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:51:11.581Z",
+ "updated": "2026-12-26T16:20:03.458Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -715,6 +715,76 @@
      "kcal": 60,
      "p": 14,
      "g": 56
+    }
+   ]
+  },
+  "2026-12-26": {
+   "kcal": 1740,
+   "protein": 139,
+   "burnEveryday": 2066,
+   "burnWorkouts": 914,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Eggs x3",
+     "kcal": 215,
+     "p": 19,
+     "g": 150
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Homemade sourdough, 1 small slice (estimate)",
+     "kcal": 100,
+     "p": 3.5,
+     "g": 40
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with semi-skimmed milk x3",
+     "kcal": 45,
+     "p": 3,
+     "g": 90
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Americano, black",
+     "kcal": 5,
+     "g": 250
+    },
+    {
+     "meal": "Lunch",
+     "name": "Roast potatoes, ~7 (estimate)",
+     "kcal": 480,
+     "p": 8,
+     "g": 315
+    },
+    {
+     "meal": "Lunch",
+     "name": "Carrots (estimate)",
+     "kcal": 35,
+     "p": 1,
+     "g": 80
+    },
+    {
+     "meal": "Lunch",
+     "name": "Gammon/ham, chicken & turkey, ~260 g (estimate)",
+     "kcal": 455,
+     "p": 72,
+     "g": 260
+    },
+    {
+     "meal": "Lunch",
+     "name": "Stuffing, a bit (estimate)",
+     "kcal": 130,
+     "p": 4,
+     "g": 60
+    },
+    {
+     "meal": "Lunch",
+     "name": "Turkey, chicken & stuffing on ~1/2 slice sourdough with hot sauce (estimate)",
+     "kcal": 275,
+     "p": 28,
+     "g": 150
     }
    ]
   }
