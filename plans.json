@@ -1094,6 +1094,78 @@
    "kcal": 275,
    "p": 28,
    "g": 150
+  },
+  {
+   "id": "2026-12-27-breakfast-porridge",
+   "date": "2026-12-27",
+   "meal": "b",
+   "name": "Porridge made with whole milk, ~200 g (estimate)",
+   "kcal": 225,
+   "p": 10,
+   "g": 200
+  },
+  {
+   "id": "2026-12-27-breakfast-pancake",
+   "date": "2026-12-27",
+   "meal": "b",
+   "name": "Pancake x1 (estimate)",
+   "kcal": 110,
+   "p": 3.5,
+   "g": 50
+  },
+  {
+   "id": "2026-12-27-breakfast-americanos",
+   "date": "2026-12-27",
+   "meal": "b",
+   "name": "Americano, black x2",
+   "kcal": 10,
+   "p": 0,
+   "g": 500
+  },
+  {
+   "id": "2026-12-27-lunch-boiled-eggs",
+   "date": "2026-12-27",
+   "meal": "l",
+   "name": "Boiled eggs x4",
+   "kcal": 290,
+   "p": 25,
+   "g": 200
+  },
+  {
+   "id": "2026-12-27-lunch-leftover-meat",
+   "date": "2026-12-27",
+   "meal": "l",
+   "name": "Leftover Christmas chicken/meat, ~100 g (estimate)",
+   "kcal": 170,
+   "p": 29,
+   "g": 100
+  },
+  {
+   "id": "2026-12-27-lunch-sourdough",
+   "date": "2026-12-27",
+   "meal": "l",
+   "name": "Homemade sourdough, 2 small slices with butter (estimate)",
+   "kcal": 295,
+   "p": 7.5,
+   "g": 110
+  },
+  {
+   "id": "2026-12-27-snack-crisps",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "Cheese & onion crisps, ~50 g (estimate)",
+   "kcal": 260,
+   "p": 3,
+   "g": 50
+  },
+  {
+   "id": "2026-12-27-snack-monster-munch",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "Pickled onion Monster Munch, 20 g bag",
+   "kcal": 98,
+   "p": 1,
+   "g": 20
   }
  ],
  "weigh": [
