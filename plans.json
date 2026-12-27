@@ -2,7 +2,7 @@
  "plans": [
   {
    "id": "2026-12-12-chest-arms-shoulders",
-   "name": "\ud83d\udcf2 Sat 12 Dec \u2014 chest, arms & shoulders (skip 4 min first)",
+   "name": "📲 Sat 12 Dec — chest, arms & shoulders (skip 4 min first)",
    "cfg": {
     "work": 45,
     "rest": 15,
@@ -55,7 +55,7 @@
   },
   {
    "id": "2026-12-14-back-shoulders-core-elbow-easy",
-   "name": "\ud83d\udcf2 Mon 14 Dec \u2014 back, shoulders & core, elbow-easy (after the swimming run)",
+   "name": "📲 Mon 14 Dec — back, shoulders & core, elbow-easy (after the swimming run)",
    "cfg": {
     "work": 45,
     "rest": 15,
@@ -108,7 +108,7 @@
   },
   {
    "id": "2026-12-15-lunch-arms",
-   "name": "\ud83d\udcf2 Tue 15 Dec \u2014 lunch arms, 20 min (2 min warm-up first)",
+   "name": "📲 Tue 15 Dec — lunch arms, 20 min (2 min warm-up first)",
    "cfg": {
     "work": 30,
     "rest": 10,
@@ -148,7 +148,7 @@
   },
   {
    "id": "2026-12-16-legs-back-curls",
-   "name": "\ud83d\udcf2 Wed 16 Dec \u2014 legs, back & curls",
+   "name": "📲 Wed 16 Dec — legs, back & curls",
    "cfg": {
     "work": 45,
     "rest": 20,
@@ -245,7 +245,7 @@
   },
   {
    "id": "2026-12-18-chest-arms-core",
-   "name": "\ud83d\udcf2 Fri 18 Dec \u2014 chest, arms & core (6 min skipping first)",
+   "name": "📲 Fri 18 Dec — chest, arms & core (6 min skipping first)",
    "cfg": {
     "work": 45,
     "rest": 15,
@@ -297,7 +297,7 @@
   },
   {
    "id": "2026-12-19-back-shoulders",
-   "name": "\ud83d\udcf2 Sat 19 Dec \u2014 back & shoulders, 20 min, elbow-easy",
+   "name": "📲 Sat 19 Dec — back & shoulders, 20 min, elbow-easy",
    "cfg": {
     "work": 45,
     "rest": 15,
@@ -337,7 +337,7 @@
   },
   {
    "id": "2026-12-18-chest-arms-shoulders",
-   "name": "\ud83d\udcf2 Fri 18 Dec \u2014 chest, arms & shoulders (skip 4 min first)",
+   "name": "📲 Fri 18 Dec — chest, arms & shoulders (skip 4 min first)",
    "cfg": {
     "work": 45,
     "rest": 15,
@@ -383,7 +383,7 @@
   },
   {
    "id": "2026-12-19-full-body-legs",
-   "name": "\ud83d\udcf2 Sat 19 Dec \u2014 full body incl. legs, 60s / 10s \u00d7 3 (no cardio)",
+   "name": "📲 Sat 19 Dec — full body incl. legs, 60s / 10s × 3 (no cardio)",
    "cfg": {
     "work": 60,
     "rest": 10,
@@ -455,34 +455,34 @@
    "id": "2026-12-16-gym",
    "date": "2026-12-16",
    "kind": "manual",
-   "name": "Gym \u2014 legs, back & curls",
+   "name": "Gym — legs, back & curls",
    "mins": 30,
    "kcal": 170,
-   "note": "Skipping warm-up 3\u20134 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
+   "note": "Skipping warm-up 3–4 min. Leg press 3 sets: 40 kg, 80 kg, then 110 kg (90 kg of plates + machine, thought to weigh 20 kg). Romanian deadlifts 20 kg, supersetted with hammer curls. Bent-over rows 12.5 kg. Shrugs 20 kg. Back and legs part: 2 rounds, then had to stop. Time and calories are estimates. Logged from chat."
   },
   {
    "id": "2026-12-17-muay-thai",
    "date": "2026-12-17",
    "kind": "manual",
-   "name": "Muay Thai class \u2014 circuit, pads & sparring",
+   "name": "Muay Thai class — circuit, pads & sparring",
    "mins": 90,
    "kcal": 700,
-   "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 \u00d7 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3\u20135. Stretching. Sparring 6\u20137 \u00d7 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
+   "note": "Warm-up: 5 rounds of 2 min skipping + 10 press-ups, 10 sit-ups, 10 squats. Drilling and clinch work. Pads 5 × 2 min rounds, with 5 / 10 / 20 kick bursts in rounds 3–5. Stretching. Sparring 6–7 × 2 min rounds. Fairly heavy session. Time and calories are estimates. Logged from chat."
   },
   {
    "id": "2026-12-22-gym",
    "date": "2026-12-22",
    "kind": "manual",
-   "name": "Gym \u2014 chest, back, shoulders & arms",
+   "name": "Gym — chest, back, shoulders & arms",
    "mins": 45,
    "kcal": 225,
-   "note": "Chest press 3 \u00d7 5 at 60 kg. Single-arm rows (knee on bench) 3 \u00d7 12 each side at 26 kg. Cable biceps 3 \u00d7 12 at about 25 kg. Cable triceps 3 \u00d7 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 \u00d7 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; about 45 min; calories are an estimate. Logged from chat."
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; about 45 min; calories are an estimate. Logged from chat."
   },
   {
    "id": "2026-12-26-muay-thai",
    "date": "2026-12-26",
    "kind": "manual",
-   "name": "Muay Thai class \u2014 pad drills",
+   "name": "Muay Thai class — pad drills",
    "mins": 60,
    "kcal": 500,
    "note": "About 5 min skipping to start, then 3 min pad drills with 1 min rest for most of the class, switching to southpaw and swapping pads with partner. Light stretching. Going pretty hard. Calories are an estimate. Logged from chat."
@@ -495,7 +495,7 @@
    "time": "16:55",
    "km": 4,
    "mins": 20,
-   "note": "Logged from chat \u2014 tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
+   "note": "Logged from chat — tracker was cancelled mid-run while updating the app. About 4 km in 20 min."
   }
  ],
  "remove": [
@@ -874,7 +874,7 @@
    "id": "2026-12-20-breakfast-cafe-roll",
    "date": "2026-12-20",
    "meal": "b",
-   "name": "Sausage, egg & bacon roll (caf\u00e9, estimate)",
+   "name": "Sausage, egg & bacon roll (café, estimate)",
    "kcal": 600,
    "p": 30,
    "g": 220
@@ -1175,6 +1175,15 @@
    "kcal": 120,
    "p": 28,
    "g": 112
+  },
+  {
+   "id": "2026-12-27-snack-mcd-fries",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "McDonald's fries, a few chips (estimate)",
+   "kcal": 25,
+   "p": 0.3,
+   "g": 8
   }
  ],
  "weigh": [
@@ -1334,13 +1343,13 @@
   {
    "id": "2026-12-22-gym-knee-raises",
    "t": 1797940800000,
-   "note": "Chest press 3 \u00d7 5 at 60 kg. Single-arm rows (knee on bench) 3 \u00d7 12 each side at 26 kg. Cable biceps 3 \u00d7 12 at about 25 kg. Cable triceps 3 \u00d7 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 \u00d7 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; time and calories are estimates. Logged from chat."
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; time and calories are estimates. Logged from chat."
   },
   {
    "id": "2026-12-22-gym-45min",
    "t": 1797940800000,
    "mins": 45,
-   "note": "Chest press 3 \u00d7 5 at 60 kg. Single-arm rows (knee on bench) 3 \u00d7 12 each side at 26 kg. Cable biceps 3 \u00d7 12 at about 25 kg. Cable triceps 3 \u00d7 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 \u00d7 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; about 45 min; calories are an estimate. Logged from chat."
+   "note": "Chest press 3 × 5 at 60 kg. Single-arm rows (knee on bench) 3 × 12 each side at 26 kg. Cable biceps 3 × 12 at about 25 kg. Cable triceps 3 × 12 at about 22 kg. Shoulder press machine 3 sets, stepping up: about 25, 30, 32 kg. Hanging knee raises 3 × 12 (from straight legs up to knees bent at right angles). Short run, cut back because knee was hurting. No legs. Done before the workout logged on the timer. Cable and shoulder weights are from memory; about 45 min; calories are an estimate. Logged from chat."
   }
  ]
 }
