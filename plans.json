@@ -1193,6 +1193,15 @@
    "kcal": 60,
    "p": 4,
    "g": 120
+  },
+  {
+   "id": "2026-12-27-snack-monster-munch-topup",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "Monster Munch top-up (it was a grab bag, ~200 kcal in all)",
+   "kcal": 102,
+   "p": 1.2,
+   "g": 20
   }
  ],
  "weigh": [
