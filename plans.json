@@ -1184,6 +1184,15 @@
    "kcal": 25,
    "p": 0.3,
    "g": 8
+  },
+  {
+   "id": "2026-12-27-snack-teas",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "Tea with semi-skimmed milk x4",
+   "kcal": 60,
+   "p": 4,
+   "g": 120
   }
  ],
  "weigh": [
