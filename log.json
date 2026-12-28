@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:32:22.787Z",
+ "updated": "2026-12-28T09:47:56.221Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -785,6 +785,97 @@
      "kcal": 275,
      "p": 28,
      "g": 150
+    }
+   ]
+  },
+  "2026-12-27": {
+   "kcal": 1765,
+   "protein": 113,
+   "burnEveryday": 2066,
+   "burnWorkouts": 0,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge made with whole milk, ~200 g (estimate)",
+     "kcal": 225,
+     "p": 10,
+     "g": 200
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Pancake x1 (estimate)",
+     "kcal": 110,
+     "p": 3.5,
+     "g": 50
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Americano, black x2",
+     "kcal": 10,
+     "g": 500
+    },
+    {
+     "meal": "Lunch",
+     "name": "Boiled eggs x4",
+     "kcal": 290,
+     "p": 25,
+     "g": 200
+    },
+    {
+     "meal": "Lunch",
+     "name": "Leftover Christmas chicken/meat, ~100 g (estimate)",
+     "kcal": 170,
+     "p": 29,
+     "g": 100
+    },
+    {
+     "meal": "Lunch",
+     "name": "Homemade sourdough, 2 small slices with butter (estimate)",
+     "kcal": 295,
+     "p": 7.5,
+     "g": 110
+    },
+    {
+     "meal": "Snacks",
+     "name": "Cheese & onion crisps, ~50 g (estimate)",
+     "kcal": 260,
+     "p": 3,
+     "g": 50
+    },
+    {
+     "meal": "Snacks",
+     "name": "Pickled onion Monster Munch, 20 g bag",
+     "kcal": 98,
+     "p": 1,
+     "g": 20
+    },
+    {
+     "meal": "Dinner",
+     "name": "Tuna, 1 tin (drained)",
+     "kcal": 120,
+     "p": 28,
+     "g": 112
+    },
+    {
+     "meal": "Snacks",
+     "name": "McDonald's fries, a few chips (estimate)",
+     "kcal": 25,
+     "p": 0.3,
+     "g": 8
+    },
+    {
+     "meal": "Snacks",
+     "name": "Tea with semi-skimmed milk x4",
+     "kcal": 60,
+     "p": 4,
+     "g": 120
+    },
+    {
+     "meal": "Snacks",
+     "name": "Monster Munch top-up (it was a grab bag, ~200 kcal in all)",
+     "kcal": 102,
+     "p": 1.2,
+     "g": 20
     }
    ]
   }
