@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:56:11.174Z",
+ "updated": "2026-12-28T10:00:56.220Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -789,8 +789,8 @@
    ]
   },
   "2026-12-27": {
-   "kcal": 1765,
-   "protein": 113,
+   "kcal": 2075,
+   "protein": 132,
    "burnEveryday": 2066,
    "burnWorkouts": 0,
    "items": [
@@ -876,11 +876,40 @@
      "kcal": 102,
      "p": 1.2,
      "g": 20
+    },
+    {
+     "meal": "Snacks",
+     "name": "Cheese, ~75 g (estimate)",
+     "kcal": 310,
+     "p": 19,
+     "g": 75
+    }
+   ]
+  },
+  "2026-12-28": {
+   "kcal": 480,
+   "protein": 21,
+   "burnEveryday": 2066,
+   "burnWorkouts": 366,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Porridge, ~60 g oats with ~350 ml whole milk (estimate)",
+     "kcal": 450,
+     "p": 18.5,
+     "g": 410
+    },
+    {
+     "meal": "Breakfast",
+     "name": "Tea with semi-skimmed milk x2",
+     "kcal": 30,
+     "p": 2,
+     "g": 60
     }
    ]
   }
  },
- "count": 24,
+ "count": 25,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -890,7 +919,7 @@
   "Calf raises": 12.5,
   "Russian twists": 10,
   "Dumbbell shoulder press": 12.5,
-  "Weighted sit-ups": 6,
+  "Weighted sit-ups": 10,
   "Hammer curls": 12.5,
   "Dumbbell chest press": 15,
   "Lying tricep extensions": 10,
@@ -904,9 +933,20 @@
   "Chest-supported dumbbell rows": 10,
   "Bent-over rows": 15,
   "Glute bridges": 15,
-  "Press-ups": 15
+  "Press-ups": 15,
+  "Dumbbell pullovers": 10
  },
  "entries": [
+  {
+   "when": "2026-12-28T12:00:00.000Z",
+   "t": 1798459200000,
+   "kind": "manual",
+   "name": "Gym — arms, back, shoulders, legs & chest",
+   "mins": 35,
+   "workMins": 35,
+   "kcal": 175,
+   "note": "Superset 1: cable biceps about 35 kg + cable triceps about 27 kg, 3 sets each, 8–12 reps (more on biceps). Superset 2: single-arm rows 26 kg each side + delt raises 10 kg, 3 × 10. Superset 3: leg press + overhead shoulder raises 30 kg, 3 sets. Leg press 2 × 10 at 125 kg (75 kg machine + 50 kg added), then 1 × 12 at 155 kg (another 30 kg on). Shoulders 10, 10, 12. Superset 4: Romanian deadlifts 18 kg + flat chest press 18 kg, 3 sets. Finisher: cable biceps + triceps again, same weights, 2 sets: about 8 reps on biceps, 6–8 on triceps. Weights and reps are from memory; time and calories are estimates. Logged from chat."
+  },
   {
    "when": "2026-12-28T09:49:02.462Z",
    "t": 1798451342462,
