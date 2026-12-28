@@ -1305,6 +1305,51 @@
    "kcal": 525,
    "p": 42,
    "g": 465
+  },
+  {
+   "id": "2026-12-28-dinner-mighty-meaty",
+   "date": "2026-12-28",
+   "meal": "d",
+   "name": "Domino's Mighty Meaty, 2 slices (estimate, large classic crust)",
+   "kcal": 450,
+   "p": 22.5,
+   "g": 171
+  },
+  {
+   "id": "2026-12-28-dinner-new-yorker",
+   "date": "2026-12-28",
+   "meal": "d",
+   "name": "Domino's New Yorker, 1 slice (estimate, large classic crust)",
+   "kcal": 216,
+   "p": 10,
+   "g": 77
+  },
+  {
+   "id": "2026-12-28-dinner-pepperoni",
+   "date": "2026-12-28",
+   "meal": "d",
+   "name": "Domino's pepperoni, 1 slice (estimate, large classic crust)",
+   "kcal": 240,
+   "p": 10.5,
+   "g": 75
+  },
+  {
+   "id": "2026-12-28-snack-crisps",
+   "date": "2026-12-28",
+   "meal": "s",
+   "name": "Crisps, a couple (estimate)",
+   "kcal": 20,
+   "p": 0.2,
+   "g": 4
+  },
+  {
+   "id": "2026-12-28-snack-guinness-00",
+   "date": "2026-12-28",
+   "meal": "s",
+   "name": "Guinness 0.0, 440 ml can x2",
+   "kcal": 150,
+   "p": 2,
+   "g": 880
   }
  ],
  "weigh": [
