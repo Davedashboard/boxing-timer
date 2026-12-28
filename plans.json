@@ -441,6 +441,65 @@
      "kg": 10
     }
    ]
+  },
+  {
+   "id": "2026-12-29-home-back-chest-core",
+   "name": "📲 Tue 29 Dec — back, upper chest & core (skip 6 min first)",
+   "cfg": {
+    "work": 60,
+    "rest": 10,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 90,
+    "count": 11,
+    "focus": "upper"
+   },
+   "list": [
+    {
+     "name": "Skipping",
+     "cat": "cardio"
+    },
+    {
+     "name": "Dumbbell pullovers",
+     "kg": 10,
+     "cat": "back"
+    },
+    {
+     "name": "Plank"
+    },
+    {
+     "name": "Press-ups, feet up on a chair",
+     "cat": "chest"
+    },
+    {
+     "name": "Weighted sit-ups",
+     "kg": 10
+    },
+    {
+     "name": "Reverse flyes",
+     "kg": 10
+    },
+    {
+     "name": "Russian twists",
+     "kg": 10
+    },
+    {
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
+    },
+    {
+     "name": "Side plank"
+    },
+    {
+     "name": "Dumbbell shrugs",
+     "kg": 15,
+     "cat": "back"
+    },
+    {
+     "name": "Leg raises"
+    }
+   ]
   }
  ],
  "log": [
@@ -1211,6 +1270,33 @@
    "kcal": 102,
    "p": 1.2,
    "g": 20
+  },
+  {
+   "id": "2026-12-27-snack-cheese",
+   "date": "2026-12-27",
+   "meal": "s",
+   "name": "Cheese, ~75 g (estimate)",
+   "kcal": 310,
+   "p": 19,
+   "g": 75
+  },
+  {
+   "id": "2026-12-28-breakfast-porridge",
+   "date": "2026-12-28",
+   "meal": "b",
+   "name": "Porridge, ~60 g oats with ~350 ml whole milk (estimate)",
+   "kcal": 450,
+   "p": 18.5,
+   "g": 410
+  },
+  {
+   "id": "2026-12-28-breakfast-teas",
+   "date": "2026-12-28",
+   "meal": "b",
+   "name": "Tea with semi-skimmed milk x2",
+   "kcal": 30,
+   "p": 2,
+   "g": 60
   }
  ],
  "weigh": [
