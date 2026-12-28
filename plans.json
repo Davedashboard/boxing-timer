@@ -1297,6 +1297,15 @@
    "kcal": 30,
    "p": 2,
    "g": 60
+  },
+  {
+   "id": "2026-12-28-lunch-tuna-rice",
+   "date": "2026-12-28",
+   "meal": "l",
+   "name": "Cheesy tomato tuna rice, half of a two-person pan (estimate)",
+   "kcal": 525,
+   "p": 42,
+   "g": 465
   }
  ],
  "weigh": [
