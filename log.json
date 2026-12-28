@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T12:20:28.752Z",
+ "updated": "2026-12-28T12:20:31.809Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -887,8 +887,8 @@
    ]
   },
   "2026-12-28": {
-   "kcal": 480,
-   "protein": 21,
+   "kcal": 1005,
+   "protein": 63,
    "burnEveryday": 2066,
    "burnWorkouts": 366,
    "items": [
@@ -905,6 +905,13 @@
      "kcal": 30,
      "p": 2,
      "g": 60
+    },
+    {
+     "meal": "Lunch",
+     "name": "Cheesy tomato tuna rice, half of a two-person pan (estimate)",
+     "kcal": 525,
+     "p": 42,
+     "g": 465
     }
    ]
   }
