@@ -443,8 +443,8 @@
    ]
   },
   {
-   "id": "2026-12-29-home-back-chest-core",
-   "name": "📲 Tue 29 Dec — back, upper chest & core (skip 6 min first)",
+   "id": "2026-12-29-home-chest-core",
+   "name": "📲 Tue 29 Dec — chest & core (skip 6 min first)",
    "cfg": {
     "work": 60,
     "rest": 10,
@@ -461,39 +461,37 @@
      "cat": "cardio"
     },
     {
-     "name": "Dumbbell pullovers",
-     "kg": 10,
-     "cat": "back"
+     "name": "Hex dumbbell press-ups"
     },
     {
      "name": "Plank"
-    },
-    {
-     "name": "Press-ups, feet up on a chair",
-     "cat": "chest"
-    },
-    {
-     "name": "Weighted sit-ups",
-     "kg": 10
     },
     {
      "name": "Reverse flyes",
      "kg": 10
     },
     {
+     "name": "Weighted sit-ups",
+     "kg": 10
+    },
+    {
+     "name": "Dumbbell chest press",
+     "kg": 15
+    },
+    {
      "name": "Russian twists",
      "kg": 10
     },
     {
-     "name": "Bent-over dumbbell rows",
-     "kg": 15
+     "name": "Press-ups, feet up on a chair",
+     "cat": "chest"
     },
     {
      "name": "Side plank"
     },
     {
-     "name": "Dumbbell shrugs",
-     "kg": 15,
+     "name": "Dumbbell pullovers",
+     "kg": 10,
      "cat": "back"
     },
     {
@@ -575,7 +573,8 @@
   "2026-12-16-room1-legpress-chinups",
   "2026-12-16-room2-back-biceps-v2",
   "2026-12-16-legpress-back-biceps",
-  "2026-12-16-curls-back-shoulders"
+  "2026-12-16-curls-back-shoulders",
+  "2026-12-29-home-back-chest-core"
  ],
  "food": [
   {
