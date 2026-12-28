@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T15:20:39.170Z",
+ "updated": "2026-12-28T09:12:29.263Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -789,7 +789,7 @@
    ]
   }
  },
- "count": 22,
+ "count": 23,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -816,6 +816,27 @@
   "Press-ups": 15
  },
  "entries": [
+  {
+   "when": "2026-12-28T09:06:17.476Z",
+   "t": 1798448777476,
+   "kind": "run",
+   "name": "Run",
+   "mins": 6.2,
+   "workMins": 6.2,
+   "kcal": 98,
+   "km": 1.26,
+   "splits": [
+    307
+   ],
+   "gps": {
+    "fixes": 368,
+    "weak": 0,
+    "gaps": 0,
+    "gapM": 0,
+    "filled": 0,
+    "addedM": 0
+   }
+  },
   {
    "when": "2026-12-26T12:38:25.010Z",
    "t": 1798288705010,
