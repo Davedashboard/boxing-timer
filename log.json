@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:55:05.189Z",
+ "updated": "2026-12-29T12:35:13.620Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 76,
@@ -958,7 +958,7 @@
    ]
   }
  },
- "count": 25,
+ "count": 26,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -986,6 +986,71 @@
   "Dumbbell pullovers": 10
  },
  "entries": [
+  {
+   "when": "2026-12-29T12:35:10.567Z",
+   "t": 1798547710567,
+   "kind": "timer",
+   "name": "Upper body",
+   "mins": 38.2,
+   "workMins": 31,
+   "kcal": 298,
+   "ex": [
+    {
+     "name": "Skipping",
+     "sets": 3,
+     "secs": 540
+    },
+    {
+     "name": "Hex dumbbell press-ups",
+     "sets": 3,
+     "secs": 120
+    },
+    {
+     "name": "Plank",
+     "sets": 3,
+     "secs": 180
+    },
+    {
+     "name": "Reverse flyes",
+     "sets": 3,
+     "secs": 120,
+     "kg": 5
+    },
+    {
+     "name": "Weighted sit-ups",
+     "sets": 3,
+     "secs": 180,
+     "kg": 5
+    },
+    {
+     "name": "Russian twists",
+     "sets": 3,
+     "secs": 180,
+     "kg": 10
+    },
+    {
+     "name": "Press-ups, feet up on a chair",
+     "sets": 3,
+     "secs": 90
+    },
+    {
+     "name": "Side plank",
+     "sets": 3,
+     "secs": 180
+    },
+    {
+     "name": "Dumbbell pullovers",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Leg raises",
+     "sets": 3,
+     "secs": 180
+    }
+   ]
+  },
   {
    "when": "2026-12-28T12:00:00.000Z",
    "t": 1798459200000,
