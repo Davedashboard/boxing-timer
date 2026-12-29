@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T15:48:58.448Z",
+ "updated": "2026-12-29T08:08:42.341Z",
  "me": {
   "weightKg": 77.3,
   "goalKg": 76,
@@ -887,8 +887,8 @@
    ]
   },
   "2026-12-28": {
-   "kcal": 1005,
-   "protein": 63,
+   "kcal": 2081,
+   "protein": 108,
    "burnEveryday": 2066,
    "burnWorkouts": 366,
    "items": [
@@ -912,6 +912,41 @@
      "kcal": 525,
      "p": 42,
      "g": 465
+    },
+    {
+     "meal": "Dinner",
+     "name": "Domino's Mighty Meaty, 2 slices (estimate, large classic crust)",
+     "kcal": 450,
+     "p": 22.5,
+     "g": 171
+    },
+    {
+     "meal": "Dinner",
+     "name": "Domino's New Yorker, 1 slice (estimate, large classic crust)",
+     "kcal": 216,
+     "p": 10,
+     "g": 77
+    },
+    {
+     "meal": "Dinner",
+     "name": "Domino's pepperoni, 1 slice (estimate, large classic crust)",
+     "kcal": 240,
+     "p": 10.5,
+     "g": 75
+    },
+    {
+     "meal": "Snacks",
+     "name": "Crisps, a couple (estimate)",
+     "kcal": 20,
+     "p": 0.2,
+     "g": 4
+    },
+    {
+     "meal": "Snacks",
+     "name": "Guinness 0.0, 440 ml can x2",
+     "kcal": 150,
+     "p": 2,
+     "g": 880
     }
    ]
   }
