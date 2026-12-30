@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:56:15.147Z",
+ "updated": "2026-12-30T11:16:29.893Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 76,
@@ -1052,7 +1052,7 @@
    "kcal": 344,
    "protein": 18,
    "burnEveryday": 2082,
-   "burnWorkouts": 0,
+   "burnWorkouts": 126,
    "items": [
     {
      "meal": "Breakfast",
@@ -1078,7 +1078,7 @@
    ]
   }
  },
- "count": 26,
+ "count": 27,
  "currentWeightsKg": {
   "Goblet squats": 15,
   "Dumbbell Romanian deadlift": 15,
@@ -1106,6 +1106,71 @@
   "Dumbbell pullovers": 10
  },
  "entries": [
+  {
+   "when": "2026-12-30T11:16:26.861Z",
+   "t": 1798629386861,
+   "kind": "timer",
+   "name": "📲 Wed 30 Dec",
+   "mins": 19.7,
+   "workMins": 13.5,
+   "kcal": 126,
+   "ex": [
+    {
+     "name": "Bent-over dumbbell rows",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Goblet squats",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell Romanian deadlift",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Hammer curls",
+     "sets": 3,
+     "secs": 90,
+     "kg": 12.5
+    },
+    {
+     "name": "Glute bridges",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shrugs",
+     "sets": 3,
+     "secs": 90,
+     "kg": 15
+    },
+    {
+     "name": "Lying tricep extensions",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "sets": 3,
+     "secs": 90,
+     "kg": 10
+    }
+   ]
+  },
   {
    "when": "2026-12-29T12:35:10.567Z",
    "t": 1798547710567,
