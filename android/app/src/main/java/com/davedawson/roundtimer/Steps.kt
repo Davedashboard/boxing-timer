@@ -77,7 +77,9 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
                 val today = LocalDate.now()
                 val groups = hc.aggregateGroupByPeriod(AggregateGroupByPeriodRequest(
                     metrics = setOf(StepsRecord.COUNT_TOTAL),
-                    timeRangeFilter = TimeRangeFilter.between(today.minusDays(28).atStartOfDay(), LocalDateTime.now()),
+                    // To the end of today: Samsung Health can write one record for the whole day, and
+                    // stopping at "now" would only count part of it.
+                    timeRangeFilter = TimeRangeFilter.between(today.minusDays(28).atStartOfDay(), today.plusDays(1).atStartOfDay()),
                     timeRangeSlicer = Period.ofDays(1)))
                 val days = JSONObject()
                 groups.forEach { g -> g.result[StepsRecord.COUNT_TOTAL]?.let { days.put(g.startTime.toLocalDate().toString(), it) } }
