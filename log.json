@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:16:29.893Z",
+ "updated": "2026-12-30T11:29:00.805Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 76,
@@ -1049,8 +1049,8 @@
    ]
   },
   "2026-12-30": {
-   "kcal": 344,
-   "protein": 18,
+   "kcal": 729,
+   "protein": 58,
    "burnEveryday": 2082,
    "burnWorkouts": 126,
    "items": [
@@ -1074,6 +1074,20 @@
      "kcal": 40,
      "p": 2.5,
      "g": 500
+    },
+    {
+     "meal": "Lunch",
+     "name": "Beef mince, egg & veg rice, 1/6 of the pan (estimate)",
+     "kcal": 275,
+     "p": 15,
+     "g": 200
+    },
+    {
+     "meal": "Lunch",
+     "name": "Tuna, 1 tin, 100 g (estimate)",
+     "kcal": 110,
+     "p": 25,
+     "g": 100
     }
    ]
   }
