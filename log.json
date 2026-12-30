@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:41:57.896Z",
+ "updated": "2026-12-30T12:54:50.931Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 76,
@@ -1117,7 +1117,11 @@
   "Bent-over rows": 15,
   "Glute bridges": 15,
   "Press-ups": 15,
-  "Dumbbell pullovers": 10
+  "Dumbbell pullovers": 10,
+  "Chest press machine": 60,
+  "Flat dumbbell chest press (gym)": 18,
+  "Cable biceps curls": 35,
+  "Cable triceps pushdowns": 27
  },
  "entries": [
   {
