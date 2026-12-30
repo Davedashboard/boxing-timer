@@ -1633,6 +1633,78 @@
    "kcal": 110,
    "p": 25,
    "g": 100
+  },
+  {
+   "id": "2026-12-30-dinner-chicken-thighs",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Chicken thighs, skinless x2 (estimate)",
+   "kcal": 360,
+   "p": 48,
+   "g": 200
+  },
+  {
+   "id": "2026-12-30-dinner-chips",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Homemade chips, light oil (estimate)",
+   "kcal": 260,
+   "p": 5,
+   "g": 200
+  },
+  {
+   "id": "2026-12-30-dinner-corn",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Corn on the cob, 2 mini cobs",
+   "kcal": 90,
+   "p": 3,
+   "g": 130
+  },
+  {
+   "id": "2026-12-30-dinner-kids-chicken",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Some of the kids' chicken, ~60 g (estimate)",
+   "kcal": 110,
+   "p": 15,
+   "g": 60
+  },
+  {
+   "id": "2026-12-30-dinner-gravy",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Gravy from the chicken juices, light (estimate)",
+   "kcal": 60,
+   "p": 1,
+   "g": 60
+  },
+  {
+   "id": "2026-12-30-dinner-spicy-sauces",
+   "date": "2026-12-30",
+   "meal": "d",
+   "name": "Spicy sauces, ~30 ml",
+   "kcal": 30,
+   "p": 0,
+   "g": 30
+  },
+  {
+   "id": "2026-12-30-snack-popcorn",
+   "date": "2026-12-30",
+   "meal": "s",
+   "name": "Popcorn, ~30 g (estimate)",
+   "kcal": 140,
+   "p": 3,
+   "g": 30
+  },
+  {
+   "id": "2026-12-30-snack-tea",
+   "date": "2026-12-30",
+   "meal": "s",
+   "name": "Tea with semi-skimmed milk x1",
+   "kcal": 15,
+   "p": 1,
+   "g": 30
   }
  ],
  "weigh": [
