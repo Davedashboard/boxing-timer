@@ -52,7 +52,7 @@ jobs:
           target: google_apis
           arch: x86_64
           script: |
-            .github/scripts/launch.sh
+            .github/scripts/launch.sh plain
             .github/scripts/launch.sh grant
 
       - name: Publish to "latest" release (open this on your phone to install)
