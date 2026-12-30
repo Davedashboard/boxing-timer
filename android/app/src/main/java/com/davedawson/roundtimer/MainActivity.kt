@@ -44,6 +44,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         main.post { if (!isDestroyed) web.evaluateJavascript("window.__steps && window.__steps($json)", null) }
     }
 
+    private val ownSteps = OwnSteps(this) { json ->
+        main.post { if (!isDestroyed) web.evaluateJavascript("window.__ownSteps && window.__ownSteps($json)", null) }
+    }
+
     /** True while a timer or run is going: keep the page running as if on screen. */
     private fun busy() = TimerService.active || RunService.active
 
@@ -403,6 +407,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         // ---- steps (Samsung Health, via Health Connect) ---- answers arrive at window.__steps
         @JavascriptInterface fun stepsRead() { main.post { steps.read() } }
         @JavascriptInterface fun stepsConnect() { main.post { steps.connect() } }
+        // ---- the app's own step count ---- answers arrive at window.__ownSteps
+        @JavascriptInterface fun ownStepsRead() { main.post { ownSteps.read() } }
+        @JavascriptInterface fun ownStepsConnect() { main.post { ownSteps.connect() } }
         @JavascriptInterface fun stepsSettings() { main.post { steps.openSettings() } }
 
         // ---- run tracking ----

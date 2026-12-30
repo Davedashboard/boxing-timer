@@ -517,8 +517,12 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="trend" id="wTrend" style="margin-top:10px"></div>
   </div>
   <div class="card">
-    <h2>Samsung Health</h2>
+    <h2>Steps</h2>
     <div id="spBody"></div>
+    <div id="spCmp" style="margin-top:10px"></div>
+    <p class="mut" id="owNote" style="margin:8px 0 0"></p>
+    <button class="btn sm acc" id="owGo" style="margin-top:8px;display:none">Count my steps</button>
+    <h2 style="margin-top:16px">Samsung Health</h2>
     <p class="mut" id="spNote" style="margin:8px 0 0"></p>
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="spGo">Connect</button><button class="btn sm" id="spSet">Health Connect settings</button></div>
   </div>
@@ -2167,18 +2171,39 @@ function spRender(){
     s==='update'?'Health Connect needs installing or updating first.':s==='none'?'This phone does not support Health Connect.':s==='error'?'Could not read your steps. Try again.':'';
   if(nat&&s==='ok'&&has) $('#spNote').textContent=(SP.sent?'Samsung Health last sent steps at '+new Date(SP.sent).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. If it’s behind, open Samsung Health, then come back. ':SP.own===false?'These steps are from another app: Samsung Health hasn’t sent any. ':'Samsung Health hasn’t sent any steps yet today. ')+$('#spNote').textContent;
   $('#spGo').style.display=nat&&(s==='connect'||s==='error'||(s==='ok'&&(!has||!SP.w)))?'':'none'; $('#spGo').textContent=s==='connect'?'Connect':s==='ok'&&!SP.w?'Add workouts':'Try again';
-  $('#spSet').style.display=nat&&s&&s!=='none'?'':'none'; $('#spSync').checked=!!st.spSync; }
+  $('#spSet').style.display=nat&&s&&s!=='none'?'':'none'; $('#spSync').checked=!!st.spSync; owRender(); }
+/* our own count (phone's step counter) runs beside Samsung Health's. st.steps is what the app shows:
+   ours from the first full day, whichever is higher on the day it started, Samsung Health's before that */
+if(!st.spSam) st.spSam={...(st.steps||{})};
+if(!st.spOwn) st.spOwn={};
+const OW={state:''}, owNative=()=>NATIVE&&typeof AndroidApp.ownStepsRead==='function';
+function spMix(){ const a=st.spSam,b=st.spOwn,f=st.spOwnFrom,m={};
+  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{ m[k]=f&&k>f&&b[k]>0?b[k]:Math.max(a[k]||0,b[k]||0); }); st.steps=m; }
+function owRender(){
+  const w=OW.state, on=!!st.spOwnFrom, n=x=>x?x.toLocaleString('en-GB'):'–', t=dayKey(Date.now());
+  $('#owNote').textContent=!owNative()?'':w==='ok'?(on&&st.spOwnFrom===t?'Counting since you switched it on today, so today is only part of a day.':'Counted by this phone whenever it’s on you.'):
+    w==='ask'||w==='denied'?'Let Fight Fit count your steps itself, using the phone’s step counter. If nothing pops up, allow Physical activity in your phone’s Settings › Apps › Fight Fit › Permissions.':
+    w==='update'?'Google Play services needs updating before Fight Fit can count steps.':w==='error'?'Could not read the phone’s step counter. It will try again in a minute.':'';
+  $('#owGo').style.display=owNative()&&(w==='ask'||w==='denied')?'':'none';
+  $('#spCmp').innerHTML=!on?'':'<div class="tdrow"><b>Compare</b><span class="grow">Fight Fit · Samsung Health</span></div>'+[0,1,2,3,4,5,6].map(i=>dShift(t,-i)).filter(k=>k>=st.spOwnFrom).map(k=>`<div class="tdrow"><b>${new Date(k+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})}</b><span class="grow">${n(st.spOwn[k])} · ${n(st.spSam[k])}</span></div>`).join(''); }
+window.__ownSteps=o=>{ OW.state=o.state; let ch=false;
+  if(o.state==='ok'){ if(!st.spOwnFrom){ st.spOwnFrom=dayKey(Date.now()); ch=true; }
+    // never let a day's total go down, in case the phone's counter is reset
+    Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>(st.spOwn[k]||0)){ st.spOwn[k]=c; ch=true; } }); }
+  if(ch){ spMix(); save(); } spRender();
+  if(o.state==='ask'&&!st.spOwnAsked){ st.spOwnAsked=1; save(); spAsk('ownStepsConnect'); } };
+$('#owGo').onclick=()=>spAsk('ownStepsConnect');
 window.__steps=o=>{ SP.state=o.state; SP.sent=+o.sent||0; SP.own=o.samsung; let ch=false;
-  if(o.state==='ok'){ const m=st.steps=st.steps||{}; Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&m[k]!==c){ m[k]=c; ch=true; } }); }
+  if(o.state==='ok'){ Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&st.spSam[k]!==c){ st.spSam[k]=c; ch=true; } }); spMix(); }
   if(o.state==='ok') SP.w=o.workouts||null;
   if(ch) save(); hcMerge(); spRender(); if($('#log').classList.contains('on')) renderLog(); if($('#food').classList.contains('on')) renderFood(); };
 $('#spGo').onclick=()=>spAsk(SP.state==='ok'&&SP.w?'stepsRead':'stepsConnect');
 $('#spSet').onclick=()=>spAsk('stepsSettings');
 $('#spSync').onchange=e=>{ st.spSync=e.target.checked; save(); };
 // refresh when the app opens or the screen comes back on, then every minute while it's showing
-const spFresh=()=>{ if(document.visibilityState==='visible'&&!seq.length&&spNative()) spAsk('stepsRead'); };
+const spFresh=()=>{ if(document.visibilityState!=='visible'||seq.length) return; if(spNative()) spAsk('stepsRead'); if(owNative()) spAsk('ownStepsRead'); };
 window.__resume=spFresh; document.addEventListener('visibilitychange',spFresh); setInterval(spFresh,60000);
-spRender(); if(spNative()) spAsk('stepsRead');
+spRender(); if(spNative()) spAsk('stepsRead'); if(owNative()) spAsk('ownStepsRead');
 
 /* ---------- workouts from Samsung Health, skipping any already in the history ---------- */
 const hcFam=n=>/\b(run|running|jog)\b/i.test(n)?'run':/\b(walk|walking|hike|hiking)\b/i.test(n)?'walk':/\b(cycle|cycling|bike|biking|ride)\b/i.test(n)?'cycle':/\bswim/i.test(n)?'swim':/stretch|yoga|flexib/i.test(n)?'flex':'gym';
@@ -2220,7 +2245,7 @@ function syPayload(){
   const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
     food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
   const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
-  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{}}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{},stepsCounted:st.spOwn||{},stepsSamsung:st.spSam||{}}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
@@ -2229,7 +2254,9 @@ let syBusy=false;
 async function syncNow(force){
   if(!SY.tok||!SY.repo||syBusy||!navigator.onLine) return;
   const body=syPayload(), h=syHash(body.replace(/"updated":"[^"]*",/,''));
-  if(!force&&h===SY.hash) return;
+  // steps change all day long: on their own they only go up every 10 minutes
+  const hr=syHash(JSON.stringify({...JSON.parse(body),updated:0,steps:0,stepsCounted:0,stepsSamsung:0}));
+  if(!force&&(h===SY.hash||(hr===SY.hashRest&&Date.now()-SY.at<600000))) return;
   syBusy=true;
   const url=`https://api.github.com/repos/${SY.repo}/contents/${SY.path}`, H={Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'};
   try{
@@ -2237,12 +2264,14 @@ async function syncNow(force){
     if(g.ok) sha=(await g.json()).sha; else if(g.status!==404) throw new Error(g.status===401?'Token not accepted':'GitHub said '+g.status);
     const p=await fetch(url,{method:'PUT',headers:H,body:JSON.stringify({message:'Workout history sync',content:btoa(unescape(encodeURIComponent(body))),...(SY.branch?{branch:SY.branch}:{}),...(sha?{sha}:{})})});
     if(!p.ok) throw new Error(p.status===404?'Repo not found or token lacks access':p.status===401?'Token not accepted':'GitHub said '+p.status);
-    SY.hash=h; SY.at=Date.now(); SY.err='';
+    SY.hash=h; SY.hashRest=hr; SY.at=Date.now(); SY.err='';
   }catch(e){ SY.err=e.message||'Sync failed'; }
   syBusy=false; sySave(); syRender();
 }
 function syncSoon(ms){ clearTimeout(syncSoon.t); syncSoon.t=setTimeout(()=>syncNow(false),ms||3000); }
 const _save=save; save=function(){ _save(); fxRemind(); syncSoon(); };
+// Dave asked for daily steps to go with the sync (30 Dec 2026): switched on once, the toggle still turns it off
+if(SY.tok&&!st.spSyncSet){ st.spSyncSet=1; st.spSync=true; save(); spRender(); }
 $('#syRepo').value=SY.repo; $('#syTok').value=SY.tok; syRender();
 $('#sySave').onclick=()=>{ SY.repo=$('#syRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''); SY.tok=$('#syTok').value.trim(); SY.err=''; sySave(); syRender(); toast('Syncing…'); syncNow(true); };
 addEventListener('online',()=>syncSoon(1000));
