@@ -33,7 +33,8 @@ import java.time.Period
  * Daily step totals and workouts from Health Connect, which Samsung Health writes to once linked.
  * Read-only, and only while the app is open. [reply] gets a JSON object:
  * {"state":"ok|connect|update|none|error", "days":{"2026-12-30":8123,…},
- *  "workouts":[{"id","type","title","start","end","km","kcal"}]}   (no "workouts" = not allowed to read them)
+ *  "workouts":[{"id","type","title","start","end","km","kcal"}],   (no "workouts" = not allowed to read them)
+ *  "sent":ms, "samsung":true}   (when Samsung Health last passed on today's steps; whether the steps are its own)
  */
 class Steps(private val activity: AppCompatActivity, private val reply: (String) -> Unit) {
     private val scope = MainScope()
@@ -47,10 +48,12 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
     private val ask: ActivityResultLauncher<Set<String>> =
         activity.registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { read() }
 
-    private fun send(state: String, days: JSONObject? = null, workouts: JSONArray? = null) =
+    private fun send(state: String, days: JSONObject? = null, workouts: JSONArray? = null, sent: Long = 0L, own: Boolean = false) =
         reply(JSONObject().put("state", state).apply {
             if (days != null) put("days", days)
             if (workouts != null) put("workouts", workouts)
+            if (sent > 0) put("sent", sent)
+            put("samsung", own)
         }.toString())
 
     /** The client, or null after telling the page why there isn't one. */
@@ -75,20 +78,35 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
                 // Health Connect only hands over the 30 days before access was given.
                 // Aggregating (not adding up records) stops phone + watch steps being counted twice.
                 val today = LocalDate.now()
-                val groups = hc.aggregateGroupByPeriod(AggregateGroupByPeriodRequest(
+                suspend fun daily(from: Set<DataOrigin>) = hc.aggregateGroupByPeriod(AggregateGroupByPeriodRequest(
                     metrics = setOf(StepsRecord.COUNT_TOTAL),
                     // To the end of today: Samsung Health can write one record for the whole day, and
                     // stopping at "now" would only count part of it.
                     timeRangeFilter = TimeRangeFilter.between(today.minusDays(28).atStartOfDay(), today.plusDays(1).atStartOfDay()),
-                    timeRangeSlicer = Period.ofDays(1)))
+                    timeRangeSlicer = Period.ofDays(1),
+                    dataOriginFilter = from))
+                    .mapNotNull { g -> g.result[StepsRecord.COUNT_TOTAL]?.let { g.startTime.toLocalDate().toString() to it } }
+                // Samsung Health's own steps, so the numbers match it; other apps' only if it has sent none.
+                val own = daily(samsung)
                 val days = JSONObject()
-                groups.forEach { g -> g.result[StepsRecord.COUNT_TOTAL]?.let { days.put(g.startTime.toLocalDate().toString(), it) } }
+                (own.ifEmpty { daily(emptySet()) }).forEach { (day, n) -> days.put(day, n) }
+                val sent = try { lastSent(hc) } catch (e: CancellationException) { throw e } catch (e: Exception) { 0L }
                 val workouts = if (exercise in granted) try { workouts(hc, granted) } catch (e: CancellationException) { throw e } catch (e: Exception) { null } else null
-                send("ok", days, workouts)
+                send("ok", days, workouts, sent, own.isNotEmpty())
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) { send("error") }
         }
+    }
+
+    /** When Samsung Health last passed on any of today's steps (ms), or 0. It does this in its own time. */
+    private suspend fun lastSent(hc: HealthConnectClient): Long {
+        val today = LocalDate.now()
+        return hc.readRecords(ReadRecordsRequest(
+            recordType = StepsRecord::class,
+            timeRangeFilter = TimeRangeFilter.between(today.atStartOfDay(), today.plusDays(1).atStartOfDay()),
+            dataOriginFilter = samsung,
+            ascendingOrder = false)).records.maxOfOrNull { it.metadata.lastModifiedTime.toEpochMilli() } ?: 0L
     }
 
     /** Workouts recorded in Samsung Health over the last week (other apps' are ignored). */

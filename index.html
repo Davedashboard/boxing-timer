@@ -2165,16 +2165,19 @@ function spRender(){
     s==='ok'?(has?(SP.w?'Steps and workouts come from Samsung Health. Workouts you’ve already logged here are skipped. Steps don’t change your calories.':'Steps are on. Tap Add workouts to bring those in too.'):'Connected, but no steps yet. In Samsung Health, open Settings, then Health Connect, and allow Steps.'):
     s==='connect'?'In Samsung Health, open Settings, then Health Connect, and allow everything. Then tap Connect here and allow all.':
     s==='update'?'Health Connect needs installing or updating first.':s==='none'?'This phone does not support Health Connect.':s==='error'?'Could not read your steps. Try again.':'';
+  if(nat&&s==='ok'&&has) $('#spNote').textContent=(SP.sent?'Samsung Health last sent steps at '+new Date(SP.sent).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. If it’s behind, open Samsung Health, then come back. ':SP.own===false?'These steps are from another app: Samsung Health hasn’t sent any. ':'Samsung Health hasn’t sent any steps yet today. ')+$('#spNote').textContent;
   $('#spGo').style.display=nat&&(s==='connect'||s==='error'||(s==='ok'&&(!has||!SP.w)))?'':'none'; $('#spGo').textContent=s==='connect'?'Connect':s==='ok'&&!SP.w?'Add workouts':'Try again';
   $('#spSet').style.display=nat&&s&&s!=='none'?'':'none'; $('#spSync').checked=!!st.spSync; }
-window.__steps=o=>{ SP.state=o.state; let ch=false;
+window.__steps=o=>{ SP.state=o.state; SP.sent=+o.sent||0; SP.own=o.samsung; let ch=false;
   if(o.state==='ok'){ const m=st.steps=st.steps||{}; Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&m[k]!==c){ m[k]=c; ch=true; } }); }
   if(o.state==='ok') SP.w=o.workouts||null;
   if(ch) save(); hcMerge(); spRender(); if($('#log').classList.contains('on')) renderLog(); if($('#food').classList.contains('on')) renderFood(); };
 $('#spGo').onclick=()=>spAsk(SP.state==='ok'&&SP.w?'stepsRead':'stepsConnect');
 $('#spSet').onclick=()=>spAsk('stepsSettings');
 $('#spSync').onchange=e=>{ st.spSync=e.target.checked; save(); };
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&!seq.length&&spNative()) spAsk('stepsRead'); });
+// refresh when the app opens or the screen comes back on, then every minute while it's showing
+const spFresh=()=>{ if(document.visibilityState==='visible'&&!seq.length&&spNative()) spAsk('stepsRead'); };
+window.__resume=spFresh; document.addEventListener('visibilitychange',spFresh); setInterval(spFresh,60000);
 spRender(); if(spNative()) spAsk('stepsRead');
 
 /* ---------- workouts from Samsung Health, skipping any already in the history ---------- */

@@ -76,6 +76,12 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         startHeartbeat()
     }
 
+    /** Screen back on, or app reopened: fetch the latest steps. */
+    override fun onResume() {
+        super.onResume()
+        web.evaluateJavascript("window.__resume && window.__resume()", null)
+    }
+
     override fun onStart() {
         super.onStart()
         inBackground = false
