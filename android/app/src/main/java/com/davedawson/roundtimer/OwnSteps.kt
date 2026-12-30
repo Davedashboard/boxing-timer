@@ -27,7 +27,8 @@ import java.util.concurrent.TimeUnit
  * {"state":"ok|ask|denied|update|error", "days":{"2026-12-30":812,…}}
  */
 class OwnSteps(private val activity: AppCompatActivity, private val reply: (String) -> Unit) {
-    private val prefs = activity.getSharedPreferences("ownsteps", Context.MODE_PRIVATE)
+    // Lazy: this object is made before the activity has a context, and asking then crashes the app at launch
+    private val prefs by lazy { activity.getSharedPreferences("ownsteps", Context.MODE_PRIVATE) }
 
     // Must be registered while the activity is being created
     private val ask: ActivityResultLauncher<String> =

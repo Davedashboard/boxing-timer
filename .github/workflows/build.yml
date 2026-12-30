@@ -38,6 +38,23 @@ jobs:
           name: RoundTimer
           path: RoundTimer.apk
 
+      # Never publish a build that can't open
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Check the app opens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: |
+            .github/scripts/launch.sh
+            .github/scripts/launch.sh grant
+
       - name: Publish to "latest" release (open this on your phone to install)
         if: github.ref == 'refs/heads/main'
         env:
