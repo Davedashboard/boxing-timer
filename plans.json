@@ -550,6 +550,111 @@
      "kg": 10
     }
    ]
+  },
+  {
+   "id": "2026-12-31-gym-chest-arms-core",
+   "name": "📲 Thu 31 Dec — gym: chest, arms & core (2 light chest press sets first)",
+   "cfg": {
+    "work": 45,
+    "rest": 60,
+    "ready": 10,
+    "sets": 1,
+    "order": "circuit",
+    "setRest": 0,
+    "count": 20,
+    "focus": "chestarms"
+   },
+   "list": [
+    {
+     "name": "Chest press machine",
+     "kg": 60,
+     "cat": "chest"
+    },
+    {
+     "name": "Hanging knee raises",
+     "cat": "core"
+    },
+    {
+     "name": "Chest press machine",
+     "kg": 60,
+     "cat": "chest"
+    },
+    {
+     "name": "Hanging knee raises",
+     "cat": "core"
+    },
+    {
+     "name": "Chest press machine",
+     "kg": 60,
+     "cat": "chest"
+    },
+    {
+     "name": "Hanging knee raises",
+     "cat": "core"
+    },
+    {
+     "name": "Chest press machine",
+     "kg": 60,
+     "cat": "chest"
+    },
+    {
+     "name": "Flat dumbbell chest press (gym)",
+     "kg": 18,
+     "cat": "chest"
+    },
+    {
+     "name": "Flat dumbbell chest press (gym)",
+     "kg": 18,
+     "cat": "chest"
+    },
+    {
+     "name": "Flat dumbbell chest press (gym)",
+     "kg": 18,
+     "cat": "chest"
+    },
+    {
+     "name": "Cable biceps curls",
+     "kg": 35,
+     "cat": "biceps"
+    },
+    {
+     "name": "Cable triceps pushdowns",
+     "kg": 27,
+     "cat": "triceps"
+    },
+    {
+     "name": "Cable biceps curls",
+     "kg": 35,
+     "cat": "biceps"
+    },
+    {
+     "name": "Cable triceps pushdowns",
+     "kg": 27,
+     "cat": "triceps"
+    },
+    {
+     "name": "Cable biceps curls",
+     "kg": 35,
+     "cat": "biceps"
+    },
+    {
+     "name": "Cable triceps pushdowns",
+     "kg": 27,
+     "cat": "triceps"
+    },
+    {
+     "name": "Press-ups"
+    },
+    {
+     "name": "Plank"
+    },
+    {
+     "name": "Press-ups"
+    },
+    {
+     "name": "Plank"
+    }
+   ]
   }
  ],
  "log": [
