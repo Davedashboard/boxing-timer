@@ -40,6 +40,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     private lateinit var web: WebView
 
+    private val steps = Steps(this) { json ->
+        main.post { if (!isDestroyed) web.evaluateJavascript("window.__steps && window.__steps($json)", null) }
+    }
+
     /** True while a timer or run is going: keep the page running as if on screen. */
     private fun busy() = TimerService.active || RunService.active
 
@@ -299,6 +303,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
     override fun onDestroy() {
         main.removeCallbacks(heartbeat)
+        steps.close()
         if (TimerService.active) TimerService.stop(this)
         stopVoice()
         abandonFocus()
@@ -388,6 +393,11 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         @JavascriptInterface
         fun notificationsOn(): Boolean =
             getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+
+        // ---- steps (Samsung Health, via Health Connect) ---- answers arrive at window.__steps
+        @JavascriptInterface fun stepsRead() { main.post { steps.read() } }
+        @JavascriptInterface fun stepsConnect() { main.post { steps.connect() } }
+        @JavascriptInterface fun stepsSettings() { main.post { steps.openSettings() } }
 
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */

@@ -508,6 +508,12 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="trend" id="wTrend" style="margin-top:10px"></div>
   </div>
   <div class="card">
+    <h2>Steps</h2>
+    <div id="spBody"></div>
+    <p class="mut" id="spNote" style="margin:8px 0 0"></p>
+    <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="spGo">Connect</button><button class="btn sm" id="spSet">Health Connect settings</button></div>
+  </div>
+  <div class="card">
     <h2>Weigh-ins</h2>
     <div id="wList"></div>
     <button class="btn sm" id="wMore" style="margin-top:8px">Show all</button>
@@ -553,6 +559,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   <div class="card">
     <h2>Claude can see</h2>
     <div class="row"><label>Body fat, visceral fat &amp; BMI<span class="hint">Dates and weights always go with Sync to Claude. If your repo is public, so is anything synced.</span></label><label class="toggle"><input type="checkbox" id="wSyncAll"><span></span></label></div>
+    <div class="row"><label>Daily steps<span class="hint">Off means your steps stay on this phone.</span></label><label class="toggle"><input type="checkbox" id="spSync"><span></span></label></div>
   </div>
   <div class="card">
     <h2>Import weigh-ins</h2>
@@ -2107,6 +2114,31 @@ function checkPlans(){
 checkPlans();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !seq.length){ checkPlans(); syncSoon(500); } });
 
+/* ---------- steps from Samsung Health, via Health Connect ---------- */
+const SP={state:''}, spNative=()=>NATIVE&&typeof AndroidApp.stepsRead==='function';
+function spAsk(fn){ try{ AndroidApp[fn](); }catch(e){} }
+function spRender(){
+  const all=st.steps||{}, now=new Date(), ks=[...Array(7)].map((_,i)=>dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i,12).getTime()));
+  const v=ks.map(k=>all[k]||0), full=ks.slice(0,6).map(k=>all[k]).filter(x=>x>0), avg=full.length?Math.round(full.reduce((a,b)=>a+b,0)/full.length):0, top=Math.max(...v,1), n=x=>x.toLocaleString('en-GB');
+  const has=v.some(x=>x>0), W=340, bw=W/7;
+  $('#spBody').innerHTML=!has?'':`<div class="dstats"><div><b>${n(v[6])}</b><span>today</span></div><div><b>${avg?n(avg):'–'}</b><span>daily average</span></div></div><svg viewBox="0 0 ${W} 112" style="margin-top:12px" role="img" aria-label="Steps, last 7 days">`+
+    v.map((x,i)=>{ const h=x?Math.max(3,72*x/top):0, cx=i*bw+bw/2; return `<rect x="${(cx-15).toFixed(1)}" y="${(90-h).toFixed(1)}" width="30" height="${h.toFixed(1)}" rx="4" fill="#ffb020" fill-opacity="${i===6?1:.55}"/><text x="${cx.toFixed(1)}" y="${(85-h).toFixed(1)}" text-anchor="middle" font-size="11" fill="#9aa0aa">${x?(x>=1000?r1(x/1000)+'k':x):'–'}</text><text x="${cx.toFixed(1)}" y="106" text-anchor="middle" font-size="11" fill="#9aa0aa">${new Date(ks[i]+'T12:00').toLocaleDateString('en-GB',{weekday:'short'})}</text>`; }).join('')+'</svg>';
+  const s=SP.state, nat=spNative();
+  $('#spNote').textContent=!nat?(NATIVE?'Install the latest app build to see your steps.':'Steps need the Android app.'):
+    s==='ok'?(has?'From Samsung Health, through Health Connect. Not added to your calories.':'Connected, but no steps yet. In Samsung Health, open Settings, then Health Connect, and allow Steps.'):
+    s==='connect'?'Turn on Steps for Health Connect in Samsung Health’s settings, then tap Connect and allow Fight Fit to read them.':
+    s==='update'?'Health Connect needs installing or updating first.':s==='none'?'This phone does not support Health Connect.':s==='error'?'Could not read your steps. Try again.':'';
+  $('#spGo').style.display=nat&&(s==='connect'||s==='error'||(s==='ok'&&!has))?'':'none'; $('#spGo').textContent=s==='connect'?'Connect':'Try again';
+  $('#spSet').style.display=nat&&s&&s!=='none'?'':'none'; $('#spSync').checked=!!st.spSync; }
+window.__steps=o=>{ SP.state=o.state; let ch=false;
+  if(o.state==='ok'){ const m=st.steps=st.steps||{}; Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&m[k]!==c){ m[k]=c; ch=true; } }); }
+  if(ch) save(); spRender(); };
+$('#spGo').onclick=()=>spAsk(SP.state==='ok'?'stepsRead':'stepsConnect');
+$('#spSet').onclick=()=>spAsk('stepsSettings');
+$('#spSync').onchange=e=>{ st.spSync=e.target.checked; save(); };
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&!seq.length&&spNative()) spAsk('stepsRead'); });
+spRender(); if(spNative()) spAsk('stepsRead');
+
 /* ---------- sync history to GitHub so Claude can read it (log.json) ---------- */
 const SY_KEY=KEY+'.sync';
 let SY={repo:'Davedashboard/boxing-timer',branch:'workout-log',path:'log.json',tok:'',hash:'',at:0,err:''};
@@ -2122,7 +2154,7 @@ function syPayload(){
   const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
     food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
   const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
-  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{}}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
