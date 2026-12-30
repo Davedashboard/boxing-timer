@@ -498,6 +498,58 @@
      "name": "Leg raises"
     }
    ]
+  },
+  {
+   "id": "2026-12-30-quick-20",
+   "name": "📲 Wed 30 Dec — quick 20 min, back, legs & arms",
+   "cfg": {
+    "work": 30,
+    "rest": 10,
+    "ready": 10,
+    "sets": 3,
+    "order": "circuit",
+    "setRest": 60,
+    "count": 9,
+    "focus": "full"
+   },
+   "list": [
+    {
+     "name": "Bent-over dumbbell rows",
+     "kg": 15
+    },
+    {
+     "name": "Goblet squats",
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shoulder press",
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell Romanian deadlift",
+     "kg": 15
+    },
+    {
+     "name": "Hammer curls",
+     "kg": 12.5
+    },
+    {
+     "name": "Glute bridges",
+     "kg": 15
+    },
+    {
+     "name": "Dumbbell shrugs",
+     "kg": 15
+    },
+    {
+     "name": "Lying tricep extensions",
+     "kg": 10
+    },
+    {
+     "name": "Delt raises",
+     "kg": 10
+    }
+   ]
   }
  ],
  "log": [
