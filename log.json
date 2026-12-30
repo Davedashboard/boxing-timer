@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:40:53.036Z",
+ "updated": "2026-12-30T18:40:29.847Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 74,
@@ -168,13 +168,13 @@
   "wtime": "07:30"
  },
  "steps": {
-  "2026-12-30": 1646
+  "2026-12-30": 2709
  },
  "stepsCounted": {
-  "2026-12-30": 33
+  "2026-12-30": 1121
  },
  "stepsSamsung": {
-  "2026-12-30": 1646
+  "2026-12-30": 2709
  },
  "food": {
   "2026-12-12": {
@@ -1058,8 +1058,8 @@
    ]
   },
   "2026-12-30": {
-   "kcal": 729,
-   "protein": 58,
+   "kcal": 1794,
+   "protein": 134,
    "burnEveryday": 2082,
    "burnWorkouts": 126,
    "items": [
@@ -1097,6 +1097,61 @@
      "kcal": 110,
      "p": 25,
      "g": 100
+    },
+    {
+     "meal": "Dinner",
+     "name": "Chicken thighs, skinless x2 (estimate)",
+     "kcal": 360,
+     "p": 48,
+     "g": 200
+    },
+    {
+     "meal": "Dinner",
+     "name": "Homemade chips, light oil (estimate)",
+     "kcal": 260,
+     "p": 5,
+     "g": 200
+    },
+    {
+     "meal": "Dinner",
+     "name": "Corn on the cob, 2 mini cobs",
+     "kcal": 90,
+     "p": 3,
+     "g": 130
+    },
+    {
+     "meal": "Dinner",
+     "name": "Some of the kids' chicken, ~60 g (estimate)",
+     "kcal": 110,
+     "p": 15,
+     "g": 60
+    },
+    {
+     "meal": "Dinner",
+     "name": "Gravy from the chicken juices, light (estimate)",
+     "kcal": 60,
+     "p": 1,
+     "g": 60
+    },
+    {
+     "meal": "Dinner",
+     "name": "Spicy sauces, ~30 ml",
+     "kcal": 30,
+     "g": 30
+    },
+    {
+     "meal": "Snacks",
+     "name": "Popcorn, ~30 g (estimate)",
+     "kcal": 140,
+     "p": 3,
+     "g": 30
+    },
+    {
+     "meal": "Snacks",
+     "name": "Tea with semi-skimmed milk x1",
+     "kcal": 15,
+     "p": 1,
+     "g": 30
     }
    ]
   }
