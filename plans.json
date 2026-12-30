@@ -1510,6 +1510,24 @@
    "kcal": 220,
    "p": 0,
    "g": 130
+  },
+  {
+   "id": "2026-12-30-lunch-beef-egg-rice",
+   "date": "2026-12-30",
+   "meal": "l",
+   "name": "Beef mince, egg & veg rice, 1/6 of the pan (estimate)",
+   "kcal": 275,
+   "p": 15,
+   "g": 200
+  },
+  {
+   "id": "2026-12-30-lunch-tuna",
+   "date": "2026-12-30",
+   "meal": "l",
+   "name": "Tuna, 1 tin, 100 g (estimate)",
+   "kcal": 110,
+   "p": 25,
+   "g": 100
   }
  ],
  "weigh": [
