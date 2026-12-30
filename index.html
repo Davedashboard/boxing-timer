@@ -508,7 +508,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="trend" id="wTrend" style="margin-top:10px"></div>
   </div>
   <div class="card">
-    <h2>Steps</h2>
+    <h2>Samsung Health</h2>
     <div id="spBody"></div>
     <p class="mut" id="spNote" style="margin:8px 0 0"></p>
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="spGo">Connect</button><button class="btn sm" id="spSet">Health Connect settings</button></div>
@@ -1114,6 +1114,7 @@ $('#sexSeg').addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)retur
 const goAbout=()=>{ goTab('me'); $('#meAbout').scrollIntoView(); };
 $('#toMe').onclick=goAbout;
 
+const SP={state:'',w:null}; // Samsung Health link
 /* ---------- weights & log ---------- */
 const kgAble=e=>!['cardio','fight'].includes(e.cat);
 function setKg(id,v){ v=Math.round(v*2)/2; if(v>0) st.wt[id]=v; else delete st.wt[id]; save(); }
@@ -1155,6 +1156,7 @@ $('#lwAdd').onclick=()=>{
 };
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function renderLog(){
+  hcMerge();
   const wk=Date.now()-7*864e5, recent=st.log.filter(s=>s.t>=wk&&s.kind!=='rest');
   const mins=Math.round(recent.reduce((a,s)=>a+s.secs,0)/60), kc=recent.reduce((a,s)=>a+(s.kcal||0),0);
   const days=new Set(recent.map(s=>dayKey(s.t))).size;
@@ -1177,8 +1179,8 @@ function logItem(s){
   if(s.kind==='run') return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}🏃 Run · ${(s.km||0).toFixed(2)} km</b>
     <small>${tm} · ${fmt(s.secs)} · ${paceStr(s.secs,s.km)} /km${s.kcal?` · ~${s.kcal} kcal`:''}</small>${note}</div><span class="mut">›</span></div>`;
   const det= s.kind==='manual' ? '' : (s.ex||[]).map(x=>esc(x.name)+(x.kg?` ${r1(x.kg)}kg`:'')+(x.sets>1?` ×${x.sets}`:'')).join(' · ');
-  return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}${esc(s.name)}</b>${s.manual?' <span class="mut">(logged)</span>':''}
-    <small>${tm} · ${fmt(s.secs)}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}${note}</div><span class="mut">›</span></div>`;
+  return `<div class="logitem tap" data-open="${s.t}"><div class="grow"><b>${r}${esc(s.name)}</b>${s.hc?' <span class="mut">(Samsung Health)</span>':s.manual?' <span class="mut">(logged)</span>':''}
+    <small>${tm} · ${fmt(s.secs)}${s.km?` · ${s.km.toFixed(2)} km`:''}${s.kcal?` · ${s.kind==="manual"?"":"~"}${s.kcal} kcal`:''}</small>${det?`<small>${det}</small>`:''}${note}</div><span class="mut">›</span></div>`;
 }
 function renderCal(){
   if(!CAL.sel) CAL.sel=dayKey(Date.now());
@@ -1239,11 +1241,12 @@ function openDetail(t,fresh){
   const e=st.log.find(s=>s.t===t); if(!e) return;
   DET.t=t; DET.rate=e.rate||0; DET.delArm=0; $('#detDel').textContent='Delete';
   $('#detTitle').textContent= e.kind==='run' ? 'RUN' : e.name.toUpperCase();
-  $('#detWhen').textContent=new Date(e.t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Date(e.t).toTimeString().slice(0,5)+(e.manual||e.kind==='manual'?' · logged by hand':'');
+  $('#detWhen').textContent=new Date(e.t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+new Date(e.t).toTimeString().slice(0,5)+(e.hc?' · from Samsung Health':e.manual||e.kind==='manual'?' · logged by hand':'');
   $('#detSavedMsg').style.display=fresh?'':'none';
   const S=[['Total time',fmt(e.secs)]];
   if(e.kind==='run'){ S.push(['Distance',(e.km||0).toFixed(2)+' km'],['Avg pace',paceStr(e.secs,e.km)+' /km']); }
-  else if(e.workSecs&&e.workSecs!==e.secs) S.push(['Working',fmt(e.workSecs)]);
+  else if(e.km) S.push(['Distance',e.km.toFixed(2)+' km']);
+  if(e.kind!=='run'&&e.workSecs&&e.workSecs!==e.secs) S.push(['Working',fmt(e.workSecs)]);
   if(e.kind!=='run'&&e.ex&&e.ex.length) S.push(['Exercises',e.ex.length]);
   S.push(['Calories',e.kcal?'~'+e.kcal:'–']);
   $('#detStats').innerHTML=S.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
@@ -1763,6 +1766,7 @@ function foodAdd(k,it){ it.id=it.id||('f'+Date.now()+Math.random().toString(36).
   const r={name:it.name,kcal:it.kcal,p:it.p||0,g:it.g||0,per:it.per||null,...(it.q?{q:it.q}:{})};
   st.recent=[r,...st.recent.filter(x=>savedKey(x)!==savedKey(r))].slice(0,40); save(); }
 function renderFood(){
+  hcMerge();
   const k=FD.day, today=dayKey(Date.now()), d=dParse(k);
   $('#fTitle').textContent=(k===today?'TODAY · ':'')+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
   const mon=dShift(k,-((d.getDay()+6)%7)); let w='';
@@ -2109,13 +2113,13 @@ function importPlans(data){
   else if(meals) toast(meals+' food item'+(meals>1?'s':'')+' added from Claude');
 }
 function checkPlans(){
-  fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).catch(()=>{});
+  fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).then(()=>hcMerge()).catch(()=>{});
 }
 checkPlans();
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible' && !seq.length){ checkPlans(); syncSoon(500); } });
 
 /* ---------- steps from Samsung Health, via Health Connect ---------- */
-const SP={state:''}, spNative=()=>NATIVE&&typeof AndroidApp.stepsRead==='function';
+const spNative=()=>NATIVE&&typeof AndroidApp.stepsRead==='function';
 function spAsk(fn){ try{ AndroidApp[fn](); }catch(e){} }
 function spRender(){
   const all=st.steps||{}, now=new Date(), ks=[...Array(7)].map((_,i)=>dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i,12).getTime()));
@@ -2125,19 +2129,45 @@ function spRender(){
     v.map((x,i)=>{ const h=x?Math.max(3,72*x/top):0, cx=i*bw+bw/2; return `<rect x="${(cx-15).toFixed(1)}" y="${(90-h).toFixed(1)}" width="30" height="${h.toFixed(1)}" rx="4" fill="#ffb020" fill-opacity="${i===6?1:.55}"/><text x="${cx.toFixed(1)}" y="${(85-h).toFixed(1)}" text-anchor="middle" font-size="11" fill="#9aa0aa">${x?(x>=1000?r1(x/1000)+'k':x):'–'}</text><text x="${cx.toFixed(1)}" y="106" text-anchor="middle" font-size="11" fill="#9aa0aa">${new Date(ks[i]+'T12:00').toLocaleDateString('en-GB',{weekday:'short'})}</text>`; }).join('')+'</svg>';
   const s=SP.state, nat=spNative();
   $('#spNote').textContent=!nat?(NATIVE?'Install the latest app build to see your steps.':'Steps need the Android app.'):
-    s==='ok'?(has?'From Samsung Health, through Health Connect. Not added to your calories.':'Connected, but no steps yet. In Samsung Health, open Settings, then Health Connect, and allow Steps.'):
-    s==='connect'?'Turn on Steps for Health Connect in Samsung Health’s settings, then tap Connect and allow Fight Fit to read them.':
+    s==='ok'?(has?(SP.w?'Steps and workouts come from Samsung Health. Workouts you’ve already logged here are skipped. Steps don’t change your calories.':'Steps are on. Tap Add workouts to bring those in too.'):'Connected, but no steps yet. In Samsung Health, open Settings, then Health Connect, and allow Steps.'):
+    s==='connect'?'In Samsung Health, open Settings, then Health Connect, and allow everything. Then tap Connect here and allow all.':
     s==='update'?'Health Connect needs installing or updating first.':s==='none'?'This phone does not support Health Connect.':s==='error'?'Could not read your steps. Try again.':'';
-  $('#spGo').style.display=nat&&(s==='connect'||s==='error'||(s==='ok'&&!has))?'':'none'; $('#spGo').textContent=s==='connect'?'Connect':'Try again';
+  $('#spGo').style.display=nat&&(s==='connect'||s==='error'||(s==='ok'&&(!has||!SP.w)))?'':'none'; $('#spGo').textContent=s==='connect'?'Connect':s==='ok'&&!SP.w?'Add workouts':'Try again';
   $('#spSet').style.display=nat&&s&&s!=='none'?'':'none'; $('#spSync').checked=!!st.spSync; }
 window.__steps=o=>{ SP.state=o.state; let ch=false;
   if(o.state==='ok'){ const m=st.steps=st.steps||{}; Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&m[k]!==c){ m[k]=c; ch=true; } }); }
-  if(ch) save(); spRender(); };
-$('#spGo').onclick=()=>spAsk(SP.state==='ok'?'stepsRead':'stepsConnect');
+  if(o.state==='ok') SP.w=o.workouts||null;
+  if(ch) save(); hcMerge(); spRender(); if($('#log').classList.contains('on')) renderLog(); if($('#food').classList.contains('on')) renderFood(); };
+$('#spGo').onclick=()=>spAsk(SP.state==='ok'&&SP.w?'stepsRead':'stepsConnect');
 $('#spSet').onclick=()=>spAsk('stepsSettings');
 $('#spSync').onchange=e=>{ st.spSync=e.target.checked; save(); };
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&!seq.length&&spNative()) spAsk('stepsRead'); });
 spRender(); if(spNative()) spAsk('stepsRead');
+
+/* ---------- workouts from Samsung Health, skipping any already in the history ---------- */
+const hcFam=n=>/\b(run|running|jog)\b/i.test(n)?'run':/\b(walk|walking|hike|hiking)\b/i.test(n)?'walk':/\b(cycle|cycling|bike|biking|ride)\b/i.test(n)?'cycle':/\bswim/i.test(n)?'swim':/stretch|yoga|flexib/i.test(n)?'flex':'gym';
+const hcEntryFam=s=>s.kind==='run'?'run':s.fx?'flex':hcFam(s.name||'');
+function hcMerge(){
+  if(!SP.w) return; const H=st.hc=st.hc||{from:dayKey(Date.now()),seen:{}}; let ch=false;
+  const ws=SP.w.filter(w=>dayKey(w.start)>=H.from&&w.end-w.start>=60000).sort((a,b)=>a.start-b.start);
+  const own=st.log.filter(s=>!s.hc&&s.kind!=='rest'), used=new Set(), dup=new Set();
+  // 1) recorded live in this app: same if the times overlap (runs are stamped at the start, workouts at the end)
+  const live=own.filter(s=>!s.chat&&!s.manual&&s.kind!=='manual');
+  ws.forEach(w=>live.forEach(s=>{ const len=(s.secs||0)*1000, a=s.kind==='run'?s.t:s.t-len, b=a+len, o=Math.min(b,w.end)-Math.max(a,w.start);
+    if(o>0&&o>=.5*Math.min(len,w.end-w.start)) dup.add(w.id); }));
+  // 2) logged by hand or by Claude, so the time is only rough: same day and same sort of exercise, closest length first
+  const loose=own.filter(s=>!live.includes(s)), pairs=[];
+  ws.forEach(w=>{ if(dup.has(w.id)) return; loose.forEach(s=>{ if(dayKey(s.t)===dayKey(w.start)&&hcEntryFam(s)===hcFam(w.type)) pairs.push([Math.abs((w.end-w.start)/1000-(s.secs||0)),w,s]); }); });
+  pairs.sort((a,b)=>a[0]-b[0]).forEach(([,w,s])=>{ if(!dup.has(w.id)&&!used.has(s)){ dup.add(w.id); used.add(s); if(!s.kcal&&w.kcal>0){ s.kcal=Math.round(w.kcal); ch=true; } } });
+  ws.forEach(w=>{ const old=st.log.find(s=>s.hc===w.id);
+    if(dup.has(w.id)){ if(old){ st.log=st.log.filter(s=>s!==old); delete H.seen[w.id]; ch=true; } return; }
+    const secs=Math.round((w.end-w.start)/1000), km=Math.round((w.km||0)*100)/100, kcal=Math.round(w.kcal||0), run=w.type==='Run'&&km>0;
+    if(old){ if(old.secs!==secs||(old.km||0)!==km||(kcal&&old.kcal!==kcal)){ Object.assign(old,{secs,workSecs:secs,kcal:kcal||old.kcal}); if(km) old.km=km; ch=true; } return; }
+    if(H.seen[w.id]) return; // deleted by hand: leave it deleted
+    let t=w.start; while(st.log.some(s=>s.t===t)) t++;
+    const en={t,kind:run?'run':'manual',name:w.type==='Workout'&&w.title?w.title:w.type,secs,workSecs:secs,kcal,ex:[],hc:w.id}; if(km) en.km=km; if(run) en.splits=[];
+    st.log.push(en); H.seen[w.id]=1; ch=true; });
+  if(ch||!H.saved){ H.saved=1; st.log.sort((a,b)=>b.t-a.t); save(); } }
 
 /* ---------- sync history to GitHub so Claude can read it (log.json) ---------- */
 const SY_KEY=KEY+'.sync';
@@ -2148,7 +2178,7 @@ function syPayload(){
   const fmtD=t=>new Date(t).toISOString();
   const entries=st.log.map(s=>{ const o={when:fmtD(s.t),t:s.t,kind:s.kind||'timer',name:s.name,mins:Math.round((s.secs||0)/6)/10,workMins:Math.round((s.workSecs||0)/6)/10};
     if(s.kcal) o.kcal=s.kcal; if(s.km) o.km=Math.round(s.km*100)/100; if(s.splits&&s.splits.length) o.splits=s.splits; if(s.gps) o.gps=s.gps; // counts only, never the route
-    if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true;
+    if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true; if(s.hc) o.from='Samsung Health';
     if(s.ex&&s.ex.length) o.ex=s.ex.map(x=>{ const e={name:x.name,sets:x.sets,secs:x.secs}; if(x.kg) e.kg=x.kg; return e; });
     return o; });
   const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;

@@ -10,33 +10,48 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.DistanceRecord
+import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
+import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.request.AggregateGroupByPeriodRequest
+import androidx.health.connect.client.request.AggregateRequest
+import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.Period
 
 /**
- * Daily step totals from Health Connect, which Samsung Health writes to once linked.
+ * Daily step totals and workouts from Health Connect, which Samsung Health writes to once linked.
  * Read-only, and only while the app is open. [reply] gets a JSON object:
- * {"state":"ok|connect|update|none|error", "days":{"2026-12-30":8123,…}}
+ * {"state":"ok|connect|update|none|error", "days":{"2026-12-30":8123,…},
+ *  "workouts":[{"id","type","title","start","end","km","kcal"}]}   (no "workouts" = not allowed to read them)
  */
 class Steps(private val activity: AppCompatActivity, private val reply: (String) -> Unit) {
     private val scope = MainScope()
     private val need = setOf(HealthPermission.getReadPermission(StepsRecord::class))
+    private val exercise = HealthPermission.getReadPermission(ExerciseSessionRecord::class)
+    private val distance = HealthPermission.getReadPermission(DistanceRecord::class)
+    private val calories = HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class)
+    private val samsung = setOf(DataOrigin("com.sec.android.app.shealth"))
 
     // Must be registered while the activity is being created
     private val ask: ActivityResultLauncher<Set<String>> =
         activity.registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { read() }
 
-    private fun send(state: String, days: JSONObject? = null) =
-        reply(JSONObject().put("state", state).apply { if (days != null) put("days", days) }.toString())
+    private fun send(state: String, days: JSONObject? = null, workouts: JSONArray? = null) =
+        reply(JSONObject().put("state", state).apply {
+            if (days != null) put("days", days)
+            if (workouts != null) put("workouts", workouts)
+        }.toString())
 
     /** The client, or null after telling the page why there isn't one. */
     private fun client(): HealthConnectClient? = when (HealthConnectClient.getSdkStatus(activity)) {
@@ -47,7 +62,7 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
 
     fun connect() {
         try {
-            if (client() != null) ask.launch(need)
+            if (client() != null) ask.launch(need + exercise + distance + calories)
         } catch (e: Exception) { send("error") }
     }
 
@@ -55,7 +70,8 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
         scope.launch {
             try {
                 val hc = client() ?: return@launch
-                if (!hc.permissionController.getGrantedPermissions().containsAll(need)) { send("connect"); return@launch }
+                val granted = hc.permissionController.getGrantedPermissions()
+                if (!granted.containsAll(need)) { send("connect"); return@launch }
                 // Health Connect only hands over the 30 days before access was given.
                 // Aggregating (not adding up records) stops phone + watch steps being counted twice.
                 val today = LocalDate.now()
@@ -65,11 +81,51 @@ class Steps(private val activity: AppCompatActivity, private val reply: (String)
                     timeRangeSlicer = Period.ofDays(1)))
                 val days = JSONObject()
                 groups.forEach { g -> g.result[StepsRecord.COUNT_TOTAL]?.let { days.put(g.startTime.toLocalDate().toString(), it) } }
-                send("ok", days)
+                val workouts = if (exercise in granted) try { workouts(hc, granted) } catch (e: CancellationException) { throw e } catch (e: Exception) { null } else null
+                send("ok", days, workouts)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) { send("error") }
         }
+    }
+
+    /** Workouts recorded in Samsung Health over the last week (other apps' are ignored). */
+    private suspend fun workouts(hc: HealthConnectClient, granted: Set<String>): JSONArray {
+        val out = JSONArray()
+        val sessions = hc.readRecords(ReadRecordsRequest(
+            recordType = ExerciseSessionRecord::class,
+            timeRangeFilter = TimeRangeFilter.between(LocalDate.now().minusDays(7).atStartOfDay(), LocalDateTime.now()),
+            dataOriginFilter = samsung)).records
+        for (s in sessions) {
+            val o = JSONObject().put("id", s.metadata.id).put("type", typeName(s.exerciseType)).put("title", s.title ?: "")
+                .put("start", s.startTime.toEpochMilli()).put("end", s.endTime.toEpochMilli())
+            val metrics = buildSet {
+                if (distance in granted) add(DistanceRecord.DISTANCE_TOTAL)
+                if (calories in granted) add(TotalCaloriesBurnedRecord.ENERGY_TOTAL)
+            }
+            if (metrics.isNotEmpty()) {
+                val r = hc.aggregate(AggregateRequest(metrics, TimeRangeFilter.between(s.startTime, s.endTime), samsung))
+                r[DistanceRecord.DISTANCE_TOTAL]?.let { o.put("km", it.inKilometers) }
+                r[TotalCaloriesBurnedRecord.ENERGY_TOTAL]?.let { o.put("kcal", it.inKilocalories) }
+            }
+            out.put(o)
+        }
+        return out
+    }
+
+    private fun typeName(t: Int) = when (t) {
+        ExerciseSessionRecord.EXERCISE_TYPE_RUNNING, ExerciseSessionRecord.EXERCISE_TYPE_RUNNING_TREADMILL -> "Run"
+        ExerciseSessionRecord.EXERCISE_TYPE_WALKING -> "Walk"
+        ExerciseSessionRecord.EXERCISE_TYPE_HIKING -> "Hike"
+        ExerciseSessionRecord.EXERCISE_TYPE_BIKING, ExerciseSessionRecord.EXERCISE_TYPE_BIKING_STATIONARY -> "Cycle"
+        ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL, ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_OPEN_WATER -> "Swim"
+        ExerciseSessionRecord.EXERCISE_TYPE_MARTIAL_ARTS -> "Martial arts"
+        ExerciseSessionRecord.EXERCISE_TYPE_BOXING -> "Boxing"
+        ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING, ExerciseSessionRecord.EXERCISE_TYPE_WEIGHTLIFTING -> "Weights"
+        ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING -> "Circuit"
+        ExerciseSessionRecord.EXERCISE_TYPE_STRETCHING -> "Stretching"
+        ExerciseSessionRecord.EXERCISE_TYPE_YOGA -> "Yoga"
+        else -> "Workout"
     }
 
     /** Health Connect's own settings, or its Play Store page where it isn't installed / needs updating. */
