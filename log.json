@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:24:30.245Z",
+ "updated": "2026-12-30T08:19:33.347Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 76,
@@ -954,6 +954,97 @@
      "kcal": 150,
      "p": 2,
      "g": 880
+    }
+   ]
+  },
+  "2026-12-29": {
+   "kcal": 6025,
+   "protein": 222,
+   "burnEveryday": 2082,
+   "burnWorkouts": 298,
+   "items": [
+    {
+     "meal": "Breakfast",
+     "name": "Protein porridge, ~300 g made up (estimate)",
+     "kcal": 330,
+     "p": 22,
+     "g": 300
+    },
+    {
+     "meal": "Lunch",
+     "name": "Beef & veg egg fried rice, just over a quarter of the pan (estimate)",
+     "kcal": 580,
+     "p": 33,
+     "g": 320
+    },
+    {
+     "meal": "Lunch",
+     "name": "Tuna, 1 tin drained (estimate)",
+     "kcal": 115,
+     "p": 25,
+     "g": 102
+    },
+    {
+     "meal": "Dinner",
+     "name": "Thunder Bar triple patty burger (estimate)",
+     "kcal": 1200,
+     "p": 70,
+     "g": 400
+    },
+    {
+     "meal": "Dinner",
+     "name": "Chicken tenders x3 (estimate)",
+     "kcal": 400,
+     "p": 30,
+     "g": 150
+    },
+    {
+     "meal": "Dinner",
+     "name": "Battered mozzarella (estimate)",
+     "kcal": 400,
+     "p": 18,
+     "g": 130
+    },
+    {
+     "meal": "Dinner",
+     "name": "Fries (estimate)",
+     "kcal": 400,
+     "p": 5,
+     "g": 140
+    },
+    {
+     "meal": "Dinner",
+     "name": "Burger bar sauces (estimate)",
+     "kcal": 250,
+     "p": 1,
+     "g": 60
+    },
+    {
+     "meal": "Snacks",
+     "name": "Guinness, pint x6 (estimate)",
+     "kcal": 1260,
+     "p": 10,
+     "g": 3408
+    },
+    {
+     "meal": "Snacks",
+     "name": "Budvar, pint x2 (estimate)",
+     "kcal": 480,
+     "p": 5,
+     "g": 1136
+    },
+    {
+     "meal": "Snacks",
+     "name": "Neck Oil, 330 ml can x3 (estimate)",
+     "kcal": 390,
+     "p": 3,
+     "g": 990
+    },
+    {
+     "meal": "Snacks",
+     "name": "Espresso martini (estimate)",
+     "kcal": 220,
+     "g": 130
     }
    ]
   }
