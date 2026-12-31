@@ -1555,7 +1555,7 @@ async function runEnd(keep){
     const step=Math.max(1,Math.ceil(f.segs.flat().length/800));
     segs=f.segs.map(sg=>sg.filter((p,i)=>i%step===0||i===sg.length-1).map(p=>[+p[0].toFixed(5),+p[1].toFixed(5)]));
     const gps={fixes:RUN.pts.length,weak:RUN.pts.filter(p=>p[3]>35).length,gaps:f.gaps,gapM:Math.round(f.gapM),filled:f.n,addedM:Math.round(f.extra)};
-    en={t:s.startedAt,kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,gps,ex:[]};
+    en={t:s.startedAt,end:s.paused?s.pausedAt:Date.now(),kind:'run',name:'Run',secs:el,workSecs:el,km,kcal:runKcal(km,el),splits:RUN.splits.map(x=>Math.round(x)),route:segs,gps,ex:[]};
     addEntry(en); say(`Run finished. ${km.toFixed(2)} kilometres.`); toast(`Saved: ${km.toFixed(2)} km in ${fmt(el)}`);
   } else if(keep) toast('Too short to save');
   runReset(); RUN.view=en; runDraw(true);
@@ -2137,6 +2137,14 @@ const BOOZE=/\b(beers?|lagers?|ales?|ipa|stout|guinness|budvar|neck oil|peroni|h
 const NOBOOZE=/\b0[.,]0\b|\b0 ?%|alcohol.free|non.alcoholic|low.alcohol|ginger beer|root beer|wine gum|vinegar|batter|sauce|gravy|stew|\bpie\b|cake|crisps|marinade/i;
 const isBooze=x=>typeof x.alc==='boolean'?x.alc:BOOZE.test(x.name)&&!NOBOOZE.test(x.name);
 const drinks=x=>{ const m=x.name.match(/\bx ?(\d+)\b/i)||x.name.match(/^(\d+)\s*x?\s/i); return m?+m[1]:1; };
+/* steps taken on runs: a run's calories are already counted, so its steps come off the day's raw total.
+   Counted by the phone during the run (s.stp) where it can be, otherwise worked out from the run's speed and time */
+function isRunE(s){ return s.kind==='run'||(s.kind==='manual'&&/\b(run|running|jog|jogging)\b/i.test(s.name||'')&&!/[+&,]|\bgym\b/i.test(s.name)); }
+function runStepsEst(s){ const m=(s.secs||0)/60, km=s.km||0, v=m>0?km/(m/60):0; if(!(m>0)) return 0;
+  return Math.round(km>0&&v<7?Math.min(km*1350,m*130):m*(km>0?Math.min(185,155+3*(v-8)):165)); }
+function runStepsDay(k){ const o={n:0,est:false,runs:0};
+  st.log.forEach(s=>{ if(!isRunE(s)||dayKey(s.t)!==k) return; const c=s.stp||runStepsEst(s); if(c>0){ o.n+=c; o.runs++; if(!s.stp) o.est=true; } });
+  const raw=(st.steps||{})[k]||0; o.n=Math.min(o.n,raw); o.left=raw-o.n; return o; }
 function renderToday(){
   if(!$('#tdStats')) return; const k=dayKey(Date.now()), eat=dayKcal(k), rb=restBurn(), ex=Math.round(exBurn(k)), burn=rb+ex, net=eat-burn, steps=(st.steps||{})[k]||0;
   const s=(v,n,c)=>`<div><b${c?` class="${c}"`:''}>${v}</b><span>${n}</span></div>`;
@@ -2147,12 +2155,12 @@ function renderToday(){
   const xs=dayItems(k), bz=xs.filter(isBooze), bk=Math.round(bz.reduce((a,x)=>a+(x.kcal||0),0)), bn=bz.reduce((a,x)=>a+drinks(x),0), fd=xs.length-bz.length;
   const log=st.log.filter(e=>dayKey(e.t)===k), wk=log.filter(e=>e.kind!=='rest').sort((a,b)=>a.t-b.t);
   const prev=[1,2,3,4,5,6].map(i=>(st.steps||{})[dShift(k,-i)]).filter(x=>x>0), avg=prev.length?Math.round(prev.reduce((a,b)=>a+b,0)/prev.length):0;
-  const row=(n,v)=>`<div class="tdrow"><b>${n}</b><span class="grow">${v}</span></div>`;
+  const rs=runStepsDay(k), row=(n,v)=>`<div class="tdrow"><b>${n}</b><span class="grow">${v}</span></div>`;
   $('#tdRows').innerHTML=
     row('Food',fd?`${n0(eat-bk)} kcal · ${dayProt(k)} of ${st.me.prot||130} g protein`:'Nothing logged yet')+
     row('Booze',bn?`${bn} drink${bn>1?'s':''} · ${n0(bk)} kcal`:'None logged')+
     row('Exercise',wk.length?wk.map(e=>`${esc(e.name)}${e.km?' '+e.km.toFixed(1)+' km':''}, ${Math.max(1,Math.round((e.secs||0)/60))} min`).join('<br>')+(ex?`<br>${n0(ex)} kcal${wk.length>1?' in total':''}`:''):log.length?'Rest day':'None logged yet')+
-    row('Steps',steps?n0(steps)+(avg?` · your recent average is ${n0(avg)}`:''):spNative()?'None yet':'Need the Android app'); }
+    row('Steps',steps?n0(steps)+(rs.n?` raw · <b style="flex:none">${rs.est?'about ':''}${n0(rs.left)}</b> without your run${rs.runs>1?'s':''}`:'')+(avg?` · your recent ${rs.n?'raw ':''}average is ${n0(avg)}`:''):spNative()?'None yet':'Need the Android app'); }
 
 /* ---------- steps from Samsung Health, via Health Connect ---------- */
 const spNative=()=>NATIVE&&typeof AndroidApp.stepsRead==='function';
@@ -2162,8 +2170,15 @@ function spRender(){
   const all=st.steps||{}, now=new Date(), ks=[...Array(7)].map((_,i)=>dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i,12).getTime()));
   const v=ks.map(k=>all[k]||0), full=ks.slice(0,6).map(k=>all[k]).filter(x=>x>0), avg=full.length?Math.round(full.reduce((a,b)=>a+b,0)/full.length):0, top=Math.max(...v,1), n=x=>x.toLocaleString('en-GB');
   const has=v.some(x=>x>0), W=340, bw=W/7;
-  $('#spBody').innerHTML=!has?'':`<div class="dstats"><div><b>${n(v[6])}</b><span>today</span></div><div><b>${avg?n(avg):'–'}</b><span>daily average</span></div></div><svg viewBox="0 0 ${W} 112" style="margin-top:12px" role="img" aria-label="Steps, last 7 days">`+
-    v.map((x,i)=>{ const h=x?Math.max(3,72*x/top):0, cx=i*bw+bw/2; return `<rect x="${(cx-15).toFixed(1)}" y="${(90-h).toFixed(1)}" width="30" height="${h.toFixed(1)}" rx="4" fill="#ffb020" fill-opacity="${i===6?1:.55}"/><text x="${cx.toFixed(1)}" y="${(85-h).toFixed(1)}" text-anchor="middle" font-size="11" fill="#9aa0aa">${x?(x>=1000?r1(x/1000)+'k':x):'–'}</text><text x="${cx.toFixed(1)}" y="106" text-anchor="middle" font-size="11" fill="#9aa0aa">${new Date(ks[i]+'T12:00').toLocaleDateString('en-GB',{weekday:'short'})}</text>`; }).join('')+'</svg>';
+  const rs=ks.map(runStepsDay), t=rs[6], fl=ks.slice(0,6).map((k,i)=>[all[k],rs[i].left]).filter(x=>x[0]>0), avgL=fl.length?Math.round(fl.reduce((a,b)=>a+b[1],0)/fl.length):0, anyRun=rs.some(x=>x.n>0);
+  const tile=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  $('#spBody').innerHTML=!has?'':`<div class="dstats">${tile(n(v[6]),'raw today')}${tile((t.est?'~':'')+n(t.left),'without runs')}${tile(avg?n(avg):'–','raw daily avg')}${tile(avg?n(avgL):'–','avg without runs')}</div>`+
+    (t.n?`<p class="mut" style="margin:8px 0 0">${n(t.n)} run steps taken off today, ${t.est?'estimated from your run’s time and speed':'counted by your phone during the run'}. Your run’s calories are already counted.</p>`:'')+
+    `<svg viewBox="0 0 ${W} 112" style="margin-top:12px" role="img" aria-label="Steps, last 7 days">`+
+    v.map((x,i)=>{ const h=x?Math.max(3,72*x/top):0, hr=x?h*rs[i].n/x:0, cx=i*bw+bw/2, X=(cx-15).toFixed(1), op=i===6?1:.55;
+      return (hr>=1?`<rect x="${X}" y="${(90-h).toFixed(1)}" width="30" height="${hr.toFixed(1)}" rx="4" fill="#9aa0aa" fill-opacity="${op*.6}"/>`:'')+(h-hr>=1?`<rect x="${X}" y="${(90-h+hr+(hr>=1?2:0)).toFixed(1)}" width="30" height="${Math.max(1,h-hr-(hr>=1?2:0)).toFixed(1)}" rx="4" fill="#ffb020" fill-opacity="${op}"/>`:'')+
+      `<text x="${cx.toFixed(1)}" y="${(85-h).toFixed(1)}" text-anchor="middle" font-size="11" fill="#9aa0aa">${x?(x>=1000?r1(x/1000)+'k':x):'–'}</text><text x="${cx.toFixed(1)}" y="106" text-anchor="middle" font-size="11" fill="#9aa0aa">${new Date(ks[i]+'T12:00').toLocaleDateString('en-GB',{weekday:'short'})}</text>`; }).join('')+'</svg>'+
+    (anyRun?'<p class="mut" style="margin:4px 0 0"><span style="color:#ffb020">■</span> without runs &nbsp; <span style="color:#9aa0aa">■</span> run steps</p>':'');
   const s=SP.state, nat=spNative();
   $('#spNote').textContent=!nat?(NATIVE?'Install the latest app build to see your steps.':'Steps need the Android app.'):
     s==='ok'?(has?(SP.w?'Steps and workouts come from Samsung Health. Workouts you’ve already logged here are skipped. Steps don’t change your calories.':'Steps are on. Tap Add workouts to bring those in too.'):'Connected, but no steps yet. In Samsung Health, open Settings, then Health Connect, and allow Steps.'):
@@ -2190,8 +2205,17 @@ window.__ownSteps=o=>{ OW.state=o.state; let ch=false;
   if(o.state==='ok'){ if(!st.spOwnFrom){ st.spOwnFrom=dayKey(Date.now()); ch=true; }
     // never let a day's total go down, in case the phone's counter is reset
     Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>(st.spOwn[k]||0)){ st.spOwn[k]=c; ch=true; } }); }
-  if(ch){ spMix(); save(); } spRender();
+  if(ch){ spMix(); save(); } spRender(); if(o.state==='ok') runStepsAsk();
   if(o.state==='ask'&&!st.spOwnAsked){ st.spOwnAsked=1; save(); spAsk('ownStepsConnect'); } };
+// ask the phone what it counted during each recent run; keep asking for 2 hours after, as its counter can lag
+const RSQ={};
+function runStepsAsk(){ if(!NATIVE||typeof AndroidApp.ownStepsRuns!=='function') return; const now=Date.now();
+  const q=st.log.filter(s=>s.kind==='run'&&!s.chat&&s.secs>0&&s.t>now-8*864e5&&dayKey(s.t)>=(st.spOwnFrom||'9')&&!RSQ[s.t]).map(s=>{ const end=s.end||s.t+s.secs*1000; if(now-end>72e5) RSQ[s.t]=1; return [s.t,s.t,end]; });
+  if(q.length) try{ AndroidApp.ownStepsRuns(JSON.stringify(q)); }catch(e){} }
+window.__runSteps=o=>{ let ch=false; Object.keys(o||{}).forEach(t=>{ const s=st.log.find(x=>x.t===+t), c=Math.round(+o[t]||0); if(!s||!(s.secs>0)) return;
+    // only believe a count that fits the run; otherwise stay with the estimate
+    const e=runStepsEst(s); if(c>=e*.7&&c<=e*1.4&&c>(s.stp||0)){ s.stp=c; ch=true; } });
+  if(ch){ save(); spRender(); } };
 $('#owGo').onclick=()=>spAsk('ownStepsConnect');
 window.__steps=o=>{ SP.state=o.state; SP.sent=+o.sent||0; SP.own=o.samsung; let ch=false;
   if(o.state==='ok'){ Object.keys(o.days||{}).forEach(k=>{ const c=Math.round(+o.days[k]||0); if(c>0&&st.spSam[k]!==c){ st.spSam[k]=c; ch=true; } }); spMix(); }
@@ -2245,7 +2269,7 @@ function syPayload(){
   const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
     food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
   const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
-  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{},stepsCounted:st.spOwn||{},stepsSamsung:st.spSam||{}}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{},stepsCounted:st.spOwn||{},stepsSamsung:st.spSam||{},stepsWithoutRuns:Object.fromEntries(Object.keys(st.steps||{}).map(k=>[k,runStepsDay(k).left]))}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
@@ -2255,7 +2279,7 @@ async function syncNow(force){
   if(!SY.tok||!SY.repo||syBusy||!navigator.onLine) return;
   const body=syPayload(), h=syHash(body.replace(/"updated":"[^"]*",/,''));
   // steps change all day long: on their own they only go up every 10 minutes
-  const hr=syHash(JSON.stringify({...JSON.parse(body),updated:0,steps:0,stepsCounted:0,stepsSamsung:0}));
+  const hr=syHash(JSON.stringify({...JSON.parse(body),updated:0,steps:0,stepsCounted:0,stepsSamsung:0,stepsWithoutRuns:0}));
   if(!force&&(h===SY.hash||(hr===SY.hashRest&&Date.now()-SY.at<600000))) return;
   syBusy=true;
   const url=`https://api.github.com/repos/${SY.repo}/contents/${SY.path}`, H={Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json'};

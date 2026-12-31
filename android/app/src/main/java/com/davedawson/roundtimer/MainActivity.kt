@@ -44,7 +44,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         main.post { if (!isDestroyed) web.evaluateJavascript("window.__steps && window.__steps($json)", null) }
     }
 
-    private val ownSteps = OwnSteps(this) { json ->
+    private val ownSteps = OwnSteps(this, { json ->
+        main.post { if (!isDestroyed) web.evaluateJavascript("window.__runSteps && window.__runSteps($json)", null) }
+    }) { json ->
         main.post { if (!isDestroyed) web.evaluateJavascript("window.__ownSteps && window.__ownSteps($json)", null) }
     }
 
@@ -409,6 +411,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         @JavascriptInterface fun stepsConnect() { main.post { steps.connect() } }
         // ---- the app's own step count ---- answers arrive at window.__ownSteps
         @JavascriptInterface fun ownStepsRead() { main.post { ownSteps.read() } }
+        @JavascriptInterface fun ownStepsRuns(json: String) { main.post { ownSteps.runs(json) } }
         @JavascriptInterface fun ownStepsConnect() { main.post { ownSteps.connect() } }
         @JavascriptInterface fun stepsSettings() { main.post { steps.openSettings() } }
 

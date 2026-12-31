@@ -14,6 +14,7 @@ import com.google.android.gms.fitness.LocalRecordingClient
 import com.google.android.gms.fitness.data.LocalDataType
 import com.google.android.gms.fitness.data.LocalField
 import com.google.android.gms.fitness.request.LocalDataReadRequest
+import org.json.JSONArray
 import org.json.JSONObject
 import java.time.Instant
 import java.time.LocalDate
@@ -26,7 +27,7 @@ import java.util.concurrent.TimeUnit
  * 10 days; the page keeps the daily totals for good. [reply] gets
  * {"state":"ok|ask|denied|update|error", "days":{"2026-12-30":812,…}}
  */
-class OwnSteps(private val activity: AppCompatActivity, private val reply: (String) -> Unit) {
+class OwnSteps(private val activity: AppCompatActivity, private val runReply: (String) -> Unit, private val reply: (String) -> Unit) {
     // Lazy: this object is made before the activity has a context, and asking then crashes the app at launch
     private val prefs by lazy { activity.getSharedPreferences("ownsteps", Context.MODE_PRIVATE) }
 
@@ -55,6 +56,34 @@ class OwnSteps(private val activity: AppCompatActivity, private val reply: (Stri
             // Subscribe once: renewing it can drop what's been counted so far
             if (prefs.getBoolean("on", false)) fetch(client) else subscribe(client)
         } catch (e: Exception) { send("error") }
+    }
+
+    /** Steps counted during each run: takes [[id,startMs,endMs],…], [runReply] gets {"id":steps} for each. */
+    fun runs(json: String) {
+        try {
+            if (!allowed() || !prefs.getBoolean("on", false)) return
+            val client = FitnessLocal.getLocalRecordingClient(activity)
+            val list = JSONArray(json)
+            for (i in 0 until list.length()) {
+                val run = list.getJSONArray(i)
+                val id = run.getLong(0).toString()
+                val from = run.getLong(1) / 1000
+                val to = minOf(run.getLong(2) / 1000, Instant.now().epochSecond)
+                if (to <= from) continue
+                val request = LocalDataReadRequest.Builder()
+                    .aggregate(LocalDataType.TYPE_STEP_COUNT_DELTA)
+                    .bucketByTime(1, TimeUnit.MINUTES)
+                    .setTimeRange(from, to, TimeUnit.SECONDS)
+                    .build()
+                client.readData(request).addOnSuccessListener { response ->
+                    try {
+                        val n = response.buckets.flatMap { it.dataSets }.flatMap { it.dataPoints }
+                            .sumOf { it.getValue(LocalField.FIELD_STEPS).asInt() }
+                        runReply(JSONObject().put(id, n).toString())
+                    } catch (e: Exception) {} // the page has its own estimate
+                }
+            }
+        } catch (e: Exception) {}
     }
 
     private fun subscribe(client: LocalRecordingClient) {
