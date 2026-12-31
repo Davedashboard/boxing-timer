@@ -1776,7 +1776,8 @@
    "name": "WEST Black, 1 litre stein (estimate)",
    "kcal": 420,
    "p": 4,
-   "g": 1000
+   "g": 1000,
+   "alc": true
   },
   {
    "id": "2026-12-31-snack-west-flight",
@@ -1803,7 +1804,35 @@
    "name": "Heidi-Weisse, pint (estimate)",
    "kcal": 260,
    "p": 3,
-   "g": 568
+   "g": 568,
+   "alc": true
+  },
+  {
+   "id": "2026-12-31-dinner-currywurst-topup",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "Currywurst top-up (it was a whole sausage, ~400 kcal in all)",
+   "kcal": 200,
+   "p": 8,
+   "g": 75
+  },
+  {
+   "id": "2026-12-31-dinner-kids-chicken-tender",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "One of the kids' chicken tenders (estimate)",
+   "kcal": 130,
+   "p": 10,
+   "g": 50
+  },
+  {
+   "id": "2026-12-31-dinner-kids-currywurst",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "A bit of the kids' currywurst (estimate)",
+   "kcal": 70,
+   "p": 3,
+   "g": 25
   }
  ],
  "weigh": [
