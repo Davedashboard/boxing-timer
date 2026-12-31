@@ -1723,6 +1723,87 @@
    "kcal": 130,
    "p": 30,
    "g": 120
+  },
+  {
+   "id": "2026-12-31-snack-crisps",
+   "date": "2026-12-31",
+   "meal": "s",
+   "name": "Crisps at the park (estimate)",
+   "kcal": 100,
+   "p": 1,
+   "g": 19
+  },
+  {
+   "id": "2026-12-31-dinner-half-burger",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "WEST St Mungo burger, half (estimate)",
+   "kcal": 400,
+   "p": 22,
+   "g": 150
+  },
+  {
+   "id": "2026-12-31-dinner-chips-curry-sauce",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "Chips with currywurst sauce, half a portion (estimate)",
+   "kcal": 300,
+   "p": 4,
+   "g": 150
+  },
+  {
+   "id": "2026-12-31-dinner-half-currywurst",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "WEST currywurst, half a sausage (estimate)",
+   "kcal": 200,
+   "p": 8,
+   "g": 75
+  },
+  {
+   "id": "2026-12-31-dinner-kids-chips",
+   "date": "2026-12-31",
+   "meal": "d",
+   "name": "A few of the kids' chips (estimate)",
+   "kcal": 100,
+   "p": 1.5,
+   "g": 40
+  },
+  {
+   "id": "2026-12-31-snack-west-black-stein",
+   "date": "2026-12-31",
+   "meal": "s",
+   "name": "WEST Black, 1 litre stein (estimate)",
+   "kcal": 420,
+   "p": 4,
+   "g": 1000
+  },
+  {
+   "id": "2026-12-31-snack-west-flight",
+   "date": "2026-12-31",
+   "meal": "s",
+   "name": "WEST beer flight, 1/3 pint x4 (estimate)",
+   "kcal": 340,
+   "p": 3,
+   "g": 757
+  },
+  {
+   "id": "2026-12-31-snack-espresso-martini",
+   "date": "2026-12-31",
+   "meal": "s",
+   "name": "Espresso martini (estimate)",
+   "kcal": 220,
+   "p": 0,
+   "g": 130
+  },
+  {
+   "id": "2026-12-31-snack-heidi-weisse",
+   "date": "2026-12-31",
+   "meal": "s",
+   "name": "Heidi-Weisse, pint (estimate)",
+   "kcal": 260,
+   "p": 3,
+   "g": 568
   }
  ],
  "weigh": [
