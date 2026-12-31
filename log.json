@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:47:51.798Z",
+ "updated": "2026-12-31T11:48:15.768Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 74,
@@ -1212,7 +1212,9 @@
     "gapM": 0,
     "filled": 0,
     "addedM": 0
-   }
+   },
+   "rating": "OK",
+   "note": "knee hurt at 3km"
   },
   {
    "when": "2026-12-30T11:16:26.861Z",
