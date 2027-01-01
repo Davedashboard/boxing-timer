@@ -50,6 +50,10 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         main.post { if (!isDestroyed) web.evaluateJavascript("window.__ownSteps && window.__ownSteps($json)", null) }
     }
 
+    private val sheetAuth = SheetAuth(this) { json ->
+        main.post { if (!isDestroyed) web.evaluateJavascript("window.__sheetTok && window.__sheetTok($json)", null) }
+    }
+
     /** True while a timer or run is going: keep the page running as if on screen. */
     private fun busy() = TimerService.active || RunService.active
 
@@ -414,6 +418,9 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         @JavascriptInterface fun ownStepsRuns(json: String) { main.post { ownSteps.runs(json) } }
         @JavascriptInterface fun ownStepsConnect() { main.post { ownSteps.connect() } }
         @JavascriptInterface fun stepsSettings() { main.post { steps.openSettings() } }
+
+        // ---- Google Sheets ---- answers arrive at window.__sheetTok
+        @JavascriptInterface fun sheetToken(show: Boolean) { main.post { sheetAuth.token(show) } }
 
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */

@@ -49,5 +49,7 @@ dependencies {
     implementation("androidx.health.connect:connect-client:1.1.0-alpha07")
     // Recording API: steps counted by Google Play services, no Google account needed
     implementation("com.google.android.gms:play-services-fitness:21.2.0")
+    // Google Sheets: asks the user to let the app keep a spreadsheet in their Drive
+    implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 }

@@ -562,6 +562,12 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <p class="mut" id="wrNote" style="margin-bottom:0"></p>
   </div>
   <div class="card">
+    <h2>Your data in Google Sheets</h2>
+    <p class="mut" style="margin-top:0">Keeps a spreadsheet of your workouts, weights, food, steps and weigh-ins in your own Google Drive. It’s private to you, and the app can’t see anything else in your Drive.</p>
+    <div class="flex"><button class="btn sm acc" id="gsGo">Connect Google Sheets</button><a class="btn sm" id="gsOpen" target="_blank" rel="noopener" style="display:none;text-decoration:none;color:var(--txt)">Open sheet ↗</a><button class="btn sm" id="gsOff" style="display:none">Stop</button></div>
+    <p class="mut" id="gsStat" style="margin-bottom:0"></p>
+  </div>
+  <div class="card" id="syCard">
     <h2>Sync to Claude</h2>
     <p class="mut" style="margin-top:0">Copies your history to a file in your GitHub repo so Claude can read what you've done. Runs automatically whenever your history changes.</p>
     <a class="btn sm" href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Workout%20sync&amp;default_expires_at=none" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-bottom:8px;color:var(--txt)">1. Make a GitHub token ↗</a>
@@ -570,7 +576,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
     <div class="flex" style="margin-top:8px"><button class="btn sm acc" id="sySave">2. Save &amp; sync now</button></div>
     <p class="mut" id="syStat" style="margin-bottom:0"></p>
   </div>
-  <div class="card">
+  <div class="card" id="syCard2">
     <h2>Claude can see</h2>
     <div class="row"><label>Body fat, visceral fat &amp; BMI<span class="hint">Dates and weights always go with Sync to Claude. If your repo is public, so is anything synced.</span></label><label class="toggle"><input type="checkbox" id="wSyncAll"><span></span></label></div>
     <div class="row"><label>Daily steps<span class="hint">Off means your steps stay on this phone.</span></label><label class="toggle"><input type="checkbox" id="spSync"><span></span></label></div>
@@ -2125,7 +2131,9 @@ function importPlans(data){
   if(added.length){ save(); render(); toast('New workout added: '+added.join(', ')); }
   else if(meals) toast(meals+' food item'+(meals>1?'s':'')+' added from Claude');
 }
-function checkPlans(){
+// plans.json is Dave's own (his workouts and meals): only a phone with his sync key may take it in
+const isMine=()=>{ if(!st.mine) try{ if((JSON.parse(localStorage.getItem(KEY+'.sync')||'{}')||{}).tok) st.mine=1; }catch(e){} return !!st.mine; };
+function checkPlans(){ if(!isMine()) return;
   fetch(PLANS_URL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(importPlans).then(()=>{ hcMerge(); renderToday(); }).catch(()=>{});
 }
 checkPlans();
@@ -2296,6 +2304,7 @@ function syPayload(){
   const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
   return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>st.wSyncAll?{date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi}:{date:e.d,kg:e.kg}),weighReminder:st.wrem,flexibility:st.fx,...(st.spSync?{steps:st.steps||{},stepsCounted:st.spOwn||{},stepsSamsung:st.spSam||{},stepsWithoutRuns:Object.fromEntries(Object.keys(st.steps||{}).map(k=>[k,runStepsDay(k).left]))}:{}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
 }
+['#syCard','#syCard2'].forEach(c=>{ $(c).style.display=isMine()?'':'none'; });
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
 function syRender(){ const el=$('#syStat'); if(!el) return;
   el.textContent= !SY.tok ? 'Not set up yet.' : SY.err ? '⚠️ '+SY.err : SY.at ? '✅ Last synced '+new Date(SY.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}) : 'Waiting to sync…'; }
@@ -2318,7 +2327,72 @@ async function syncNow(force){
   syBusy=false; sySave(); syRender();
 }
 function syncSoon(ms){ clearTimeout(syncSoon.t); syncSoon.t=setTimeout(()=>syncNow(false),ms||3000); }
-const _save=save; save=function(){ _save(); fxRemind(); syncSoon(); };
+/* ---------- Google Sheets: a private copy in the user's own Drive ---------- */
+const GS_KEY=KEY+'.sheet'; let GS={on:false,id:'',hash:'',at:0,err:''};
+try{ GS={...GS,...(JSON.parse(localStorage.getItem(GS_KEY)||'null')||{})}; }catch(e){}
+const gsSave=()=>{ try{ localStorage.setItem(GS_KEY,JSON.stringify(GS)); }catch(e){} };
+const gsNative=()=>NATIVE&&typeof AndroidApp.sheetToken==='function';
+const gsDay=k=>{ const [y,m,d]=k.split('-').map(Number); return Math.round(Date.UTC(y,m-1,d)/864e5)+25569; }; // spreadsheet date number
+const gsTabs=()=>{
+  const D='ddd d mmm yyyy', log=st.log.slice().sort((a,b)=>a.t-b.t), fk=Object.keys(st.food).filter(k=>st.food[k].length).sort(), sk=Object.keys(st.steps||{}).sort(), v=x=>x||x===0?x:'';
+  const time=t=>{ const d=new Date(t); return (d.getHours()*60+d.getMinutes())/1440; }, mn=s=>Math.round((s||0)/6)/10, rb=restBurn();
+  const wt=Object.fromEntries(st.weigh.map(w=>[w.d,w.kg])), days=[...new Set([...log.map(s=>dayKey(s.t)),...fk,...sk,...Object.keys(wt)])].sort();
+  return [
+  ['Daily',['Date','Steps','Eaten (kcal)','Protein (g)','Everyday burn (kcal)','Exercise burn (kcal)','Total burned (kcal)','Balance (kcal, minus = deficit)','Exercise (min)','Distance (km)','Alcohol (kcal)','Drinks','Weight (kg)'],
+    days.map(k=>{ const e=dayItems(k).length>0, l=log.filter(s=>dayKey(s.t)===k), ex=Math.round(exBurn(k)), bz=dayItems(k).filter(isBooze);
+      return [gsDay(k),v((st.steps||{})[k]),e?dayKcal(k):'',e?dayProt(k):'',v(rb||''),ex,rb?rb+ex:'',rb&&e?dayKcal(k)-rb-ex:'',mn(l.reduce((a,s)=>a+(s.secs||0),0)),Math.round(l.reduce((a,s)=>a+(s.km||0),0)*100)/100,Math.round(bz.reduce((a,x)=>a+(x.kcal||0),0)),bz.reduce((a,x)=>a+drinks(x),0),v(wt[k])]; }),{0:D}],
+  ['Workouts',['Date','Time','Type','Name','Total (min)','Working (min)','Distance (km)','Calories (kcal)','How it felt','Notes'],
+    log.map(s=>[gsDay(dayKey(s.t)),time(s.t),s.kind==='rest'?'Rest day':exType(s),s.name||'',mn(s.secs),mn(s.workSecs),s.km?Math.round(s.km*100)/100:'',v(s.kcal||''),s.rate?RATES[s.rate-1][1]:'',s.note||'']),{0:D,1:'hh:mm'}],
+  ['Exercises',['Date','Workout','Exercise','Sets','Time (sec, all sets)','Weight (kg)'],
+    log.flatMap(s=>(s.ex||[]).map(x=>[gsDay(dayKey(s.t)),s.name||'',x.name||'',v(x.sets),v(Math.round(x.secs||0)),v(x.kg||'')])),{0:D}],
+  ['Food',['Date','Meal','Food','Calories (kcal)','Protein (g)','Amount (g)','Alcohol?'],
+    fk.flatMap(k=>st.food[k].map(x=>[gsDay(k),(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],x.name||'',Math.round(x.kcal||0),v(x.p||''),v(x.g?Math.round(x.g):''),isBooze(x)?'Yes':'No'])),{0:D}],
+  ['Weight',['Date','Weight (kg)','Body fat (%)','Visceral fat','BMI'],st.weigh.map(w=>[gsDay(w.d),w.kg,v(w.fat),v(w.vis),v(w.bmi)]),{0:D}],
+  ['Steps',['Date','Steps (used in app)','Without runs','Counted by Fight Fit','Samsung Health'],sk.map(k=>[gsDay(k),st.steps[k],runStepsDay(k).left,v((st.spOwn||{})[k]),v((st.spSam||{})[k])]),{0:D}],
+  ['Current weights',['Exercise','Weight (kg)'],Object.entries(st.wt).filter(([,kg])=>kg>0).map(([id,kg])=>[(exById(id)||{name:id}).name,kg]),{}]];
+};
+const gsCell=x=>x===''||x==null?{}:{userEnteredValue:typeof x==='number'?{numberValue:x}:{stringValue:String(x)}};
+// everything in one request, so a sheet is never left half written. have: ids of the tabs already there
+function gsRequests(tabs,have){ const R=[];
+  tabs.forEach(([title,head,rows,fm],i)=>{ const id=i+1, n=Math.max(1000,rows.length+100), gp={rowCount:n,columnCount:Math.max(head.length,13),frozenRowCount:1}, rg=(a,b,c,d)=>({sheetId:id,startRowIndex:a,endRowIndex:b,startColumnIndex:c,endColumnIndex:d});
+    if(!have.includes(id)) R.push({addSheet:{properties:{sheetId:id,title,index:i,gridProperties:gp}}},
+      {repeatCell:{range:rg(0,1,0,head.length),cell:{userEnteredFormat:{textFormat:{bold:true},wrapStrategy:'WRAP'}},fields:'userEnteredFormat.textFormat.bold,userEnteredFormat.wrapStrategy'}},
+      {updateDimensionProperties:{range:{sheetId:id,dimension:'COLUMNS',startIndex:0,endIndex:head.length},properties:{pixelSize:120},fields:'pixelSize'}});
+    else R.push({updateSheetProperties:{properties:{sheetId:id,gridProperties:{rowCount:n}},fields:'gridProperties.rowCount'}});
+    Object.entries(fm).forEach(([c,p])=>R.push({repeatCell:{range:rg(1,n,+c,+c+1),cell:{userEnteredFormat:{numberFormat:{type:p==='hh:mm'?'TIME':'DATE',pattern:p}}},fields:'userEnteredFormat.numberFormat'}}));
+    R.push({updateCells:{range:rg(0,n,0,head.length),rows:[head,...rows].map(r=>({values:r.map(gsCell)})),fields:'userEnteredValue'}}); });
+  return R; }
+window.__gsRequests=()=>gsRequests(gsTabs(),[]);
+function gsRender(msg){
+  const nat=gsNative(); $('#gsGo').style.display=nat?'':'none'; $('#gsGo').textContent=GS.on?'Update now':'Connect Google Sheets';
+  $('#gsOff').style.display=GS.on?'':'none'; $('#gsOpen').style.display=GS.id?'':'none'; if(GS.id) $('#gsOpen').href='https://docs.google.com/spreadsheets/d/'+GS.id+'/edit';
+  $('#gsStat').textContent=msg||(!nat?(NATIVE?'Install the latest app build to use this.':'This needs the Android app.'):!GS.on?'':GS.err?'⚠️ '+GS.err:GS.at?'✅ Last updated '+new Date(GS.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'Waiting to update…'); }
+async function gsApi(tok,path,body){
+  const r=await fetch('https://sheets.googleapis.com/v4/spreadsheets'+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+tok,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  if(!r.ok){ let m=''; try{ m=(await r.json()).error.message; }catch(x){} const e=new Error(r.status===403&&/disabled|not been used/i.test(m)?'The Google Sheets service isn’t switched on for this app yet':'Google said '+r.status+(m?': '+m.slice(0,120):'')); e.code=r.status; throw e; }
+  return r.json(); }
+let gsBusy=false, gsForce=false;
+function gsSync(show,force){ if(!gsNative()||gsBusy||(!GS.on&&!show)||!navigator.onLine) return;
+  if(!force&&!show&&(Date.now()-GS.at<60000||syHash(JSON.stringify(gsTabs()))===GS.hash)) return;
+  gsForce=!!show; if(show) gsRender('Connecting…'); try{ AndroidApp.sheetToken(!!show); }catch(e){} }
+window.__sheetTok=async o=>{
+  if(o.state!=='ok'){ const t={ask:'Tap Update now to sign in again',cancelled:'Not connected',setup:'Google doesn’t recognise this app yet',error:'Couldn’t reach Google. Try again'}[o.state]||'Something went wrong';
+    if(GS.on){ GS.err=t; gsSave(); gsRender(); } else gsRender('⚠️ '+t); return; }
+  if(gsBusy||(!GS.on&&!gsForce)) return; gsBusy=true; gsForce=false; gsRender('Updating…');
+  try{
+    const tabs=gsTabs(), h=syHash(JSON.stringify(tabs)); let have=null;
+    if(GS.id) try{ have=(await gsApi(o.token,'/'+GS.id+'?fields=sheets.properties.sheetId')).sheets.map(s=>s.properties.sheetId); }catch(e){ if(e.code!==404) throw e; GS.id=''; }
+    // always a new sheet when there isn't a known one, never an old one found by name: a new phone must not blank it
+    if(!GS.id){ const f=await gsApi(o.token,'',{properties:{title:'Fight Fit – my data',locale:'en_GB',timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}}); GS.id=f.spreadsheetId; GS.on=true; gsSave(); have=f.sheets.map(s=>s.properties.sheetId); }
+    const R=gsRequests(tabs,have); if(have.length===1&&have[0]===0) R.push({deleteSheet:{sheetId:0}});
+    await gsApi(o.token,'/'+GS.id+':batchUpdate',{requests:R}); GS.on=true; GS.hash=h; GS.at=Date.now(); GS.err='';
+  }catch(e){ GS.err=e.message||'Update failed'; if(!GS.on){ gsBusy=false; gsRender('⚠️ '+GS.err); return; } }
+  gsBusy=false; gsSave(); gsRender(); };
+function gsSoon(){ if(!GS.on) return; clearTimeout(gsSoon.t); gsSoon.t=setTimeout(()=>gsSync(),Math.max(8000,61000-(Date.now()-GS.at))); }
+$('#gsGo').onclick=()=>gsSync(true,true);
+$('#gsOff').onclick=()=>{ GS.on=false; GS.err=''; gsSave(); gsRender('Stopped. Your sheet is still in your Drive.'); };
+addEventListener('online',gsSoon); gsRender(); gsSoon();
+const _save=save; save=function(){ _save(); fxRemind(); syncSoon(); gsSoon(); };
 // Dave asked for daily steps to go with the sync (30 Dec 2026): switched on once, the toggle still turns it off
 if(SY.tok&&!st.spSyncSet){ st.spSyncSet=1; st.spSync=true; save(); spRender(); }
 $('#syRepo').value=SY.repo; $('#syTok').value=SY.tok; syRender();
