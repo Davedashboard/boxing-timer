@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:53:40.587Z",
+ "updated": "2027-01-01T00:13:18.396Z",
  "me": {
   "weightKg": 78.6,
   "goalKg": 74,
@@ -169,19 +169,23 @@
  },
  "steps": {
   "2026-12-30": 3021,
-  "2026-12-31": 10248
+  "2026-12-31": 12369,
+  "2027-01-01": 94
  },
  "stepsCounted": {
   "2026-12-30": 1408,
-  "2026-12-31": 10248
+  "2026-12-31": 12369,
+  "2027-01-01": 94
  },
  "stepsSamsung": {
   "2026-12-30": 3021,
-  "2026-12-31": 10247
+  "2026-12-31": 12365,
+  "2027-01-01": 96
  },
  "stepsWithoutRuns": {
   "2026-12-30": 3021,
-  "2026-12-31": 7286
+  "2026-12-31": 9407,
+  "2027-01-01": 94
  },
  "food": {
   "2026-12-12": {
@@ -1163,8 +1167,8 @@
    ]
   },
   "2026-12-31": {
-   "kcal": 3049,
-   "protein": 107,
+   "kcal": 3449,
+   "protein": 128,
    "burnEveryday": 2082,
    "burnWorkouts": 292,
    "items": [
@@ -1257,6 +1261,27 @@
      "kcal": 260,
      "p": 3,
      "g": 568
+    },
+    {
+     "meal": "Dinner",
+     "name": "Currywurst top-up (it was a whole sausage, ~400 kcal in all)",
+     "kcal": 200,
+     "p": 8,
+     "g": 75
+    },
+    {
+     "meal": "Dinner",
+     "name": "One of the kids' chicken tenders (estimate)",
+     "kcal": 130,
+     "p": 10,
+     "g": 50
+    },
+    {
+     "meal": "Dinner",
+     "name": "A bit of the kids' currywurst (estimate)",
+     "kcal": 70,
+     "p": 3,
+     "g": 25
     }
    ]
   }
