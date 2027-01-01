@@ -201,7 +201,7 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 .trend b{color:var(--acc)}
 .tdrow{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:14px;line-height:1.4}
 .tdrow b{flex:0 0 74px}
-#tdStats .neg{color:#4ade80}#tdStats .pos{color:#f87171}
+#tdStats .neg,#dyStats .neg{color:#4ade80}#tdStats .pos,#dyStats .pos{color:#f87171}
 .wdue{display:none;width:100%;text-align:left;margin-bottom:12px;border:1px solid var(--acc)}
 .wrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
 .wrow:first-child{border-top:0}
@@ -461,14 +461,15 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
 <section id="log" class="view">
   <h1>HISTORY</h1>
   <div class="card">
-    <h2>Last 7 days</h2>
-    <div class="stats" id="logStats"></div>
+    <div class="dayh" id="dayTitle" style="margin-top:0"></div>
+    <div class="dstats" id="dyStats"></div>
+    <div id="dyRows" style="margin-top:8px"></div>
   </div>
   <div class="card">
     <div class="calh"><button id="calPrev" aria-label="Previous month">‹</button><b id="calTitle"></b><button id="calNext" aria-label="Next month">›</button></div>
     <div class="calw"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
     <div class="calg" id="calGrid"></div>
-    <div class="dayh" id="dayTitle"></div>
+    <div class="dayh">Workouts</div>
     <div id="logList"></div>
     <div class="flex" style="margin-top:10px"><button class="btn sm" id="logCsv">⬇ CSV of log</button></div>
   </div>
@@ -864,7 +865,7 @@ function render(){
   const seq=buildSeq(), tot=seq.reduce((a,p)=>a+p.dur,0), n=seq.filter(p=>p.type==='work').length;
   const k=kcalFor(seq);
   $('#summary').textContent= n? `${n} round${n>1?'s':''} · ${fmt(tot)} total`+(k?` · ~${Math.round(k)} kcal`:'') : 'Add some exercises to start';
-  renderCal(seq,k);
+  renderKcal(seq,k);
 }
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
@@ -1058,7 +1059,7 @@ function bmr(){ const m=st.me; if(!(m.age>0&&m.hcm>0&&m.wkg>0)) return 0; return
 const density=()=>{ const c=cfg(); return c.mode==='workout'&&c.rest<=20 ? 1.1 : 1; };
 const kcalPhase=(p,b)=>metOf(p)*b/1440*(p.dur/60)*(p.type==='work'?(EFFORT[st.me.effort]||1)*(p.ex?density():1):1);
 function kcalFor(seq){ const b=bmr(); if(!b) return 0; return seq.reduce((a,p)=>a+kcalPhase(p,b),0); }
-function renderCal(seq,k){
+function renderKcal(seq,k){
   const c=cfg(), n=seq.some(p=>p.type==='work');
   $('#timerActRow').style.display=c.mode==='timer'?'block':'none';
   $('#timerAct').value=c.timerAct||'bag';
@@ -1170,10 +1171,8 @@ $('#lwAdd').onclick=()=>{
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 function renderLog(){
   hcMerge();
-  const wk=Date.now()-7*864e5, recent=st.log.filter(s=>s.t>=wk&&s.kind!=='rest');
-  const mins=Math.round(recent.reduce((a,s)=>a+s.secs,0)/60), kc=recent.reduce((a,s)=>a+(s.kcal||0),0);
-  const days=new Set(recent.map(s=>dayKey(s.t))).size;
-  $('#logStats').innerHTML=`<div><b>${days}</b><span>active days</span></div><div><b>${mins}</b><span>minutes</span></div><div><b>${kc?'~'+kc:'–'}</b><span>kcal</span></div>`;
+  // a new day has started since History was last drawn: go back to today
+  const now=new Date(), td=dayKey(now.getTime()); if(CAL.now!==td){ CAL.now=CAL.sel=td; CAL.y=now.getFullYear(); CAL.m=now.getMonth(); }
   // weights progress: first vs latest logged weight per exercise
   const prog={}; st.log.slice().reverse().forEach(s=>(s.ex||[]).forEach(x=>{ if(!x.kg) return; const p=prog[x.id]||(prog[x.id]={name:x.name,first:x.kg,last:x.kg,n:0}); p.last=x.kg; p.n++; }));
   const P=Object.values(prog);
@@ -1206,11 +1205,12 @@ function renderCal(){
   $('#calGrid').innerHTML=h;
   const [y,mo,da]=CAL.sel.split('-').map(Number), sd=new Date(y,mo-1,da);
   $('#dayTitle').textContent=(CAL.sel===today?'Today · ':'')+sd.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  renderDay();
   const list=st.log.filter(s=>dayKey(s.t)===CAL.sel).sort((a,b)=>a.t-b.t);
   $('#logList').innerHTML= list.length ? list.map(logItem).join('') : `<div class="mut">${st.log.length?'No training this day.':'Finish a workout or run and it shows up here. You can also log one below.'}</div>`;
 }
 $('#calGrid').addEventListener('click',e=>{ const c=e.target.closest('[data-day]'); if(!c) return; CAL.sel=c.dataset.day;
-  const [y,m]=CAL.sel.split('-').map(Number); CAL.y=y; CAL.m=m-1; renderCal(); });
+  const [y,m]=CAL.sel.split('-').map(Number); CAL.y=y; CAL.m=m-1; renderCal(); window.scrollTo({top:0,behavior:'smooth'}); });
 $('#calPrev').onclick=()=>{ CAL.m--; if(CAL.m<0){CAL.m=11;CAL.y--;} renderCal(); };
 $('#calNext').onclick=()=>{ CAL.m++; if(CAL.m>11){CAL.m=0;CAL.y++;} renderCal(); };
 // swipe left/right on the calendar to change month
@@ -2162,11 +2162,36 @@ function renderToday(){
     row('Exercise',wk.length?wk.map(e=>`${esc(e.name)}${e.km?' '+e.km.toFixed(1)+' km':''}, ${Math.max(1,Math.round((e.secs||0)/60))} min`).join('<br>')+(ex?`<br>${n0(ex)} kcal${wk.length>1?' in total':''}`:''):log.length?'Rest day':'None logged yet')+
     row('Steps',steps?n0(steps)+(rs.n?` raw · <b style="flex:none">${rs.est?'about ':''}${n0(rs.left)}</b> without your run${rs.runs>1?'s':''}`:'')+(avg?` · your recent ${rs.n?'raw ':''}average is ${n0(avg)}`:''):spNative()?'None yet':'Need the Android app'); }
 
+/* ---------- the chosen day's summary (top of History) ---------- */
+function exType(s){ const n=s.name||'';
+  if(s.fx) return 'Stretching'; if(isRunE(s)) return 'Running';
+  if(/muay|thai|\bpads?\b|sparring/i.test(n)) return 'Muay Thai'; if(/boxing|kickbox/i.test(n)) return 'Boxing';
+  const f=hcFam(n); if(f!=='gym') return {run:'Running',walk:'Walking',cycle:'Cycling',swim:'Swimming',flex:'Stretching'}[f];
+  return s.kind==='timer'||/gym|strength|weight|workout|circuit|upper|lower|full body|arms|legs|chest|back|core/i.test(n)?'Strength':n||'Other'; }
+function renderDay(){
+  const k=CAL.sel, today=dayKey(Date.now()), past=k<today, future=k>today;
+  const xs=dayItems(k), eat=dayKcal(k), rb=future?0:restBurn(), ex=Math.round(exBurn(k)), burn=rb+ex, net=eat-burn, steps=(st.steps||{})[k]||0;
+  const bz=xs.filter(isBooze), bk=Math.round(bz.reduce((a,x)=>a+(x.kcal||0),0)), bn=bz.reduce((a,x)=>a+drinks(x),0);
+  const s=(v,n,c)=>`<div><b${c?` class="${c}"`:''}>${v}</b><span>${n}</span></div>`;
+  // no food logged is not the same as nothing eaten, so there is no balance to show
+  $('#dyStats').innerHTML=s(steps?n0(steps):'–','steps')+s(rb?n0(burn):ex?n0(ex):'–',rb||!ex?'kcal burned':'workout kcal')+s(xs.length?n0(eat):'–','kcal eaten')+
+    (rb&&xs.length?s((net>0?'+':'')+n0(net),net<=0?'deficit':'surplus',net<=0?'neg':'pos'):s('–','balance'));
+  const log=st.log.filter(e=>dayKey(e.t)===k), g={};
+  log.filter(e=>e.kind!=='rest').sort((a,b)=>a.t-b.t).forEach(e=>{ const t=exType(e), o=g[t]=g[t]||{n:0,secs:0,km:0,kcal:0}; o.n++; o.secs+=e.secs||0; o.km+=e.km||0; o.kcal+=e.kcal||0; });
+  const row=(n,v)=>`<div class="tdrow"><b>${n}</b><span class="grow">${v}</span></div>`, T=Object.keys(g);
+  const rs=runStepsDay(k), none=past?'None logged':'None logged yet';
+  $('#dyRows').innerHTML=future?'<div class="mut">This day hasn’t happened yet.</div>':
+    (T.length?T.map(t=>{ const o=g[t]; return row(esc(t),[o.km?o.km.toFixed(2)+' km':'',Math.max(1,Math.round(o.secs/60))+' min',o.kcal?n0(o.kcal)+' kcal':'',o.n>1?o.n+(t==='Running'?' runs':' sessions'):''].filter(Boolean).join(' · ')); }).join(''):row('Exercise',log.length?'Rest day':none))+
+    row('Burned',rb?`${n0(rb)} everyday${ex?` + ${n0(ex)} exercise`:''}`:'Add your age, height and weight in You')+
+    row('Food',xs.length>bz.length?`${n0(eat-bk)} kcal · ${dayProt(k)} g protein`:none)+
+    row('Drinks',bn?`${bn} drink${bn>1?'s':''} · ${n0(bk)} kcal<br><span class="mut">${bz.map(x=>esc(x.name.replace(/\s*\(estimate\)/i,''))).join('; ')}</span>`:none)+
+    (rs.n?row('Steps',`${rs.est?'About ':''}${n0(rs.left)} without your run${rs.runs>1?'s':''}`):''); }
+
 /* ---------- steps from Samsung Health, via Health Connect ---------- */
 const spNative=()=>NATIVE&&typeof AndroidApp.stepsRead==='function';
 function spAsk(fn){ try{ AndroidApp[fn](); }catch(e){} }
 function spRender(){
-  renderToday();
+  renderToday(); if(CAL.sel&&$('#log').classList.contains('on')) renderDay();
   const all=st.steps||{}, now=new Date(), ks=[...Array(7)].map((_,i)=>dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6+i,12).getTime()));
   const v=ks.map(k=>all[k]||0), full=ks.slice(0,6).map(k=>all[k]).filter(x=>x>0), avg=full.length?Math.round(full.reduce((a,b)=>a+b,0)/full.length):0, top=Math.max(...v,1), n=x=>x.toLocaleString('en-GB');
   const has=v.some(x=>x>0), W=340, bw=W/7;
