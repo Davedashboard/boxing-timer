@@ -564,8 +564,11 @@ input[type=number]{font:inherit;color:var(--txt);background:var(--card2);border:
   </div>
   <div class="card">
     <h2>Claude</h2>
-    <p class="mut" style="margin-top:0">Tell Claude what you ate or did, copy the block it gives you, then tap Paste. Send shares your last 30 days so Claude can see how you’re doing.</p>
-    <div class="flex"><button class="btn sm acc clPaste">Paste from Claude</button><button class="btn sm" id="clSend">Send to Claude</button></div>
+    <p class="mut" style="margin-top:0" id="lkHow">Link a private GitHub repo and what you tell Claude lands in the app by itself. Claude can also see how you’re doing. Make a repo called fight-fit-data, give Claude access to it, then copy an access token for it with Contents set to Read and write.</p>
+    <div class="flex"><button class="btn sm acc" id="lkGo">Paste token &amp; connect</button><button class="btn sm" id="lkOff" style="display:none">Unlink</button></div>
+    <p class="mut" id="lkStat" aria-live="polite"></p>
+    <div id="clManual"><p class="mut">No link? Copy the block Claude gives you and paste it in. Send shares your last 30 days.</p>
+    <div class="flex"><button class="btn sm clPaste">Paste from Claude</button><button class="btn sm" id="clSend">Send to Claude</button></div></div>
   </div>
   <div class="card">
     <h2>Backup</h2>
@@ -2273,7 +2276,7 @@ function hcMerge(){
 // the old GitHub copy is gone for good: forget its key
 try{ localStorage.removeItem(KEY+'.sync'); }catch(e){}
 const syHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
-/* ---------- Claude in and out, and backups. Nothing here goes online by itself ---------- */
+/* ---------- Claude in and out, and backups. Nothing here goes online unless the phone is linked to a private repo ---------- */
 try{ localStorage.removeItem(KEY+'.sheet'); }catch(e){}
 // takes any text holding a {"food":[…]} style block. Ids make it safe to paste the same one twice
 window.__fromClaude=text=>{
@@ -2297,6 +2300,62 @@ function forClaude(){ const from=dayKey(Date.now()-30*864e5), days={};
   const rb=restBurn(); Object.keys(days).forEach(k=>{ const ex=Math.round(exBurn(k)); if(rb) days[k].kcalBurned=rb+ex; });
   return 'My Fight Fit data, last 30 days:\n'+JSON.stringify({today:dayKey(Date.now()),goalKg:st.me.goal,proteinTarget:st.me.prot,weighIns:st.weigh.filter(w=>w.d>=from),weightsKg:Object.fromEntries(Object.entries(st.wt).filter(([,v])=>v>0).map(([i,v])=>[(exById(i)||{name:i}).name,v])),days:Object.fromEntries(Object.entries(days).sort())}); }
 $('#clSend').onclick=()=>{ const t=forClaude(); if(NATIVE&&AndroidApp.share) AndroidApp.share('Fight Fit data',t); else navigator.clipboard.writeText(t).then(()=>toast('Copied. Paste it to Claude')).catch(()=>{}); };
+function syPayload(){
+  const fmtD=t=>new Date(t).toISOString();
+  const entries=st.log.map(s=>{ const o={when:fmtD(s.t),t:s.t,kind:s.kind||'timer',name:s.name,mins:Math.round((s.secs||0)/6)/10,workMins:Math.round((s.workSecs||0)/6)/10};
+    if(s.kcal) o.kcal=s.kcal; if(s.km) o.km=Math.round(s.km*100)/100; if(s.splits&&s.splits.length) o.splits=s.splits; if(s.gps) o.gps=s.gps; // counts only, never the route
+    if(s.rate) o.rating=RATES[s.rate-1][1]; if(s.note) o.note=s.note; if(s.manual) o.manual=true; if(s.hc) o.from='Samsung Health';
+    if(s.ex&&s.ex.length) o.ex=s.ex.map(x=>{ const e={name:x.name,sets:x.sets,secs:x.secs}; if(x.kg) e.kg=x.kg; return e; });
+    return o; });
+  const food={}; Object.keys(st.food).sort().slice(-90).forEach(k=>{ const xs=st.food[k]; if(!xs.length) return;
+    food[k]={kcal:dayKcal(k),protein:dayProt(k),burnEveryday:restBurn(),burnWorkouts:Math.round(exBurn(k)),items:xs.map(x=>({meal:(MEALS.find(m=>m[0]===x.meal)||['','Snacks'])[1],name:x.name,kcal:x.kcal,...(x.p?{p:x.p}:{}),...(x.g?{g:x.g}:{})}))}; });
+  const me={weightKg:st.me.wkg?r1(st.me.wkg):null,goalKg:st.me.goal||null,proteinTarget:st.me.prot||130,everydayActivity:st.me.act||'desk',everydayBurn:restBurn()};
+  return JSON.stringify({updated:new Date().toISOString(),me,weighIns:st.weigh.map(e=>({date:e.d,kg:e.kg,fatPct:e.fat,visceral:e.vis,bmi:e.bmi})),weighReminder:st.wrem,flexibility:st.fx,...({steps:st.steps||{},stepsCounted:st.spOwn||{},stepsSamsung:st.spSam||{},stepsWithoutRuns:Object.fromEntries(Object.keys(st.steps||{}).map(k=>[k,runStepsDay(k).left]))}),food,count:entries.length,currentWeightsKg:Object.fromEntries(Object.entries(st.wt).map(([id,kg])=>{const e=exById(id);return [e?e.name:id,kg];})),entries},null,1);
+}
+/* ---------- link to a private GitHub repo: inbox.json comes in from Claude, log.json and a daily backup.json go out ---------- */
+const LK_KEY=KEY+'.repo'; let LK={tok:'',repo:'',hash:'',at:0,bk:'',err:''};
+try{ LK={...LK,...(JSON.parse(localStorage.getItem(LK_KEY)||'null')||{})}; }catch(e){}
+const lkSave=()=>{ try{ localStorage.setItem(LK_KEY,JSON.stringify(LK)); }catch(e){} };
+const lkHash=s=>{ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))|0; return String(h); };
+function lkRender(msg){ const on=!!LK.repo; $('#lkOff').style.display=on?'':'none'; $('#lkHow').style.display=on?'none':''; $('#lkGo').textContent=on?'Check now':'Paste token & connect';
+  $('#clManual').style.display=on?'none':''; $('#food .clPaste').style.display=on?'none':'';
+  $('#lkStat').textContent=msg||(LK.err?'⚠️ '+LK.err:on?(LK.at?'✅ Linked to '+LK.repo+'. Last checked '+new Date(LK.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'}):'Checking…'):''); }
+async function lkApi(path,o={}){
+  const g=await fetch('https://api.github.com'+path+(o.method?'':(path.includes('?')?'&':'?')+'t='+Date.now()),{cache:'no-store',...o,headers:{Authorization:'Bearer '+LK.tok,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
+  if(g.status===404&&o.maybe) return null;
+  if(!g.ok){ const e=new Error(g.status===401?'GitHub didn’t accept that token. It may have expired':g.status===403||g.status===404?'That token can’t use the repo. It needs Contents set to Read and write':'GitHub said '+g.status); e.code=g.status; throw e; }
+  return o.raw?g.text():g.json(); }
+// never put anything in a repo other people can see
+async function lkPrivate(){ const x=await lkApi('/repos/'+LK.repo); if(x.private!==true) throw new Error(LK.repo+' is public. Make it private first'); }
+async function lkPut(file,text,msg){ for(let n=0;;n++){ const old=await lkApi(`/repos/${LK.repo}/contents/${file}`,{maybe:true});
+    try{ return await lkApi(`/repos/${LK.repo}/contents/${file}`,{method:'PUT',body:JSON.stringify({message:msg,content:btoa(unescape(encodeURIComponent(text))),...(old?{sha:old.sha}:{})})}); }
+    catch(e){ if(n<2&&(e.code===409||e.code===422)) continue; throw e; } } } // someone else saved at the same moment: go again
+let lkBusy=false;
+async function lkSync(force){ if(!LK.tok||!LK.repo||lkBusy||!navigator.onLine||seq.length) return; lkBusy=true;
+  try{
+    const t=await lkApi(`/repos/${LK.repo}/contents/inbox.json`,{raw:true,maybe:true});
+    if(t){ let d=null; try{ d=JSON.parse(t); }catch(e){} if(d&&!seq.length){ const n=(st.imported||[]).length; importPlans(d); if(st.imported.length!==n){ hcMerge(); renderToday(); } clearTimeout(lkSoon.t); } }
+    const body=syPayload(), o=JSON.parse(body), h=lkHash(JSON.stringify({...o,updated:0})), hr=lkHash(JSON.stringify({...o,updated:0,steps:0,stepsCounted:0,stepsSamsung:0,stepsWithoutRuns:0}));
+    // steps change all day long: on their own they only go up every 10 minutes
+    if(force||hr!==LK.hashRest||(h!==LK.hash&&Date.now()-(LK.up||0)>600000)){ await lkPrivate(); await lkPut('log.json',body,'Update from the app'); LK.hash=h; LK.hashRest=hr; LK.up=Date.now(); }
+    const td=dayKey(Date.now());
+    if(LK.bk!==td&&st.log.length){ await lkPrivate(); await lkPut('backup.json',JSON.stringify({...st,log:st.log.map(({route,...x})=>x)}),'Daily backup'); LK.bk=td; }
+    LK.at=Date.now(); LK.err='';
+  }catch(e){ LK.err=e instanceof TypeError?'Couldn’t reach GitHub. It will try again':e.message||'Couldn’t sync'; }
+  lkBusy=false; lkSave(); lkRender(); }
+function lkSoon(ms){ if(!LK.repo) return; clearTimeout(lkSoon.t); lkSoon.t=setTimeout(()=>lkSync(),ms||4000); }
+$('#lkGo').onclick=async()=>{ if(LK.repo){ lkRender('Checking…'); return lkSync(true); }
+  let t=''; try{ t=NATIVE&&AndroidApp.clipboard?AndroidApp.clipboard():await navigator.clipboard.readText(); }catch(e){}
+  const k=(String(t).match(/github_pat_\w+|ghp_\w+/)||[])[0]; if(!k){ lkRender('⚠️ No token copied. Copy it on GitHub first (it starts github_pat_), then tap this again'); return; }
+  lkRender('Connecting…'); LK.tok=k; LK.err='';
+  try{ const rs=await lkApi('/user/repos?per_page=100'), m=rs.filter(x=>/\/fight-fit-data$/i.test(x.full_name)), x=m[0];
+    if(!x) throw new Error('That token can’t see a repo called fight-fit-data. Pick it under Repository access'); LK.repo=x.full_name; await lkPrivate(); LK.hash=LK.hashRest=LK.bk=''; }
+  catch(e){ LK.tok=LK.repo=''; lkSave(); lkRender('⚠️ '+(e instanceof TypeError?'Couldn’t reach GitHub. Try again':e.message)); return; }
+  lkSave(); lkRender('Connecting…'); await lkSync(true); if(!LK.err) toast('Linked. Just tell Claude what you ate'); };
+$('#lkOff').onclick=()=>{ LK={tok:'',repo:'',hash:'',at:0,bk:'',err:''}; lkSave(); lkRender('Unlinked. Your data is still on this phone and in the repo.'); };
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') lkSoon(300); });
+setInterval(()=>{ if(document.visibilityState==='visible') lkSync(); },60000);
+addEventListener('online',()=>lkSoon(1000)); lkRender(); lkSoon(300);
 const bkShow=()=>{ let t=0; bkNew=null; $('#bkLoad').textContent='Restore'; try{ t=+localStorage.getItem(KEY+'.bk')||0; }catch(e){} $('#bkStat').textContent=!(NATIVE&&AndroidApp.backupSave)?'This needs the Android app.':t?'Last backup '+new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'No backup saved yet.'; };
 $('#bkSave').onclick=()=>{ if(NATIVE&&AndroidApp.backupSave){ _save(); AndroidApp.backupSave('FightFit-backup-'+dayKey(Date.now())+'.json',localStorage.getItem(KEY)); } };
 let bkNew=null;
@@ -2308,7 +2367,7 @@ window.__restore=text=>{ let d=null; try{ d=JSON.parse(text); }catch(e){}
   bkNew=d; $('#bkLoad').textContent='Yes, replace my data';
   $('#bkStat').textContent=`This backup has ${d.log.length} workouts and ${Object.keys(d.food||{}).length} days of food. It replaces everything in the app now, which has ${st.log.length} workouts. Leave this page to cancel.`; };
 bkShow(); document.querySelectorAll('#tabbar [data-v]').forEach(b=>b.addEventListener('click',bkShow));
-const _save=save; save=function(){ _save(); fxRemind(); };
+const _save=save; save=function(){ _save(); fxRemind(); lkSoon(); };
 })();
 </script>
 <script>
