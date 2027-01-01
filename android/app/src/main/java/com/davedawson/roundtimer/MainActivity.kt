@@ -32,9 +32,11 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.webkit.WebViewAssetLoader
 import java.util.Locale
+import org.json.JSONObject
 
 class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
 
@@ -50,8 +52,39 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         main.post { if (!isDestroyed) web.evaluateJavascript("window.__ownSteps && window.__ownSteps($json)", null) }
     }
 
-    private val sheetAuth = SheetAuth(this) { json ->
-        main.post { if (!isDestroyed) web.evaluateJavascript("window.__sheetTok && window.__sheetTok($json)", null) }
+    /** Runs window.[fn](arg) in the page, or as soon as it has loaded. */
+    private fun toPage(fn: String, arg: String, tries: Int = 0) {
+        if (isDestroyed) return
+        web.evaluateJavascript("window.$fn ? (setTimeout(()=>window.$fn($arg),0),1) : 0") { r ->
+            if (r != "1" && tries < 40) main.postDelayed({ toPage(fn, arg, tries + 1) }, 250)
+        }
+    }
+
+    // Backups: the person picks where the file goes (this phone, Google Drive…)
+    private var backupText: String? = null
+    private val backupMake = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val text = backupText; backupText = null
+        if (uri != null && text != null) Thread {
+            val ok = try { contentResolver.openOutputStream(uri, "wt")!!.use { it.write(text.toByteArray()) }; true } catch (e: Exception) { false }
+            main.post { toPage("__backup", ok.toString()) }
+        }.start()
+    }
+    private val backupPick = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) Thread {
+            val text = try { contentResolver.openInputStream(uri)!!.use { it.readBytes().toString(Charsets.UTF_8) } } catch (e: Exception) { "" }
+            main.post { toPage("__restore", JSONObject.quote(text)) }
+        }.start()
+    }
+
+    /** Text shared to the app, or "Add to Fight Fit" in the menu when text is selected. */
+    private fun takeText(i: Intent?) {
+        val t = when (i?.action) {
+            Intent.ACTION_SEND -> i.getCharSequenceExtra(Intent.EXTRA_TEXT)
+            Intent.ACTION_PROCESS_TEXT -> i.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
+            else -> null
+        }?.toString() ?: return
+        i?.action = Intent.ACTION_MAIN
+        toPage("__fromClaude", JSONObject.quote(t))
     }
 
     /** True while a timer or run is going: keep the page running as if on screen. */
@@ -276,6 +309,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         } else {
             val hash = openPage(intent)?.let { "#$it" } ?: ""
             web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html$hash")
+            takeText(intent)
         }
     }
 
@@ -285,6 +319,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
     /** Reminder tapped while the app is already open. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        takeText(intent)
         openPage(intent)?.let { web.evaluateJavascript("window.__open && window.__open('$it')", null) }
     }
 
@@ -419,8 +454,15 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
         @JavascriptInterface fun ownStepsConnect() { main.post { ownSteps.connect() } }
         @JavascriptInterface fun stepsSettings() { main.post { steps.openSettings() } }
 
-        // ---- Google Sheets ---- answers arrive at window.__sheetTok
-        @JavascriptInterface fun sheetToken(show: Boolean) { main.post { sheetAuth.token(show) } }
+        // ---- Claude in, backups ----
+        @JavascriptInterface
+        fun clipboard(): String = try {
+            getSystemService(android.content.ClipboardManager::class.java).primaryClip?.getItemAt(0)?.coerceToText(this@MainActivity)?.toString() ?: ""
+        } catch (e: Exception) { "" }
+        @JavascriptInterface
+        fun backupSave(name: String, text: String) { main.post { backupText = text; try { backupMake.launch(name) } catch (e: Exception) { toPage("__backup", "false") } } }
+        @JavascriptInterface
+        fun backupLoad() { main.post { try { backupPick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) } catch (e: Exception) { } } }
 
         // ---- run tracking ----
         /** Returns "started", or "asking" while the location permission prompt is up. */
